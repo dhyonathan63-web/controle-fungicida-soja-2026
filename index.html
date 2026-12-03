@@ -141,7 +141,7 @@
   <header class="bg-slate-900 border-b border-slate-800 sticky top-0 z-40 shadow-lg w-full">
     <div class="w-full px-2.5 sm:px-4 lg:px-6 py-2 sm:py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
       <div class="flex items-center space-x-2.5">
-        <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-emerald-600 flex items-center justify-center text-white font-black text-lg sm:text-xl shadow-md shadow-emerald-900/50 shrink-0">
+        <div id="iconeHeaderCultura" class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-emerald-600 flex items-center justify-center text-white font-black text-lg sm:text-xl shadow-md shadow-emerald-900/50 shrink-0">
           🌱
         </div>
         <div>
@@ -170,10 +170,12 @@
             <!-- Seletor Cultura -->
             <div class="flex items-center gap-1 bg-slate-950/90 border border-emerald-500/50 rounded-lg px-2 py-1 shadow-sm">
               <span class="text-[11px] text-slate-400 font-semibold">🌾 Cultura:</span>
-              <select id="seletorCultura" onchange="trocarSafraECultura()" class="bg-transparent text-emerald-400 font-black text-xs focus:outline-none cursor-pointer">
-                <option value="soja" class="bg-slate-900 text-white" selected>🌱 Soja</option>
-                <option value="milho" class="bg-slate-900 text-white">🌽 Milho (Safrinha)</option>
+              <select id="seletorCultura" onchange="aoMudarSeletorCultura()" class="bg-transparent text-emerald-400 font-black text-xs focus:outline-none cursor-pointer">
+                <!-- Opções dinâmicas renderizadas por popularSelectCulturas() -->
               </select>
+              <button type="button" onclick="abrirModalNovaCultura()" class="p-0.5 px-1 rounded text-slate-400 hover:text-emerald-400 hover:bg-slate-800 text-xs font-black transition" title="Adicionar ou gerenciar culturas (ex: Feijão, Algodão, Sorgo...)">
+                ➕
+              </button>
             </div>
 
             <!-- Botão Adicionar Gleba / Dividir -->
@@ -283,7 +285,7 @@
               Hectares que Faltam Fazer
               <span id="badgeProgressoGeral" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-950 text-emerald-300 border border-emerald-700">0% concluído</span>
             </h2>
-            <p class="text-[10px] text-slate-400">Total da safra: 4.391,81 ha por aplicação (4 aplicações = 17.567,24 ha total)</p>
+            <p id="subtituloTotalSafra" class="text-[10px] text-slate-400">Total da safra: 4.391,81 ha por aplicação (4 aplicações = 17.567,24 ha total)</p>
           </div>
         </div>
 
@@ -532,11 +534,11 @@
         <!-- Header do PDF -->
         <div class="pdf-header bg-[#14532d] text-white p-4 rounded-lg flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 mb-4">
           <div>
-            <h1 class="text-base sm:text-lg font-black uppercase tracking-wide text-white">CONTROLE DE PULVERIZAÇÃO E TECNOLOGIAS - SOJA 26/27</h1>
+            <h1 id="tituloFichaPdf" class="text-base sm:text-lg font-black uppercase tracking-wide text-white">CONTROLE DE PULVERIZAÇÃO E TECNOLOGIAS - SOJA 26/27</h1>
             <p class="text-xs text-emerald-200">Ordem Oficial de Plantio da Planilha • Folha de Campo para Prancheta (4 Aplicações de Fungicidas aos 17 dias)</p>
           </div>
           <div class="text-left sm:text-right text-xs">
-            <div>Área Total: <strong>4.391,81 ha (60 Parcelas)</strong></div>
+            <div id="resumoFichaPdf">Área Total: <strong>4.391,81 ha (60 Parcelas)</strong></div>
             <div class="text-emerald-300 font-mono text-[11px]">Emissão: <span id="data-emissao"></span></div>
           </div>
         </div>
@@ -643,7 +645,8 @@
         <div class="grid grid-cols-2 gap-2">
           <div>
             <label class="block text-slate-400 text-[11px] font-semibold mb-1">Data Plantio</label>
-            <input type="text" id="edit_dtP" placeholder="Ex: 25-set ou 15/10" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-white focus:border-emerald-500 focus:outline-none">
+            <input type="text" id="edit_dtP" placeholder="Ex: 21-set ou 15/10" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-white focus:border-emerald-500 focus:outline-none">
+            <span class="text-[9px] text-emerald-400/80 block mt-0.5">Reordena automaticamente na sequência de plantio</span>
           </div>
           <div>
             <label class="block text-slate-400 text-[11px] font-semibold mb-1">Data Emergência</label>
@@ -778,7 +781,8 @@
         <div class="grid grid-cols-2 gap-2">
           <div>
             <label class="block text-slate-400 text-[11px] font-semibold mb-1">Data Plantio</label>
-            <input type="text" id="add_dtP" placeholder="Ex: 15-out" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-white focus:border-emerald-500 focus:outline-none">
+            <input type="text" id="add_dtP" placeholder="Ex: 21-set ou 15/10" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-white focus:border-emerald-500 focus:outline-none">
+            <span class="text-[9px] text-emerald-400/80 block mt-0.5">Entra na posição cronológica da lista</span>
           </div>
           <div>
             <label class="block text-slate-400 text-[11px] font-semibold mb-1">Data Emergência</label>
@@ -834,10 +838,8 @@
                class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-1.5 text-xs text-white placeholder-slate-500 focus:border-emerald-500 focus:outline-none">
         
         <div class="flex items-center justify-between gap-2 flex-wrap">
-          <div class="flex items-center gap-1.5 text-[10px]" id="filtrosCulturaSementes">
-            <button onclick="mudarFiltroCulturaBanco('TODAS')" id="btn-filtro-sem-todas" class="px-2.5 py-1 rounded-full bg-emerald-600 text-white font-bold transition">Todas</button>
-            <button onclick="mudarFiltroCulturaBanco('soja')" id="btn-filtro-sem-soja" class="px-2.5 py-1 rounded-full bg-slate-800 text-slate-300 font-semibold hover:bg-slate-700 transition">🌱 Soja</button>
-            <button onclick="mudarFiltroCulturaBanco('milho')" id="btn-filtro-sem-milho" class="px-2.5 py-1 rounded-full bg-slate-800 text-slate-300 font-semibold hover:bg-slate-700 transition">🌽 Milho</button>
+          <div class="flex items-center gap-1.5 flex-wrap text-[10px]" id="filtrosCulturaSementes">
+            <button type="button" data-cultura="TODAS" onclick="mudarFiltroCulturaBanco('TODAS')" class="px-2.5 py-1 rounded-full bg-emerald-600 text-white font-bold transition">Todas</button>
           </div>
           <span id="contadorSementesFiltradas" class="text-[10px] text-slate-400 font-mono"></span>
         </div>
@@ -881,6 +883,7 @@
             <select id="nv_cultura" onchange="atualizarOpcoesTecNovaVar()" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2 py-1.5 text-white font-medium focus:border-emerald-500 focus:outline-none">
               <option value="soja">🌱 Soja</option>
               <option value="milho">🌽 Milho</option>
+              <!-- Populado dinamicamente por popularSelectCulturaNovaVar() -->
             </select>
           </div>
           <div>
@@ -976,6 +979,109 @@
           </button>
           <button type="submit" class="px-4 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs shadow-md">
             ➕ Criar e Abrir Safra
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: CADASTRAR OU GERENCIAR CULTURAS (FEIJÃO, ALGODÃO, SORGO, ETC.) -->
+  <div id="modalNovaCultura" class="fixed inset-0 bg-black/85 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden no-print">
+    <div class="bg-slate-900 border border-emerald-500/50 rounded-2xl max-w-md w-full p-4 sm:p-6 shadow-2xl space-y-4 max-h-[92vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-slate-700/80 pb-3">
+        <div class="flex items-center gap-2">
+          <span class="w-8 h-8 rounded-lg bg-emerald-600 text-white flex items-center justify-center font-black">
+            🌾
+          </span>
+          <div>
+            <h3 class="text-sm sm:text-base font-black text-white">Cadastrar Nova Cultura</h3>
+            <p class="text-[11px] text-slate-400">Adicione Feijão, Algodão, Sorgo, Trigo, Arroz ou outra</p>
+          </div>
+        </div>
+        <button type="button" onclick="fecharModalNovaCultura()" class="text-slate-400 hover:text-white text-lg font-bold p-1">&times;</button>
+      </div>
+
+      <form id="formNovaCultura" onsubmit="salvarNovaCultura(event)" class="space-y-3 text-xs">
+        <div>
+          <label class="block text-slate-300 text-[11px] font-bold mb-1">Nome da Cultura</label>
+          <input type="text" id="nome_nova_cultura" required placeholder="Ex: Feijão, Algodão, Sorgo, Trigo..." class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-white font-bold text-sm focus:border-emerald-500 focus:outline-none">
+        </div>
+
+        <!-- Sugestões rápidas com 1 clique -->
+        <div class="space-y-1">
+          <span class="text-[10px] text-slate-400 font-semibold">Sugestões rápidas:</span>
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" onclick="preencherCulturaRapida('Feijão', '🫘', 12)" class="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-emerald-300 border border-emerald-500/30 text-[11px] font-semibold">
+              🫘 Feijão
+            </button>
+            <button type="button" onclick="preencherCulturaRapida('Algodão', '☁️', 10)" class="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-emerald-300 border border-emerald-500/30 text-[11px] font-semibold">
+              ☁️ Algodão
+            </button>
+            <button type="button" onclick="preencherCulturaRapida('Sorgo', '🌾', 15)" class="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-emerald-300 border border-emerald-500/30 text-[11px] font-semibold">
+              🌾 Sorgo
+            </button>
+            <button type="button" onclick="preencherCulturaRapida('Trigo', '🌾', 60)" class="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-emerald-300 border border-emerald-500/30 text-[11px] font-semibold">
+              🌾 Trigo
+            </button>
+            <button type="button" onclick="preencherCulturaRapida('Arroz', '🌾', 50)" class="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-emerald-300 border border-emerald-500/30 text-[11px] font-semibold">
+              🌾 Arroz
+            </button>
+            <button type="button" onclick="preencherCulturaRapida('Café', '☕', 1)" class="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-emerald-300 border border-emerald-500/30 text-[11px] font-semibold">
+              ☕ Café
+            </button>
+            <button type="button" onclick="preencherCulturaRapida('Girassol', '🌻', 5)" class="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-emerald-300 border border-emerald-500/30 text-[11px] font-semibold">
+              🌻 Girassol
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="block text-slate-400 text-[11px] font-semibold mb-1">Ícone</label>
+            <select id="icone_nova_cultura" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2 py-1.5 text-white font-medium focus:border-emerald-500 focus:outline-none">
+              <option value="🫘">🫘 Feijão / Leguminosa</option>
+              <option value="☁️">☁️ Algodão</option>
+              <option value="🌾">🌾 Cereais / Gramíneas</option>
+              <option value="☕">☕ Café</option>
+              <option value="🌻">🌻 Girassol</option>
+              <option value="🥜">🥜 Amendoim</option>
+              <option value="🌱">🌱 Broto / Soja</option>
+              <option value="🌽">🌽 Milho</option>
+              <option value="🌿">🌿 Outra Cultura</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-slate-400 text-[11px] font-semibold mb-1">Sementes / m padrão</label>
+            <input type="number" step="0.1" id="sem_padrao_nova_cultura" value="12" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-white font-mono focus:border-emerald-500 focus:outline-none">
+          </div>
+        </div>
+
+        <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-3">
+          <label class="flex items-start gap-2.5 cursor-pointer">
+            <input type="checkbox" id="chk_copiar_talhoes_cultura" checked class="w-4 h-4 accent-emerald-500 rounded mt-0.5">
+            <div>
+              <span class="text-xs font-bold text-slate-200 block">Copiar glebas e hectares da fazenda (sem datas e variedades)</span>
+              <span class="text-[10px] text-slate-400 leading-tight block mt-0.5">
+                Importa os nomes e hectares das áreas já medidas para você só preencher variedade e plantio. Se desmarcar, começa em branco para cadastrar apenas os talhões dessa cultura.
+              </span>
+            </div>
+          </label>
+        </div>
+
+        <!-- Culturas Já Existentes -->
+        <div class="space-y-1.5 pt-1">
+          <span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider block">Culturas Cadastradas:</span>
+          <div id="listaCulturasExistentes" class="space-y-1 max-h-36 overflow-y-auto pr-1">
+            <!-- Injetado via JS -->
+          </div>
+        </div>
+
+        <div class="flex items-center justify-end gap-2 pt-3 border-t border-slate-800">
+          <button type="button" onclick="fecharModalNovaCultura()" class="px-3.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 font-medium text-xs">
+            Cancelar
+          </button>
+          <button type="submit" class="px-4 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs shadow-md">
+            ➕ Criar e Abrir Cultura
           </button>
         </div>
       </form>
@@ -2154,10 +2260,18 @@
 
     function escutarSafrasNuvem() {
       if (typeof firebase === 'undefined' || !firebase.apps.length) return;
-      firebase.database().ref('config_safras').on('value', snap => {
+      const ref = firebase.database().ref('config_safras');
+      ref.off();
+      ref.on('value', snap => {
         const val = snap.val();
-        if (val && Array.isArray(val) && val.length > 0 && !(safraAtual === '2026_2027' && culturaAtual === 'soja' && val.length < 60)) {
-          listaSafras = val;
+        if (val && Array.isArray(val) && val.length > 0) {
+          listaSafras = val.filter(s => {
+            const anoInicio = parseInt(String(s.id || '').slice(0, 4)) || 2026;
+            return anoInicio >= 2026;
+          });
+          if (!listaSafras.find(s => s.id === '2026_2027')) {
+            listaSafras.unshift({ id: '2026_2027', nome: '2026/2027 (Atual)' });
+          }
           try { localStorage.setItem('lista_safras_custom_v1', JSON.stringify(listaSafras)); } catch(e) {}
           popularSelectSafras();
         }
@@ -2166,8 +2280,389 @@
 
     carregarListaSafras();
 
+    // ==========================================
+    // HELPERS DE CULTURAS DINÂMICAS & DATAS DE PLANTIO
+    // ==========================================
+    const CULTURAS_PADRAO = [
+      { id: 'soja', nome: 'Soja', label: 'Soja', icone: '🌱', semPadrao: 18 },
+      { id: 'milho', nome: 'Milho', label: 'Milho (Safrinha)', icone: '🌽', semPadrao: 3.5 }
+    ];
+
+    let listaCulturas = [];
+
+    function normalizarIdCultura(texto) {
+      return String(texto || '')
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, '_')
+        .replace(/^_+|_+$/g, '');
+    }
+
+    function obterIconeCultura(idOuNome) {
+      const norm = normalizarIdCultura(idOuNome);
+      const encontrada = (listaCulturas || []).find(c => normalizarIdCultura(c.id) === norm || normalizarIdCultura(c.nome) === norm);
+      if (encontrada && encontrada.icone) return encontrada.icone;
+      if (norm === 'soja') return '🌱';
+      if (norm === 'milho') return '🌽';
+      if (norm.includes('feijao')) return '🫘';
+      if (norm.includes('algodao')) return '☁️';
+      if (norm.includes('cafe')) return '☕';
+      if (norm.includes('girassol')) return '🌻';
+      if (norm.includes('amendoim')) return '🥜';
+      if (norm.includes('trigo') || norm.includes('arroz') || norm.includes('sorgo') || norm.includes('aveia') || norm.includes('cevada')) return '🌾';
+      return '🌿';
+    }
+
+    function tecPadraoCultura(idCultura) {
+      const norm = normalizarIdCultura(idCultura);
+      if (norm === 'soja') return 'IPRO / RR';
+      if (norm === 'milho') return 'VT PRO 4';
+      if (norm === 'algodao') return 'GLYTOL LIBERTYLINK TWINLINK PLUS (GLTP)';
+      if (norm === 'arroz') return 'CLEARFIELD · ARROZ';
+      return 'CONVENCIONAL';
+    }
+
+    function carregarListaCulturas() {
+      let base = [];
+      try {
+        const raw = localStorage.getItem('lista_culturas_custom_v1');
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) base = parsed;
+        }
+      } catch(e) {}
+
+      const mapa = new Map();
+      CULTURAS_PADRAO.forEach(c => mapa.set(c.id, Object.assign({}, c)));
+      base.forEach(c => {
+        if (!c || (!c.id && !c.nome)) return;
+        const idNorm = normalizarIdCultura(c.id || c.nome);
+        if (!idNorm) return;
+        if (!mapa.has(idNorm)) {
+          mapa.set(idNorm, {
+            id: idNorm,
+            nome: c.nome || c.label || idNorm,
+            label: c.label || c.nome || idNorm,
+            icone: c.icone || obterIconeCultura(idNorm),
+            semPadrao: Number(c.semPadrao) || 15
+          });
+        }
+      });
+      listaCulturas = Array.from(mapa.values());
+    }
+
+    function salvarListaCulturas(atualizarNuvem = true) {
+      try {
+        localStorage.setItem('lista_culturas_custom_v1', JSON.stringify(listaCulturas));
+      } catch(e) {}
+
+      if (atualizarNuvem && typeof firebase !== 'undefined' && firebase.apps.length) {
+        try {
+          firebase.database().ref('config_culturas').set(listaCulturas);
+        } catch(e) {}
+      }
+    }
+
+    function escutarCulturasNuvem() {
+      if (typeof firebase === 'undefined' || !firebase.apps.length) return;
+      const ref = firebase.database().ref('config_culturas');
+      ref.off();
+      ref.on('value', snap => {
+        const val = snap.val();
+        if (val && Array.isArray(val) && val.length > 0) {
+          const mapa = new Map();
+          CULTURAS_PADRAO.forEach(c => mapa.set(c.id, Object.assign({}, c)));
+          val.forEach(c => {
+            if (!c || (!c.id && !c.nome)) return;
+            const idNorm = normalizarIdCultura(c.id || c.nome);
+            if (!idNorm) return;
+            if (!mapa.has(idNorm)) {
+              mapa.set(idNorm, {
+                id: idNorm,
+                nome: c.nome || c.label || idNorm,
+                label: c.label || c.nome || idNorm,
+                icone: c.icone || obterIconeCultura(idNorm),
+                semPadrao: Number(c.semPadrao) || 15
+              });
+            }
+          });
+          listaCulturas = Array.from(mapa.values());
+          try { localStorage.setItem('lista_culturas_custom_v1', JSON.stringify(listaCulturas)); } catch(e) {}
+          popularSelectCulturas();
+          popularSelectCulturaNovaVar();
+          renderizarFiltrosCulturaBanco();
+          atualizarTextosCultura();
+        }
+      });
+    }
+
+    carregarListaCulturas();
+
     let safraAtual = localStorage.getItem('safra_selecionada') || '2026_2027';
-    let culturaAtual = localStorage.getItem('cultura_selecionada') || 'soja';
+    let culturaAtual = normalizarIdCultura(localStorage.getItem('cultura_selecionada') || 'soja') || 'soja';
+    if (!listaCulturas.some(c => normalizarIdCultura(c.id) === culturaAtual)) {
+      culturaAtual = 'soja';
+    }
+
+    function obterCulturaObj(id = culturaAtual) {
+      const norm = normalizarIdCultura(id);
+      return listaCulturas.find(c => normalizarIdCultura(c.id) === norm) || {
+        id: norm || 'soja',
+        nome: id || 'Soja',
+        label: id || 'Soja',
+        icone: obterIconeCultura(norm),
+        semPadrao: 15
+      };
+    }
+
+    function obterAnoInicioSafra() {
+      const match = String(safraAtual || '').match(/(20\d\d)/);
+      return match ? parseInt(match[1], 10) : 2026;
+    }
+
+    function parsearDataPlantio(strData, anoInicioSafra = obterAnoInicioSafra()) {
+      if (!strData) return null;
+      const limpo = String(strData)
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .trim()
+        .toLowerCase();
+
+      if (!limpo || limpo === 'a definir' || limpo === '—' || limpo === '-') return null;
+
+      // 1. Formato ISO: YYYY-MM-DD ou YYYY/MM/DD
+      const mIso = limpo.match(/^(\d{4})[-\/](\d{1,2})[-\/](\d{1,2})/);
+      if (mIso) {
+        const ano = parseInt(mIso[1], 10);
+        const mesIdx = parseInt(mIso[2], 10) - 1;
+        const dia = parseInt(mIso[3], 10);
+        if (mesIdx >= 0 && mesIdx <= 11 && dia >= 1 && dia <= 31) {
+          return new Date(ano, mesIdx, dia);
+        }
+      }
+
+      // 2. Formato numérico brasileiro: DD/MM, DD/MM/YY, DD/MM/YYYY, DD-MM-YYYY, DD.MM.YYYY
+      const mNum = limpo.match(/^(\d{1,2})[-\/.](\d{1,2})(?:[-\/.](\d{2,4}))?$/);
+      if (mNum) {
+        const dia = parseInt(mNum[1], 10);
+        const mesIdx = parseInt(mNum[2], 10) - 1;
+        if (mesIdx >= 0 && mesIdx <= 11 && dia >= 1 && dia <= 31) {
+          let ano;
+          if (mNum[3]) {
+            const rawAno = parseInt(mNum[3], 10);
+            ano = rawAno < 100 ? 2000 + rawAno : rawAno;
+          } else {
+            // Ano agrícola brasileiro (Jul-Dez = anoInicioSafra; Jan-Jun = anoInicioSafra + 1)
+            ano = mesIdx >= 6 ? anoInicioSafra : anoInicioSafra + 1;
+          }
+          return new Date(ano, mesIdx, dia);
+        }
+      }
+
+      // 3. Formato textual: DD-mmm, DD/mmm, DD mmm, DD de mmm (com ano opcional -YY ou -YYYY)
+      const mesesMap = {
+        'jan': 0, 'janeiro': 0,
+        'fev': 1, 'fevereiro': 1,
+        'mar': 2, 'marco': 2,
+        'abr': 3, 'abril': 3,
+        'mai': 4, 'maio': 4,
+        'jun': 5, 'junho': 5,
+        'jul': 6, 'julho': 6,
+        'ago': 7, 'agosto': 7,
+        'set': 8, 'setembro': 8,
+        'out': 9, 'outubro': 9,
+        'nov': 10, 'novembro': 10,
+        'dez': 11, 'dezembro': 11
+      };
+      const mTxt = limpo.match(/^(\d{1,2})(?:\s*de\s*|[-\/\s.]+)([a-z]{3,10})(?:[-\/\s.]+(\d{2,4}))?/);
+      if (mTxt) {
+        const dia = parseInt(mTxt[1], 10);
+        const mesToken = mTxt[2].toLowerCase();
+        const mesIdx = mesesMap[mesToken] !== undefined ? mesesMap[mesToken] : mesesMap[mesToken.slice(0, 3)];
+        if (mesIdx !== undefined && dia >= 1 && dia <= 31) {
+          let ano;
+          if (mTxt[3]) {
+            const rawAno = parseInt(mTxt[3], 10);
+            ano = rawAno < 100 ? 2000 + rawAno : rawAno;
+          } else {
+            ano = mesIdx >= 6 ? anoInicioSafra : anoInicioSafra + 1;
+          }
+          return new Date(ano, mesIdx, dia);
+        }
+      }
+
+      return null;
+    }
+
+    // Popular o Select de Culturas Dinamicamente
+    function popularSelectCulturas() {
+      const sel = document.getElementById('seletorCultura');
+      if (!sel) return;
+
+      let html = '';
+      listaCulturas.forEach(c => {
+        const normId = normalizarIdCultura(c.id);
+        const selAttr = normId === normalizarIdCultura(culturaAtual) ? 'selected' : '';
+        html += `<option value="${normId}" class="bg-slate-900 text-white" ${selAttr}>${c.icone || obterIconeCultura(normId)} ${c.label || c.nome}</option>`;
+      });
+      html += '<option value="__NOVA_CULTURA__" class="bg-slate-800 text-emerald-400 font-bold">➕ Nova Cultura...</option>';
+      sel.innerHTML = html;
+    }
+
+    function aoMudarSeletorCultura() {
+      const sel = document.getElementById('seletorCultura');
+      if (!sel) return;
+      if (sel.value === '__NOVA_CULTURA__') {
+        sel.value = normalizarIdCultura(culturaAtual);
+        abrirModalNovaCultura();
+        return;
+      }
+      trocarSafraECultura();
+    }
+
+    // Modal de Nova Cultura
+    function abrirModalNovaCultura() {
+      const inp = document.getElementById('nome_nova_cultura');
+      if (inp) inp.value = '';
+      renderizarListaCulturasModal();
+      document.getElementById('modalNovaCultura').classList.remove('hidden');
+    }
+
+    function fecharModalNovaCultura() {
+      document.getElementById('modalNovaCultura').classList.add('hidden');
+    }
+
+    function renderizarListaCulturasModal() {
+      const cont = document.getElementById('listaCulturasExistentes');
+      if (!cont) return;
+      cont.innerHTML = '';
+      listaCulturas.forEach(c => {
+        const normId = normalizarIdCultura(c.id);
+        const ehAtiva = normId === normalizarIdCultura(culturaAtual);
+        const ehPadrao = normId === 'soja' || normId === 'milho';
+        const item = document.createElement('div');
+        item.className = 'flex items-center justify-between p-1.5 px-2.5 rounded bg-slate-950 border border-slate-800 text-xs';
+        item.innerHTML = `
+          <span class="font-bold text-white flex items-center gap-1.5">
+            <span>${c.icone || obterIconeCultura(normId)}</span> ${c.label || c.nome}
+            <span class="text-[10px] text-slate-400 font-normal">(${c.semPadrao || 15} s/m)</span>
+            ${ehAtiva ? '<span class="text-[9px] bg-emerald-950 text-emerald-300 px-1.5 py-0.2 rounded border border-emerald-800">Ativa</span>' : ''}
+          </span>
+          ${!ehPadrao ? `<button type="button" onclick="excluirCultura('${normId}')" class="text-rose-400 hover:text-rose-300 p-0.5 text-xs font-bold" title="Remover cultura">&times;</button>` : ''}
+        `;
+        cont.appendChild(item);
+      });
+    }
+
+    function preencherCulturaRapida(nome, icone, sem) {
+      const inpNome = document.getElementById('nome_nova_cultura');
+      const selIcone = document.getElementById('icone_nova_cultura');
+      const inpSem = document.getElementById('sem_padrao_nova_cultura');
+      if (inpNome) {
+        inpNome.value = nome;
+        inpNome.focus();
+      }
+      if (selIcone && icone) selIcone.value = icone;
+      if (inpSem && sem !== undefined) inpSem.value = sem;
+    }
+
+    function salvarNovaCultura(event) {
+      if (event) event.preventDefault();
+      const nomeDigitado = document.getElementById('nome_nova_cultura').value.trim();
+      if (!nomeDigitado) return;
+
+      const idLimpo = normalizarIdCultura(nomeDigitado);
+      if (!idLimpo) return;
+
+      const icone = document.getElementById('icone_nova_cultura').value || obterIconeCultura(idLimpo);
+      const semPadrao = parseFloat(document.getElementById('sem_padrao_nova_cultura').value) || 15;
+
+      const jaExiste = listaCulturas.find(c => normalizarIdCultura(c.id) === idLimpo || normalizarIdCultura(c.nome) === idLimpo);
+      if (jaExiste) {
+        culturaAtual = normalizarIdCultura(jaExiste.id);
+        localStorage.setItem('cultura_selecionada', culturaAtual);
+        popularSelectCulturas();
+        popularSelectCulturaNovaVar();
+        renderizarFiltrosCulturaBanco();
+        trocarSafraECultura();
+        fecharModalNovaCultura();
+        return;
+      }
+
+      listaCulturas.push({
+        id: idLimpo,
+        nome: nomeDigitado,
+        label: nomeDigitado,
+        icone: icone,
+        semPadrao: semPadrao
+      });
+      salvarListaCulturas(true);
+
+      const copiarTalhoes = document.getElementById('chk_copiar_talhoes_cultura').checked;
+      const storageKey = `safra_${safraAtual}_${idLimpo}_talhoes_custom_v1`;
+      const firebaseKey = `safra_${safraAtual}_${idLimpo}/config_talhoes`;
+      const tecPadrao = tecPadraoCultura(idLimpo);
+
+      if (copiarTalhoes) {
+        const baseOrigem = (TALHOES && TALHOES.length > 0) ? TALHOES : TALHOES_PADRAO_SOJA_2026;
+        const clonados = baseOrigem.map((t, idx) => {
+          const item = {
+            id: t.id,
+            ordem: idx + 1,
+            gleba: t.gleba,
+            ha: Number(t.ha) || 0,
+            tipo: t.tipo || 'Gleba',
+            var: 'A DEFINIR',
+            sem: semPadrao,
+            tec_badge: tecPadrao,
+            dtP: 'A definir',
+            dtE: 'A definir'
+          };
+          atualizarToleranciasTalhao(item, idLimpo);
+          return item;
+        });
+        try {
+          localStorage.setItem(storageKey, JSON.stringify(clonados));
+          if (typeof firebase !== 'undefined' && firebase.apps.length) {
+            firebase.database().ref(firebaseKey).set(clonados);
+          }
+        } catch(e) {}
+      } else {
+        try {
+          localStorage.setItem(storageKey, JSON.stringify([]));
+        } catch(e) {}
+      }
+
+      culturaAtual = idLimpo;
+      localStorage.setItem('cultura_selecionada', culturaAtual);
+      popularSelectCulturas();
+      popularSelectCulturaNovaVar();
+      renderizarFiltrosCulturaBanco();
+      trocarSafraECultura();
+      fecharModalNovaCultura();
+      alert(`Cultura "${nomeDigitado}" cadastrada e aberta com sucesso!`);
+    }
+
+    function excluirCultura(id) {
+      const normId = normalizarIdCultura(id);
+      if (normId === 'soja' || normId === 'milho') {
+        alert('Soja e Milho são culturas padrão e não podem ser removidas.');
+        return;
+      }
+      if (!confirm('Deseja remover esta cultura da lista de seleção?')) return;
+      listaCulturas = listaCulturas.filter(c => normalizarIdCultura(c.id) !== normId);
+      salvarListaCulturas(true);
+      if (normalizarIdCultura(culturaAtual) === normId) {
+        culturaAtual = 'soja';
+        localStorage.setItem('cultura_selecionada', culturaAtual);
+      }
+      popularSelectCulturas();
+      popularSelectCulturaNovaVar();
+      renderizarFiltrosCulturaBanco();
+      renderizarListaCulturasModal();
+      trocarSafraECultura();
+    }
 
     // Popular o Select de Safras Dinamicamente
     function popularSelectSafras() {
@@ -2312,7 +2807,8 @@
 
     // Chaves de Storage e Referências do Firebase
     function obterChaves() {
-      if (safraAtual === '2026_2027' && culturaAtual === 'soja') {
+      const cultId = normalizarIdCultura(culturaAtual) || 'soja';
+      if (safraAtual === '2026_2027' && cultId === 'soja') {
         return {
           storageOperacoes: 'safra_soja_2026_operacoes_v2',
           storageTalhoes: 'safra_soja_2026_talhoes_custom_v2',
@@ -2321,32 +2817,52 @@
         };
       }
       return {
-        storageOperacoes: `safra_${safraAtual}_${culturaAtual}_operacoes_v2`,
-        storageTalhoes: `safra_${safraAtual}_${culturaAtual}_talhoes_custom_v1`,
-        firebaseOperacoes: `safra_${safraAtual}_${culturaAtual}/talhoes`,
-        firebaseTalhoes: `safra_${safraAtual}_${culturaAtual}/config_talhoes`
+        storageOperacoes: `safra_${safraAtual}_${cultId}_operacoes_v2`,
+        storageTalhoes: `safra_${safraAtual}_${cultId}_talhoes_custom_v1`,
+        firebaseOperacoes: `safra_${safraAtual}_${cultId}/talhoes`,
+        firebaseTalhoes: `safra_${safraAtual}_${cultId}/config_talhoes`
       };
+    }
+
+    // Ordenação automática em sequência cronológica pela Data de Plantio (dtP)
+    function reordenarTalhoes() {
+      const anoBase = obterAnoInicioSafra();
+      const indexados = TALHOES.map((t, idx) => {
+        const d = parsearDataPlantio(t.dtP, anoBase);
+        return { t, idx, ts: d ? d.getTime() : Number.POSITIVE_INFINITY };
+      });
+      indexados.sort((a, b) => (a.ts - b.ts) || (a.idx - b.idx));
+      TALHOES = indexados.map((item, i) => {
+        item.t.ordem = i + 1;
+        return item.t;
+      });
     }
 
     // Carregar Lista de Talhões para a safra e cultura selecionada
     function carregarTalhoesAtivos() {
       const chaves = obterChaves();
+      const cultId = normalizarIdCultura(culturaAtual) || 'soja';
       try {
         const custom = localStorage.getItem(chaves.storageTalhoes);
-        if (custom) {
-          TALHOES = JSON.parse(custom);
-          return;
+        if (custom !== null) {
+          const parsed = JSON.parse(custom);
+          if (Array.isArray(parsed)) {
+            TALHOES = parsed;
+            reordenarTalhoes();
+            return;
+          }
         }
       } catch(e) {}
 
       // Se não há customização prévia salva:
-      if (safraAtual === '2026_2027' && culturaAtual === 'soja') {
+      if (safraAtual === '2026_2027' && cultId === 'soja') {
         TALHOES = JSON.parse(JSON.stringify(TALHOES_PADRAO_SOJA_2026));
-      } else if (culturaAtual === 'milho') {
+      } else if (cultId === 'milho') {
         TALHOES = TALHOES_PADRAO_SOJA_2026.map(t => {
           return {
             ...t,
             var: 'HÍBRIDO MILHO',
+            sem: 3.5,
             tec_badge: 'VT PRO 4',
             tol_badge: 'GLIFOSATO',
             tol_plain: 'Tolera Glifosato (VT PRO 4)',
@@ -2354,8 +2870,26 @@
           };
         });
       } else {
-        TALHOES = JSON.parse(JSON.stringify(TALHOES_PADRAO_SOJA_2026));
+        const cultObj = obterCulturaObj(cultId);
+        const tecDefault = tecPadraoCultura(cultId);
+        TALHOES = TALHOES_PADRAO_SOJA_2026.map(t => {
+          const item = {
+            id: t.id,
+            ordem: t.ordem,
+            gleba: t.gleba,
+            ha: t.ha,
+            tipo: t.tipo,
+            var: 'A DEFINIR',
+            sem: cultObj.semPadrao || 15,
+            tec_badge: tecDefault,
+            dtP: 'A definir',
+            dtE: 'A definir'
+          };
+          atualizarToleranciasTalhao(item, cultId);
+          return item;
+        });
       }
+      reordenarTalhoes();
     }
 
     // Salvar Lista de Talhões localmente e no Firebase
@@ -2369,6 +2903,42 @@
         try {
           firebase.database().ref(chaves.firebaseTalhoes).set(TALHOES);
         } catch(e) {}
+      }
+    }
+
+    function atualizarToleranciasTalhao(t, cultIdParam = null) {
+      const tecUpper = String(t.tec_badge || '').toUpperCase();
+      const cultId = normalizarIdCultura(cultIdParam || culturaAtual) || 'soja';
+      const cultObj = obterCulturaObj(cultId);
+
+      if (tecUpper.includes('ENLIST') || tecUpper.includes('CONKESTA')) {
+        t.tol_badge = 'GLUFOSINATO';
+        t.tol_plain = 'Glifosato + Glufosinato + 2,4-D Colina';
+        t.tol_html = '<span class="text-purple-300 font-bold">Glifosato + <span class="badge-glufosinato px-1.5 py-0.5 rounded text-[10px]">GLUFOSINATO</span> + 2,4-D</span>';
+      } else if (tecUpper.includes('XTEND') || tecUpper.includes('I2X')) {
+        t.tol_badge = 'DICAMBA';
+        t.tol_plain = 'Glifosato + Dicamba';
+        t.tol_html = '<span class="text-sky-300 font-bold">Glifosato + Dicamba</span>';
+      } else if (tecUpper.includes('POWERCORE') || tecUpper.includes('LEPTRA') || tecUpper.includes('VIPTERA') || tecUpper.includes('GLTP')) {
+        t.tol_badge = 'GLUFOSINATO';
+        t.tol_plain = `Glifosato + Glufosinato (${t.tec_badge})`;
+        t.tol_html = `<span class="text-emerald-400 font-bold">${t.tec_badge}</span> <span class="text-slate-400 text-[10px]">(Glif.+Gluf.)</span>`;
+      } else if (tecUpper.includes('CLEARFIELD')) {
+        t.tol_badge = 'IMIDAZOLINONAS';
+        t.tol_plain = `Imidazolinonas (${t.tec_badge})`;
+        t.tol_html = '<span class="text-amber-300 font-bold">Imidazolinonas (Clearfield)</span>';
+      } else if (tecUpper.includes('CONVENCIONAL')) {
+        t.tol_badge = 'CONVENCIONAL';
+        t.tol_plain = 'Convencional (Atenção a herbicidas não seletivos)';
+        t.tol_html = '<span class="text-amber-300 font-bold">Convencional</span> <span class="text-rose-400 text-[10px]">(⚠️ Sem transgenia)</span>';
+      } else if (tecUpper.includes('IPRO') || tecUpper.includes('RR') || tecUpper.includes('GLIFOSATO') || tecUpper.includes('VT PRO')) {
+        t.tol_badge = 'GLIFOSATO';
+        t.tol_plain = cultId === 'soja' ? 'Apenas Glifosato (Proibido Dicamba / Glufosinato)' : `Tolera Glifosato (${t.tec_badge})`;
+        t.tol_html = cultId === 'soja' ? '<span class="text-emerald-400 font-bold">Apenas Glifosato</span>' : `<span class="text-emerald-400 font-bold">${t.tec_badge} (Glifosato)</span>`;
+      } else {
+        t.tol_badge = t.tec_badge || 'MANEJO';
+        t.tol_plain = `${t.tec_badge || 'Padrão'} - Manejo ${cultObj.nome}`;
+        t.tol_html = `<span class="text-emerald-400 font-bold">${t.tec_badge || 'Manejo Padrão'}</span>`;
       }
     }
 
@@ -2613,18 +3183,21 @@
       const tipoFiltro = document.getElementById('filtroTipo').value;
 
       return TALHOES.filter(t => {
+        const glebaStr = String(t.gleba || '');
+        const varStr = String(t.var || '');
+        const tecStr = String(t.tec_badge || '');
         const mBusca = !buscaRaw ||
-                       t.gleba.toLowerCase().includes(buscaRaw) ||
-                       normalizarTextoBusca(t.gleba).includes(buscaNorm) ||
-                       t.var.toLowerCase().includes(buscaRaw) ||
-                       normalizarTextoBusca(t.var).includes(buscaNorm) ||
-                       t.ordem.toString() === buscaRaw;
-        const mVar = (varFiltro === 'TODAS' || t.var === varFiltro || t.var.includes(varFiltro));
-        let mTec = (tecFiltro === 'TODAS' || t.tec_badge === tecFiltro);
+                       glebaStr.toLowerCase().includes(buscaRaw) ||
+                       normalizarTextoBusca(glebaStr).includes(buscaNorm) ||
+                       varStr.toLowerCase().includes(buscaRaw) ||
+                       normalizarTextoBusca(varStr).includes(buscaNorm) ||
+                       String(t.ordem || '') === buscaRaw;
+        const mVar = (varFiltro === 'TODAS' || varStr === varFiltro || varStr.includes(varFiltro));
+        let mTec = (tecFiltro === 'TODAS' || tecStr === tecFiltro);
         if (!mTec && tecFiltro !== 'TODAS') {
-          if (tecFiltro.includes('IPRO') && t.tec_badge.includes('IPRO')) mTec = true;
-          if (tecFiltro.includes('XTEND') && (t.tec_badge.includes('XTEND') || t.tec_badge.includes('I2X'))) mTec = true;
-          if (tecFiltro.includes('ENLIST') && t.tec_badge.includes('ENLIST')) mTec = true;
+          if (tecFiltro.includes('IPRO') && tecStr.includes('IPRO')) mTec = true;
+          if (tecFiltro.includes('XTEND') && (tecStr.includes('XTEND') || tecStr.includes('I2X'))) mTec = true;
+          if (tecFiltro.includes('ENLIST') && tecStr.includes('ENLIST')) mTec = true;
         }
         const mTipo = (tipoFiltro === 'TODOS' || t.tipo === tipoFiltro || (tipoFiltro === 'Gleba' && t.tipo !== 'Pivô'));
         return mBusca && mVar && mTec && mTipo;
@@ -2691,19 +3264,12 @@
       }
     }
 
-    // Calcular previsão R1 (~32 dias após emergência) tratando set/out/nov corretamente
+    // Calcular previsão R1 (~32 dias após emergência) tratando todos os meses e formatos
     function calcularPrevisaoR1(dtE, curto = false) {
       if (!dtE) return curto ? 'R1' : 'R1 (~32d)';
-      const mesesMap = { 'set': 8, 'out': 9, 'nov': 10, 'dez': 11, 'jan': 0, 'fev': 1, 'mar': 2 };
       const nomesMes = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
-      const m = String(dtE).trim().match(/^(\d{1,2})[-\/](\w{3}|\d{1,2})/i);
-      if (!m) return curto ? 'R1' : 'R1 (~32d)';
-      const dia = parseInt(m[1], 10);
-      const mesToken = m[2].toLowerCase();
-      const mesIdx = mesesMap[mesToken] !== undefined ? mesesMap[mesToken] : (parseInt(mesToken, 10) - 1);
-      if (isNaN(dia) || isNaN(mesIdx) || mesIdx < 0) return curto ? 'R1' : 'R1 (~32d)';
-      const anoBase = mesIdx >= 8 ? 2026 : 2027;
-      const d = new Date(anoBase, mesIdx, dia);
+      const d = parsearDataPlantio(dtE);
+      if (!d) return curto ? 'R1' : 'R1 (~32d)';
       d.setDate(d.getDate() + 31);
       const dStr = String(d.getDate()).padStart(2, '0');
       const mStr = nomesMes[d.getMonth()];
@@ -2720,7 +3286,12 @@
         }
         grupos[chave].itens.push(t.id);
         grupos[chave].somaHa += (Number(t.ha) || 0);
-        const tecKey = t.tec_badge.includes('ENLIST') ? 'ENLIST' : (t.tec_badge.includes('XTEND') ? 'XTEND' : 'IPRO');
+        const tecUpper = String(t.tec_badge || '').toUpperCase();
+        const tecKey = (tecUpper.includes('ENLIST') || tecUpper.includes('CONKESTA')) ? 'ENLIST'
+          : (tecUpper.includes('XTEND') || tecUpper.includes('I2X')) ? 'XTEND'
+          : tecUpper.includes('CONVENCIONAL') ? 'CONVENCIONAL'
+          : tecUpper.includes('CLEARFIELD') ? 'CLEARFIELD'
+          : 'IPRO';
         grupos[chave].tecs.add(tecKey);
       });
       return grupos;
@@ -2762,15 +3333,63 @@
       if (tbody) tbody.innerHTML = '';
       if (cardsContainer) cardsContainer.innerHTML = '';
 
+      if (!lista || lista.length === 0) {
+        const cultObj = obterCulturaObj(culturaAtual);
+        const temTalhoes = TALHOES && TALHOES.length > 0;
+        const msgTitulo = temTalhoes
+          ? 'Nenhuma gleba corresponde aos filtros atuais.'
+          : `Nenhuma gleba cadastrada para ${cultObj.label || cultObj.nome} nesta safra.`;
+        const msgSub = temTalhoes
+          ? 'Limpe os filtros ou ajuste sua busca para exibir as parcelas.'
+          : 'Clique em "➕ Nova Gleba" no topo para cadastrar os talhões desta cultura.';
+
+        if (tbody) {
+          tbody.innerHTML = `
+            <tr>
+              <td colspan="13" class="p-8 text-center text-slate-400">
+                <div class="text-2xl mb-1">${cultObj.icone || '🌿'}</div>
+                <div class="font-bold text-slate-200 text-sm">${msgTitulo}</div>
+                <div class="text-xs text-slate-400 mt-1">${msgSub}</div>
+                <div class="mt-3 flex items-center justify-center gap-2">
+                  ${temTalhoes
+                    ? '<button type="button" onclick="limparFiltros()" class="px-3 py-1.5 rounded-lg bg-slate-700 hover:bg-slate-600 text-white font-bold text-xs">Limpar Filtros</button>'
+                    : '<button type="button" onclick="abrirModalAdicionarTalhao()" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs">➕ Nova Gleba</button>'}
+                </div>
+              </td>
+            </tr>
+          `;
+        }
+        if (cardsContainer) {
+          cardsContainer.innerHTML = `
+            <div class="bg-slate-800/70 border border-slate-700 rounded-xl p-6 text-center space-y-2">
+              <div class="text-2xl">${cultObj.icone || '🌿'}</div>
+              <div class="font-bold text-slate-200 text-sm">${msgTitulo}</div>
+              <div class="text-xs text-slate-400">${msgSub}</div>
+              <div class="pt-1">
+                ${temTalhoes
+                  ? '<button type="button" onclick="limparFiltros()" class="px-3 py-1.5 rounded-lg bg-slate-700 hover:bg-slate-600 text-white font-bold text-xs">Limpar Filtros</button>'
+                  : '<button type="button" onclick="abrirModalAdicionarTalhao()" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs">➕ Nova Gleba</button>'}
+              </div>
+            </div>
+          `;
+        }
+        return;
+      }
+
       lista.forEach(t => {
         const reg = obterOuCriar(t.id);
         const proxF2 = calcularProximaData(reg.f1_data, 17);
         const proxF3 = calcularProximaData(reg.f2_data, 17);
         const proxF4 = calcularProximaData(reg.f3_data, 17);
 
+        const tecStr = String(t.tec_badge || 'CONVENCIONAL');
+        const tecUpper = tecStr.toUpperCase();
+        const cultId = normalizarIdCultura(culturaAtual) || 'soja';
+
         let tecBadgeClass = 'bg-emerald-950 text-emerald-300 border-emerald-800';
-        if (t.tec_badge.includes('XTEND')) tecBadgeClass = 'bg-sky-950 text-sky-300 border-sky-800';
-        if (t.tec_badge.includes('ENLIST')) tecBadgeClass = 'bg-purple-950 text-purple-200 border-purple-700';
+        if (tecUpper.includes('XTEND') || tecUpper.includes('I2X')) tecBadgeClass = 'bg-sky-950 text-sky-300 border-sky-800';
+        else if (tecUpper.includes('ENLIST') || tecUpper.includes('CONKESTA')) tecBadgeClass = 'bg-purple-950 text-purple-200 border-purple-700';
+        else if (tecUpper.includes('CONVENCIONAL') || tecUpper.includes('CLEARFIELD')) tecBadgeClass = 'bg-amber-950 text-amber-300 border-amber-800';
 
         const previsaoR1 = calcularPrevisaoR1(t.dtE, false);
         const previsaoR1Curta = calcularPrevisaoR1(t.dtE, true);
@@ -2805,11 +3424,19 @@
           const tr = document.createElement('tr');
           tr.className = ehMultiVar ? 'hover:bg-slate-700/40 transition border-b border-slate-700/60 bg-amber-950/10 border-l-2 border-l-amber-500/70' : 'hover:bg-slate-700/30 transition border-b border-slate-700/50';
           
-          let tolResumo = '<span class="text-emerald-400 font-medium">Tolera Glifosato</span>';
-          if (t.tec_badge.includes('XTEND')) {
+          let tolResumo = `<span class="text-emerald-400 font-medium">${tecStr}</span>`;
+          if (tecUpper.includes('XTEND') || tecUpper.includes('I2X')) {
             tolResumo = '<span class="text-sky-300 font-medium">Glifosato + Dicamba</span>';
-          } else if (t.tec_badge.includes('ENLIST')) {
+          } else if (tecUpper.includes('ENLIST') || tecUpper.includes('CONKESTA')) {
             tolResumo = '<span class="text-purple-300 font-bold">Glifosato + <span class="badge-glufosinato text-[9px] px-1">GLUFOSINATO</span> + 2,4-D</span>';
+          } else if (tecUpper.includes('POWERCORE') || tecUpper.includes('LEPTRA') || tecUpper.includes('VIPTERA') || tecUpper.includes('GLTP')) {
+            tolResumo = '<span class="text-emerald-300 font-medium">Glifosato + Glufosinato</span>';
+          } else if (tecUpper.includes('CLEARFIELD')) {
+            tolResumo = '<span class="text-amber-300 font-medium">Imidazolinonas (Clearfield)</span>';
+          } else if (tecUpper.includes('CONVENCIONAL')) {
+            tolResumo = '<span class="text-amber-300 font-medium">Convencional (Sem transgenia)</span>';
+          } else if (tecUpper.includes('IPRO') || tecUpper.includes('RR') || tecUpper.includes('GLIFOSATO') || tecUpper.includes('VT PRO')) {
+            tolResumo = '<span class="text-emerald-400 font-medium">Tolera Glifosato</span>';
           }
 
           tr.innerHTML = `
@@ -2824,20 +3451,20 @@
                   ✏️
                 </button>
               </div>
-              <div class="text-[11px] text-emerald-400 font-mono font-semibold">${t.ha.toFixed(2)} ha</div>
-              <div class="text-[10px] text-slate-400">${t.tipo}</div>
+              <div class="text-[11px] text-emerald-400 font-mono font-semibold">${(Number(t.ha) || 0).toFixed(2)} ha</div>
+              <div class="text-[10px] text-slate-400">${t.tipo || 'Gleba'}</div>
               ${badgeMultiDesktop}
             </td>
             <td class="p-2 min-w-[85px]">
               <span class="px-1.5 py-0.5 rounded bg-slate-800 text-slate-100 font-bold text-xs">${t.var}</span>
-              <div class="text-[10px] text-slate-400 mt-0.5">(${t.sem || 18} s/m)</div>
+              <div class="text-[10px] text-slate-400 mt-0.5">(${t.sem || obterCulturaObj(cultId).semPadrao || 15} s/m)</div>
             </td>
             <td class="p-2 min-w-[125px]">
               <div class="flex items-center gap-1 flex-wrap">
                 <span class="px-1.5 py-0.5 rounded text-[10px] font-extrabold border ${tecBadgeClass}">
-                  ${t.tec_badge}
+                  ${tecStr}
                 </span>
-                ${t.tec_badge.includes('ENLIST') ? '<span class="badge-gluf-alerta">GLUFOSINATO</span>' : ''}
+                ${(tecUpper.includes('ENLIST') || tecUpper.includes('CONKESTA')) ? '<span class="badge-gluf-alerta">GLUFOSINATO</span>' : ''}
               </div>
               <div class="text-[10px] mt-0.5 leading-tight">${tolResumo}</div>
             </td>
@@ -2917,11 +3544,19 @@
             : 'bg-slate-800/95 border border-slate-700/80 rounded-xl p-3 shadow-md space-y-2.5 max-w-full overflow-hidden');
           
           // Badge direto e conciso de tecnologia
-          let badgeTecnologiaCard = '<span class="text-[10px] font-semibold px-2 py-0.5 rounded bg-emerald-950 text-emerald-300 border border-emerald-800">IPRO (Glifosato)</span>';
-          if (t.tec_badge.includes('XTEND')) {
+          let badgeTecnologiaCard = `<span class="text-[10px] font-semibold px-2 py-0.5 rounded bg-emerald-950 text-emerald-300 border border-emerald-800">${tecStr}</span>`;
+          if (tecUpper.includes('XTEND') || tecUpper.includes('I2X')) {
             badgeTecnologiaCard = '<span class="text-[10px] font-bold px-2 py-0.5 rounded bg-sky-950 text-sky-300 border border-sky-800">XTEND (Glif.+Dicamba)</span>';
-          } else if (t.tec_badge.includes('ENLIST')) {
+          } else if (tecUpper.includes('ENLIST') || tecUpper.includes('CONKESTA')) {
             badgeTecnologiaCard = '<span class="badge-glufosinato text-[10px]">GLUFOSINATO</span>';
+          } else if (tecUpper.includes('POWERCORE') || tecUpper.includes('LEPTRA') || tecUpper.includes('VIPTERA') || tecUpper.includes('GLTP')) {
+            badgeTecnologiaCard = `<span class="text-[10px] font-semibold px-2 py-0.5 rounded bg-emerald-950 text-emerald-300 border border-emerald-800">${tecStr} (Glif.+Gluf.)</span>`;
+          } else if (tecUpper.includes('CLEARFIELD')) {
+            badgeTecnologiaCard = `<span class="text-[10px] font-semibold px-2 py-0.5 rounded bg-amber-950 text-amber-300 border border-amber-800">${tecStr}</span>`;
+          } else if (tecUpper.includes('CONVENCIONAL')) {
+            badgeTecnologiaCard = '<span class="text-[10px] font-semibold px-2 py-0.5 rounded bg-amber-950 text-amber-300 border border-amber-800">CONVENCIONAL</span>';
+          } else if (tecUpper.includes('IPRO') || tecUpper.includes('RR') || tecUpper.includes('VT PRO')) {
+            badgeTecnologiaCard = `<span class="text-[10px] font-semibold px-2 py-0.5 rounded bg-emerald-950 text-emerald-300 border border-emerald-800">${tecStr} (Glifosato)</span>`;
           }
 
           card.innerHTML = `
@@ -3071,9 +3706,12 @@
       lista.forEach(t => {
         const reg = obterOuCriar(t.id);
 
+        const tecStr = String(t.tec_badge || 'CONVENCIONAL');
+        const tecUpper = tecStr.toUpperCase();
         let badgeTecClass = 'bg-emerald-100 text-emerald-800 border-emerald-400';
-        if (t.tec_badge.includes('XTEND')) badgeTecClass = 'bg-sky-100 text-sky-800 border-sky-400';
-        if (t.tec_badge.includes('ENLIST')) badgeTecClass = 'bg-purple-100 text-purple-900 border-purple-400';
+        if (tecUpper.includes('XTEND') || tecUpper.includes('I2X')) badgeTecClass = 'bg-sky-100 text-sky-800 border-sky-400';
+        else if (tecUpper.includes('ENLIST') || tecUpper.includes('CONKESTA')) badgeTecClass = 'bg-purple-100 text-purple-900 border-purple-400';
+        else if (tecUpper.includes('CONVENCIONAL') || tecUpper.includes('CLEARFIELD')) badgeTecClass = 'bg-amber-100 text-amber-800 border-amber-400';
 
         // 1. LINHA DA TABELA DE IMPRESSÃO
         if (tbody) {
@@ -3082,13 +3720,13 @@
           tr.innerHTML = `
             <td class="p-1.5 border border-slate-300 text-center font-bold text-slate-800 font-mono">${t.ordem}</td>
             <td class="p-1.5 border border-slate-300 font-bold text-slate-900">${t.gleba}</td>
-            <td class="p-1.5 border border-slate-300 text-right font-mono font-semibold">${t.ha.toFixed(2)}</td>
+            <td class="p-1.5 border border-slate-300 text-right font-mono font-semibold">${(Number(t.ha) || 0).toFixed(2)}</td>
             <td class="p-1.5 border border-slate-300">
               <strong>${t.var}</strong> <span class="text-slate-500 text-[9px]">(${t.sem || 18})</span>
             </td>
             <td class="p-1.5 border border-slate-300">
-              <span class="inline-block px-1.5 py-0.5 rounded text-[9px] font-bold border ${badgeTecClass} mb-0.5">${t.tec_badge}</span>
-              <div class="text-[9.5px] leading-tight mt-0.5 text-slate-700">${t.tol_html}</div>
+              <span class="inline-block px-1.5 py-0.5 rounded text-[9px] font-bold border ${badgeTecClass} mb-0.5">${tecStr}</span>
+              <div class="text-[9.5px] leading-tight mt-0.5 text-slate-700">${t.tol_html || t.tol_plain || ''}</div>
             </td>
             <td class="p-1.5 border border-slate-300 text-center text-[10px]">
               P: ${t.dtP}<br>E: ${t.dtE}
@@ -3235,12 +3873,14 @@
       if (headerHaBadge) headerHaBadge.innerText = fmt(totalHa);
       const resumoTopo = document.getElementById('resumoTopoTexto');
       if (resumoTopo) resumoTopo.innerText = `${fmt(totalHa)} • ${TALHOES.length} Parcelas em Ordem de Plantio`;
+      const resumoFichaPdf = document.getElementById('resumoFichaPdf');
+      if (resumoFichaPdf) resumoFichaPdf.innerHTML = `Área Total: <strong>${fmt(totalHa)} (${TALHOES.length} Parcelas)</strong>`;
     }
 
     // CÁLCULO EM TEMPO REAL: HECTARES QUE FALTAM FAZER DE APLICAÇÃO
     function atualizarHectaresPendentes() {
       atualizarKpisTopo();
-      const AREA_TOTAL_SAFRA = TALHOES.reduce((acc, t) => acc + (Number(t.ha) || 0), 0) || 4391.81;
+      const AREA_TOTAL_SAFRA = TALHOES.reduce((acc, t) => acc + (Number(t.ha) || 0), 0);
       let feitoF1 = 0, feitoF2 = 0, feitoF3 = 0, feitoF4 = 0;
       let qtdFeitoF1 = 0, qtdFeitoF2 = 0, qtdFeitoF3 = 0, qtdFeitoF4 = 0;
 
@@ -3274,10 +3914,15 @@
       const totalHectaresPulverizacao = AREA_TOTAL_SAFRA * 4; // 4 aplicações completas (+17d)
       const totalFeitoGeral = feitoF1 + feitoF2 + feitoF3 + feitoF4;
       const totalFaltaGeral = faltaF1 + faltaF2 + faltaF3 + faltaF4;
-      const pctGeral = Math.round((totalFeitoGeral / totalHectaresPulverizacao) * 100);
+      const pctGeral = totalHectaresPulverizacao > 0 ? Math.round((totalFeitoGeral / totalHectaresPulverizacao) * 100) : 0;
 
       // Formatação brasileira
       const fmtHa = (val) => val.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' ha';
+
+      const elSubtituloSafra = document.getElementById('subtituloTotalSafra');
+      if (elSubtituloSafra) {
+        elSubtituloSafra.innerText = `Total da safra: ${fmtHa(AREA_TOTAL_SAFRA)} por aplicação (4 aplicações = ${fmtHa(totalHectaresPulverizacao)} total)`;
+      }
 
       // Atualizar no topo
       const elTotalPendente = document.getElementById('haTotalPendente');
@@ -3292,7 +3937,7 @@
       const elFeitoF1 = document.getElementById('haFeitoF1');
       if (elFeitoF1) elFeitoF1.innerText = fmtHa(feitoF1);
       const elPctF1 = document.getElementById('pctF1');
-      const pct1 = Math.round((feitoF1 / AREA_TOTAL_SAFRA) * 100);
+      const pct1 = AREA_TOTAL_SAFRA > 0 ? Math.round((feitoF1 / AREA_TOTAL_SAFRA) * 100) : 0;
       if (elPctF1) elPctF1.innerText = `${pct1}%`;
       const elBarF1 = document.getElementById('barF1');
       if (elBarF1) elBarF1.style.width = `${pct1}%`;
@@ -3305,7 +3950,7 @@
       const elFeitoF2 = document.getElementById('haFeitoF2');
       if (elFeitoF2) elFeitoF2.innerText = fmtHa(feitoF2);
       const elPctF2 = document.getElementById('pctF2');
-      const pct2 = Math.round((feitoF2 / AREA_TOTAL_SAFRA) * 100);
+      const pct2 = AREA_TOTAL_SAFRA > 0 ? Math.round((feitoF2 / AREA_TOTAL_SAFRA) * 100) : 0;
       if (elPctF2) elPctF2.innerText = `${pct2}%`;
       const elBarF2 = document.getElementById('barF2');
       if (elBarF2) elBarF2.style.width = `${pct2}%`;
@@ -3318,7 +3963,7 @@
       const elFeitoF3 = document.getElementById('haFeitoF3');
       if (elFeitoF3) elFeitoF3.innerText = fmtHa(feitoF3);
       const elPctF3 = document.getElementById('pctF3');
-      const pct3 = Math.round((feitoF3 / AREA_TOTAL_SAFRA) * 100);
+      const pct3 = AREA_TOTAL_SAFRA > 0 ? Math.round((feitoF3 / AREA_TOTAL_SAFRA) * 100) : 0;
       if (elPctF3) elPctF3.innerText = `${pct3}%`;
       const elBarF3 = document.getElementById('barF3');
       if (elBarF3) elBarF3.style.width = `${pct3}%`;
@@ -3331,7 +3976,7 @@
       const elFeitoF4 = document.getElementById('haFeitoF4');
       if (elFeitoF4) elFeitoF4.innerText = fmtHa(feitoF4);
       const elPctF4 = document.getElementById('pctF4');
-      const pct4 = Math.round((feitoF4 / AREA_TOTAL_SAFRA) * 100);
+      const pct4 = AREA_TOTAL_SAFRA > 0 ? Math.round((feitoF4 / AREA_TOTAL_SAFRA) * 100) : 0;
       if (elPctF4) elPctF4.innerText = `${pct4}%`;
       const elBarF4 = document.getElementById('barF4');
       if (elBarF4) elBarF4.style.width = `${pct4}%`;
@@ -3378,6 +4023,13 @@
     let bancoVariedades = [];
     let filtroCulturaSementesAtivo = 'TODAS';
 
+    function formatarNomeCulturaBanco(cultId) {
+      const obj = listaCulturas.find(c => normalizarIdCultura(c.id) === cultId);
+      if (obj) return obj.nome || obj.label;
+      const mapaNomes = { soja: 'Soja', milho: 'Milho', feijao: 'Feijão', algodao: 'Algodão', arroz: 'Arroz', trigo: 'Trigo', sorgo: 'Sorgo', cafe: 'Café' };
+      return mapaNomes[cultId] || (cultId ? cultId.charAt(0).toUpperCase() + cultId.slice(1) : 'Outra');
+    }
+
     async function carregarBancoVariedades() {
       // 1. Carregar do armazenamento local ou padrão inicial
       try {
@@ -3398,9 +4050,9 @@
           const sementesOficiais = await resp.json();
           let novosAdicionados = 0;
           sementesOficiais.forEach(item => {
-            const existe = bancoVariedades.some(v => 
-              v.nome.trim().toUpperCase() === item.nome.trim().toUpperCase() && 
-              v.cultura.toLowerCase() === item.cultura.toLowerCase()
+            const existe = bancoVariedades.some(v =>
+              String(v.nome || '').trim().toUpperCase() === String(item.nome || '').trim().toUpperCase() &&
+              normalizarIdCultura(v.cultura) === normalizarIdCultura(item.cultura)
             );
             if (!existe) {
               bancoVariedades.push(item);
@@ -3418,14 +4070,17 @@
 
       atualizarContadorSementesUI();
       popularSelectsVariedades();
+      renderizarFiltrosCulturaBanco();
     }
 
     function atualizarContadorSementesUI() {
       const elContador = document.getElementById('totalSementesContador');
       if (elContador) {
-        const qtdSoja = bancoVariedades.filter(v => v.cultura === 'soja').length;
-        const qtdMilho = bancoVariedades.filter(v => v.cultura === 'milho').length;
-        elContador.innerText = `${bancoVariedades.length} cultivares catalogadas (${qtdSoja} Soja • ${qtdMilho} Milho)`;
+        const qtdSoja = bancoVariedades.filter(v => normalizarIdCultura(v.cultura) === 'soja').length;
+        const qtdMilho = bancoVariedades.filter(v => normalizarIdCultura(v.cultura) === 'milho').length;
+        const qtdOutras = bancoVariedades.length - qtdSoja - qtdMilho;
+        const textoOutras = qtdOutras > 0 ? ` • ${qtdOutras} Outras` : '';
+        elContador.innerText = `${bancoVariedades.length} cultivares catalogadas (${qtdSoja} Soja • ${qtdMilho} Milho${textoOutras})`;
       }
     }
 
@@ -3445,22 +4100,27 @@
 
     function escutarBancoVariedadesNuvem() {
       if (typeof firebase === 'undefined' || !firebase.apps.length) return;
-      firebase.database().ref('banco_variedades').on('value', snap => {
+      const ref = firebase.database().ref('banco_variedades');
+      ref.off();
+      ref.on('value', snap => {
         const val = snap.val();
         if (val && Array.isArray(val) && val.length > 0) {
           bancoVariedades = val;
           try { localStorage.setItem('banco_variedades_v1', JSON.stringify(bancoVariedades)); } catch(e) {}
           atualizarContadorSementesUI();
           popularSelectsVariedades();
+          renderizarFiltrosCulturaBanco();
         }
       });
     }
 
     carregarBancoVariedades();
 
-    // Popular os <select> de variedades conforme a cultura atual
+    // Popular os <select> de variedades conforme a cultura atual (com normalização sem acentos)
     function popularSelectsVariedades(selecionarNome = null, contexto = null) {
-      const lista = bancoVariedades.filter(v => v.cultura === culturaAtual);
+      const cultNorm = normalizarIdCultura(culturaAtual);
+      const cultObj = obterCulturaObj(cultNorm);
+      const lista = bancoVariedades.filter(v => normalizarIdCultura(v.cultura) === cultNorm);
       const ids = ['edit_var_select', 'div_var_b_select', 'add_var_select'];
 
       ids.forEach(selectId => {
@@ -3481,7 +4141,7 @@
         Object.keys(grupos).sort().forEach(tec => {
           html += `<optgroup label="${tec} (${grupos[tec].length} variedades)">`;
           grupos[tec].sort((a,b) => a.nome.localeCompare(b.nome)).forEach(v => {
-            html += `<option value="${v.nome}" data-tec="${v.tec}" data-sem="${v.sem || (culturaAtual === 'milho' ? 3.5 : 18)}">${v.nome} - ${v.tec}</option>`;
+            html += `<option value="${v.nome}" data-tec="${v.tec || 'CONVENCIONAL'}" data-sem="${v.sem || cultObj.semPadrao || 15}">${v.nome} - ${v.tec || 'CONVENCIONAL'}</option>`;
           });
           html += '</optgroup>';
         });
@@ -3522,6 +4182,12 @@
 
       const selTec = document.getElementById(selectTecId);
       if (selTec && tec) {
+        if (!Array.from(selTec.options).some(o => o.value === tec)) {
+          const novaOpt = document.createElement('option');
+          novaOpt.value = tec;
+          novaOpt.text = tec;
+          selTec.appendChild(novaOpt);
+        }
         selTec.value = tec;
       }
 
@@ -3531,28 +4197,63 @@
       }
     }
 
+    // Renderizar botões de filtro por cultura dentro do modal do Banco de Sementes
+    function renderizarFiltrosCulturaBanco() {
+      const cont = document.getElementById('filtrosCulturaSementes');
+      if (!cont) return;
+
+      const mapa = new Map();
+      listaCulturas.forEach(c => {
+        const idNorm = normalizarIdCultura(c.id);
+        mapa.set(idNorm, { id: idNorm, nome: c.nome || c.label, icone: c.icone || obterIconeCultura(idNorm) });
+      });
+      bancoVariedades.forEach(v => {
+        const idNorm = normalizarIdCultura(v.cultura);
+        if (idNorm && !mapa.has(idNorm)) {
+          mapa.set(idNorm, { id: idNorm, nome: formatarNomeCulturaBanco(idNorm), icone: obterIconeCultura(idNorm) });
+        }
+      });
+
+      let html = `<button type="button" data-cultura="TODAS" onclick="mudarFiltroCulturaBanco('TODAS')" class="px-2.5 py-1 rounded-full bg-emerald-600 text-white font-bold transition">Todas</button>`;
+      mapa.forEach((c) => {
+        html += `<button type="button" data-cultura="${c.id}" onclick="mudarFiltroCulturaBanco('${c.id}')" class="px-2.5 py-1 rounded-full bg-slate-800 text-slate-300 font-semibold hover:bg-slate-700 transition">${c.icone} ${c.nome}</button>`;
+      });
+      cont.innerHTML = html;
+
+      // Reaplicar estilo no filtro ativo
+      cont.querySelectorAll('button[data-cultura]').forEach(btn => {
+        const cBtn = btn.getAttribute('data-cultura');
+        if (cBtn === filtroCulturaSementesAtivo || (cBtn !== 'TODAS' && normalizarIdCultura(cBtn) === normalizarIdCultura(filtroCulturaSementesAtivo))) {
+          btn.className = 'px-2.5 py-1 rounded-full bg-emerald-600 text-white font-bold transition';
+        } else {
+          btn.className = 'px-2.5 py-1 rounded-full bg-slate-800 text-slate-300 font-semibold hover:bg-slate-700 transition';
+        }
+      });
+    }
+
     // Modal de Gerenciar Todas as Variedades
     function abrirModalGerenciarVariedades() {
       atualizarContadorSementesUI();
       const inpBusca = document.getElementById('buscaSementesBanco');
       if (inpBusca) inpBusca.value = '';
       filtroCulturaSementesAtivo = 'TODAS';
+      renderizarFiltrosCulturaBanco();
       mudarFiltroCulturaBanco('TODAS');
       document.getElementById('modalBancoVariedades').classList.remove('hidden');
     }
 
     function mudarFiltroCulturaBanco(cultura) {
-      filtroCulturaSementesAtivo = cultura;
-      ['todas', 'soja', 'milho'].forEach(c => {
-        const btn = document.getElementById(`btn-filtro-sem-${c}`);
-        if (btn) {
-          if (c.toUpperCase() === cultura.toUpperCase()) {
-            btn.className = 'px-2.5 py-1 rounded-full bg-emerald-600 text-white font-bold transition';
-          } else {
-            btn.className = 'px-2.5 py-1 rounded-full bg-slate-800 text-slate-300 font-semibold hover:bg-slate-700 transition';
-          }
-        }
-      });
+      filtroCulturaSementesAtivo = cultura === 'TODAS' ? 'TODAS' : normalizarIdCultura(cultura);
+      const cont = document.getElementById('filtrosCulturaSementes');
+      if (cont) {
+        cont.querySelectorAll('button[data-cultura]').forEach(btn => {
+          const cBtn = btn.getAttribute('data-cultura');
+          const ativo = cBtn === filtroCulturaSementesAtivo || (cBtn !== 'TODAS' && normalizarIdCultura(cBtn) === filtroCulturaSementesAtivo);
+          btn.className = ativo
+            ? 'px-2.5 py-1 rounded-full bg-emerald-600 text-white font-bold transition'
+            : 'px-2.5 py-1 rounded-full bg-slate-800 text-slate-300 font-semibold hover:bg-slate-700 transition';
+        });
+      }
       filtrarListaSementesBanco();
     }
 
@@ -3563,12 +4264,14 @@
 
       let lista = bancoVariedades;
       if (filtroCulturaSementesAtivo !== 'TODAS') {
-        lista = lista.filter(v => v.cultura === filtroCulturaSementesAtivo);
+        const alvoNorm = normalizarIdCultura(filtroCulturaSementesAtivo);
+        lista = lista.filter(v => normalizarIdCultura(v.cultura) === alvoNorm);
       }
 
       if (termo) {
         lista = lista.filter(v => 
           v.nome.toLowerCase().includes(termo) ||
+          (v.cultura && v.cultura.toLowerCase().includes(termo)) ||
           (v.tec && v.tec.toLowerCase().includes(termo)) ||
           (v.tolerancias && v.tolerancias.toLowerCase().includes(termo)) ||
           (v.nomes_registro && v.nomes_registro.some(nr => nr.toLowerCase().includes(termo)))
@@ -3590,24 +4293,27 @@
         return;
       }
 
-      lista.sort((a,b) => a.cultura.localeCompare(b.cultura) || a.nome.localeCompare(b.nome)).forEach(v => {
+      lista.sort((a,b) => normalizarIdCultura(a.cultura).localeCompare(normalizarIdCultura(b.cultura)) || a.nome.localeCompare(b.nome)).forEach(v => {
         const item = document.createElement('div');
         item.className = 'flex items-center justify-between gap-2 p-2 bg-slate-950 rounded-lg border border-slate-800 text-xs hover:border-slate-700 transition';
         
+        const tecStr = String(v.tec || 'CONVENCIONAL');
+        const tecUpper = tecStr.toUpperCase();
+        const cultNorm = normalizarIdCultura(v.cultura);
         let tecCor = 'bg-slate-800 text-slate-300';
-        if (v.tec.includes('XTEND') || v.tec.includes('I2X')) tecCor = 'bg-sky-950 text-sky-300 border border-sky-800';
-        else if (v.tec.includes('ENLIST') || v.tec.includes('CONKESTA')) tecCor = 'bg-amber-950 text-amber-300 border border-amber-800';
-        else if (v.tec.includes('IPRO') || v.tec.includes('RR')) tecCor = 'bg-emerald-950 text-emerald-300 border border-emerald-800';
+        if (tecUpper.includes('XTEND') || tecUpper.includes('I2X')) tecCor = 'bg-sky-950 text-sky-300 border border-sky-800';
+        else if (tecUpper.includes('ENLIST') || tecUpper.includes('CONKESTA') || tecUpper.includes('CONVENCIONAL')) tecCor = 'bg-amber-950 text-amber-300 border border-amber-800';
+        else if (tecUpper.includes('IPRO') || tecUpper.includes('RR') || tecUpper.includes('VT PRO')) tecCor = 'bg-emerald-950 text-emerald-300 border border-emerald-800';
 
         item.innerHTML = `
           <div class="min-w-0 flex-1">
             <div class="font-bold text-white flex items-center gap-1.5 flex-wrap">
-              <span>${v.cultura === 'soja' ? '🌱' : (v.cultura === 'milho' ? '🌽' : '🌾')}</span>
+              <span>${obterIconeCultura(cultNorm)}</span>
               <span class="truncate">${v.nome}</span>
-              <span class="text-[9px] px-1.5 py-0.5 rounded font-mono ${tecCor}">${v.tec}</span>
+              <span class="text-[9px] px-1.5 py-0.5 rounded font-mono ${tecCor}">${tecStr}</span>
               ${v.fonte ? `<span class="text-[8px] text-slate-500 font-normal">(${v.fonte.includes('Receitas') ? 'Receitas Agrícolas' : v.fonte})</span>` : ''}
             </div>
-            <div class="text-[10px] text-slate-400 mt-0.5">${v.tolerancias || 'Sem restrições'} • ${v.sem || (v.cultura === 'milho' ? 3.5 : 18)} sem/m</div>
+            <div class="text-[10px] text-slate-400 mt-0.5">${v.tolerancias || 'Sem restrições'} • ${v.sem || (cultNorm === 'milho' ? 3.5 : 18)} sem/m</div>
           </div>
           <button onclick="excluirVariedadeBanco('${v.id}')" class="text-slate-500 hover:text-rose-400 p-1 text-sm shrink-0" title="Excluir do banco">&times;</button>
         `;
@@ -3624,16 +4330,33 @@
       bancoVariedades = bancoVariedades.filter(x => x.id !== id);
       salvarBancoVariedades(true);
       popularSelectsVariedades();
+      renderizarFiltrosCulturaBanco();
       filtrarListaSementesBanco();
     }
 
     // Modal de Cadastrar Nova Variedade
     let contextoCadastroVar = 'geral';
 
+    function popularSelectCulturaNovaVar() {
+      const sel = document.getElementById('nv_cultura');
+      if (!sel) return;
+      const atual = normalizarIdCultura(sel.value || culturaAtual);
+      let html = '';
+      listaCulturas.forEach(c => {
+        const idNorm = normalizarIdCultura(c.id);
+        html += `<option value="${idNorm}">${c.icone || obterIconeCultura(idNorm)} ${c.nome || c.label}</option>`;
+      });
+      sel.innerHTML = html;
+      sel.value = listaCulturas.some(c => normalizarIdCultura(c.id) === atual) ? atual : 'soja';
+    }
+
     function abrirModalNovaVariedade(origem = 'geral') {
       contextoCadastroVar = origem;
+      popularSelectCulturaNovaVar();
       document.getElementById('origem_cadastro_var').value = origem;
-      document.getElementById('nv_cultura').value = culturaAtual;
+      const cultId = normalizarIdCultura(culturaAtual);
+      document.getElementById('nv_cultura').value = listaCulturas.some(c => normalizarIdCultura(c.id) === cultId) ? cultId : 'soja';
+      document.getElementById('nv_sem').value = obterCulturaObj(cultId).semPadrao || 15;
       atualizarOpcoesTecNovaVar();
       document.getElementById('nv_nome').value = '';
       document.getElementById('modalNovaVariedade').classList.remove('hidden');
@@ -3644,7 +4367,7 @@
     }
 
     function atualizarOpcoesTecNovaVar() {
-      const cult = document.getElementById('nv_cultura').value;
+      const cult = normalizarIdCultura(document.getElementById('nv_cultura').value);
       const selTec = document.getElementById('nv_tec');
       if (!selTec) return;
       if (cult === 'milho') {
@@ -3652,14 +4375,35 @@
           <option value="VT PRO 4">VT PRO 4 (Glifosato)</option>
           <option value="VIPTERA 3">VIPTERA 3 (Glifosato / Glufosinato)</option>
           <option value="POWERCORE ULTRA">POWERCORE ULTRA (Glifosato / Glufosinato)</option>
+          <option value="LEPTRA">LEPTRA (Glifosato / Glufosinato)</option>
           <option value="CONVENCIONAL">CONVENCIONAL</option>
         `;
-      } else {
+      } else if (cult === 'soja') {
         selTec.innerHTML = `
           <option value="IPRO / RR2 PRO">IPRO / RR2 PRO (Apenas Glifosato)</option>
           <option value="XTEND / I2X">XTEND / I2X (Glifosato + Dicamba)</option>
           <option value="CONKESTA ENLIST">CONKESTA ENLIST (Glifosato + Glufosinato + 2,4-D)</option>
           <option value="CONVENCIONAL">CONVENCIONAL</option>
+        `;
+      } else if (cult === 'algodao') {
+        selTec.innerHTML = `
+          <option value="GLYTOL LIBERTYLINK TWINLINK PLUS (GLTP)">GLTP (Glifosato + Glufosinato)</option>
+          <option value="B3RF / ROUNDUP READY FLEX">B3RF / RR Flex (Glifosato)</option>
+          <option value="ENLIST">ENLIST (Glifosato + Glufosinato + 2,4-D)</option>
+          <option value="CONVENCIONAL">CONVENCIONAL</option>
+        `;
+      } else if (cult === 'arroz') {
+        selTec.innerHTML = `
+          <option value="CLEARFIELD · ARROZ">CLEARFIELD (Imidazolinonas)</option>
+          <option value="PROVIA">PROVIA (Quizalofop)</option>
+          <option value="CONVENCIONAL">CONVENCIONAL</option>
+        `;
+      } else {
+        selTec.innerHTML = `
+          <option value="CONVENCIONAL">CONVENCIONAL</option>
+          <option value="RR / GLIFOSATO">RR / GLIFOSATO</option>
+          <option value="CLEARFIELD">CLEARFIELD (Imidazolinonas)</option>
+          <option value="OUTRA TECNOLOGIA">OUTRA TECNOLOGIA</option>
         `;
       }
     }
@@ -3667,16 +4411,19 @@
     function salvarNovaVariedadeNoBanco(event) {
       if (event) event.preventDefault();
       const nome = document.getElementById('nv_nome').value.trim().toUpperCase();
-      const cult = document.getElementById('nv_cultura').value;
+      const cult = normalizarIdCultura(document.getElementById('nv_cultura').value);
       const tec = document.getElementById('nv_tec').value;
-      const sem = parseFloat(document.getElementById('nv_sem').value) || 18;
+      const sem = parseFloat(document.getElementById('nv_sem').value) || obterCulturaObj(cult).semPadrao || 15;
 
       if (!nome) return;
 
-      let tolerancias = 'Glifosato';
-      if (tec.includes('ENLIST')) tolerancias = 'Glifosato + Glufosinato + 2,4-D';
-      else if (tec.includes('XTEND')) tolerancias = 'Glifosato + Dicamba';
-      else if (tec.includes('POWERCORE') || tec.includes('VIPTERA')) tolerancias = 'Glifosato + Glufosinato';
+      const tecUpper = String(tec || '').toUpperCase();
+      let tolerancias = 'Convencional (Atenção a herbicidas não seletivos)';
+      if (tecUpper.includes('ENLIST') || tecUpper.includes('CONKESTA')) tolerancias = 'Glifosato + Glufosinato + 2,4-D';
+      else if (tecUpper.includes('XTEND') || tecUpper.includes('I2X')) tolerancias = 'Glifosato + Dicamba';
+      else if (tecUpper.includes('POWERCORE') || tecUpper.includes('VIPTERA') || tecUpper.includes('LEPTRA') || tecUpper.includes('GLTP')) tolerancias = 'Glifosato + Glufosinato';
+      else if (tecUpper.includes('CLEARFIELD')) tolerancias = 'Imidazolinonas (Clearfield)';
+      else if (tecUpper.includes('IPRO') || tecUpper.includes('RR') || tecUpper.includes('GLIFOSATO') || tecUpper.includes('VT PRO')) tolerancias = 'Glifosato';
 
       const nova = {
         id: 'var_' + Date.now(),
@@ -3690,6 +4437,7 @@
       bancoVariedades.push(nova);
       salvarBancoVariedades(true);
       popularSelectsVariedades();
+      renderizarFiltrosCulturaBanco();
 
       fecharModalNovaVariedade();
 
@@ -3724,7 +4472,9 @@
       const elSafra = document.getElementById('seletorSafra');
       const elCultura = document.getElementById('seletorCultura');
       if (elSafra) safraAtual = elSafra.value;
-      if (elCultura) culturaAtual = elCultura.value;
+      if (elCultura && elCultura.value !== '__NOVA_CULTURA__') {
+        culturaAtual = normalizarIdCultura(elCultura.value) || 'soja';
+      }
 
       localStorage.setItem('safra_selecionada', safraAtual);
       localStorage.setItem('cultura_selecionada', culturaAtual);
@@ -3736,51 +4486,85 @@
       iniciarEscutaTempoReal();
       escutarTalhoesConfigNuvem();
       escutarSafrasNuvem();
-      popularSelectSafras();
+      escutarCulturasNuvem();
       escutarBancoVariedadesNuvem();
-      popularSelectsVariedades();
-      atualizarTextosCultura();
-      popularFiltrosDinamicos();
 
+      popularSelectSafras();
+      popularSelectCulturas();
+      popularSelectCulturaNovaVar();
+      popularSelectsVariedades();
       atualizarTextosCultura();
       popularFiltrosDinamicos();
       renderizar();
     }
 
     function atualizarTextosCultura() {
-      const ehMilho = culturaAtual === 'milho';
+      const cultNorm = normalizarIdCultura(culturaAtual) || 'soja';
+      const cultObj = obterCulturaObj(cultNorm);
       const safraObj = listaSafras.find(s => s.id === safraAtual);
-      const labelSafra = safraObj ? safraObj.nome.replace(' (Atual)', '') : safraAtual.replace('_', '/');
-      const nomeCultura = ehMilho ? 'Milho' : 'Soja';
+      const labelSafra = safraObj ? safraObj.nome.replace(' (Atual)', '') : safraAtual.replace(/_/g, '/');
+      const nomeCultura = cultObj.nome || cultObj.label || 'Soja';
+      const iconeCultura = cultObj.icone || obterIconeCultura(cultNorm);
+
+      const elIcone = document.getElementById('iconeHeaderCultura');
+      if (elIcone) elIcone.innerText = iconeCultura;
 
       // Atualizar título
       const h1 = document.querySelector('h1');
-      if (h1) {
+      if (h1 && h1.childNodes[0]) {
         h1.childNodes[0].nodeValue = `Controle de Pulverização ${nomeCultura} ${labelSafra} `;
+      }
+      document.title = `Controle de Pulverização ${nomeCultura} ${labelSafra} | Fazenda São Geraldo`;
+
+      const tituloFichaPdf = document.getElementById('tituloFichaPdf');
+      if (tituloFichaPdf) {
+        tituloFichaPdf.innerText = `CONTROLE DE PULVERIZAÇÃO E TECNOLOGIAS - ${nomeCultura.toUpperCase()} ${labelSafra}`;
       }
 
       // Atualizar opções nos selects de tecnologia
-      preencherOpcoesTecnologia('edit_tec', ehMilho);
-      preencherOpcoesTecnologia('div_tec_b', ehMilho);
-      preencherOpcoesTecnologia('add_tec', ehMilho);
+      preencherOpcoesTecnologia('edit_tec', cultNorm);
+      preencherOpcoesTecnologia('div_tec_b', cultNorm);
+      preencherOpcoesTecnologia('add_tec', cultNorm);
     }
 
-    function preencherOpcoesTecnologia(selectId, ehMilho) {
+    function preencherOpcoesTecnologia(selectId, cultIdParam) {
       const sel = document.getElementById(selectId);
       if (!sel) return;
-      if (ehMilho) {
+      const cultNorm = normalizarIdCultura(cultIdParam || culturaAtual) || 'soja';
+      if (cultNorm === 'milho') {
         sel.innerHTML = `
           <option value="VT PRO 4">VT PRO 4 (Glifosato)</option>
           <option value="VIPTERA 3">VIPTERA 3 (Glifosato / Glufosinato)</option>
           <option value="POWERCORE ULTRA">POWERCORE ULTRA (Glifosato / Glufosinato)</option>
+          <option value="LEPTRA">LEPTRA (Glifosato / Glufosinato)</option>
           <option value="CONVENCIONAL">CONVENCIONAL (Sem eventos)</option>
         `;
-      } else {
+      } else if (cultNorm === 'soja') {
         sel.innerHTML = `
           <option value="IPRO / RR2 PRO">IPRO / RR2 PRO (Apenas Glifosato)</option>
           <option value="XTEND / I2X">XTEND / I2X (Glifosato + Dicamba)</option>
           <option value="CONKESTA ENLIST">CONKESTA ENLIST (Glifosato + Glufosinato + 2,4-D)</option>
           <option value="CONVENCIONAL">CONVENCIONAL</option>
+        `;
+      } else if (cultNorm === 'algodao') {
+        sel.innerHTML = `
+          <option value="GLYTOL LIBERTYLINK TWINLINK PLUS (GLTP)">GLTP (Glifosato + Glufosinato)</option>
+          <option value="B3RF / ROUNDUP READY FLEX">B3RF / RR Flex (Glifosato)</option>
+          <option value="ENLIST">ENLIST (Glifosato + Glufosinato + 2,4-D)</option>
+          <option value="CONVENCIONAL">CONVENCIONAL</option>
+        `;
+      } else if (cultNorm === 'arroz') {
+        sel.innerHTML = `
+          <option value="CLEARFIELD · ARROZ">CLEARFIELD (Imidazolinonas)</option>
+          <option value="PROVIA">PROVIA (Quizalofop)</option>
+          <option value="CONVENCIONAL">CONVENCIONAL</option>
+        `;
+      } else {
+        sel.innerHTML = `
+          <option value="CONVENCIONAL">CONVENCIONAL</option>
+          <option value="RR / GLIFOSATO">RR / GLIFOSATO</option>
+          <option value="CLEARFIELD">CLEARFIELD (Imidazolinonas)</option>
+          <option value="OUTRA TECNOLOGIA">OUTRA TECNOLOGIA</option>
         `;
       }
     }
@@ -3795,11 +4579,12 @@
 
       atualizarTextosCultura();
 
+      const cultObj = obterCulturaObj(culturaAtual);
       document.getElementById('edit_talhao_id').value = t.id;
       document.getElementById('edit_gleba').value = t.gleba;
       document.getElementById('edit_ha').value = t.ha;
       document.getElementById('edit_tipo').value = t.tipo || 'Pivô';
-      document.getElementById('edit_sem').value = t.sem || 18;
+      document.getElementById('edit_sem').value = t.sem || cultObj.semPadrao || 15;
       popularSelectsVariedades();
       const selVarEdit = document.getElementById('edit_var_select');
       if (selVarEdit) {
@@ -3814,7 +4599,17 @@
         }
       }
       document.getElementById('edit_var').value = t.var;
-      document.getElementById('edit_tec').value = t.tec_badge || (culturaAtual === 'milho' ? 'VT PRO 4' : 'IPRO / RR2 PRO');
+      const tecAtual = t.tec_badge || tecPadraoCultura(culturaAtual);
+      const selTecEdit = document.getElementById('edit_tec');
+      if (selTecEdit) {
+        if (!Array.from(selTecEdit.options).some(o => o.value === tecAtual)) {
+          const novaOpt = document.createElement('option');
+          novaOpt.value = tecAtual;
+          novaOpt.text = tecAtual;
+          selTecEdit.appendChild(novaOpt);
+        }
+        selTecEdit.value = tecAtual;
+      }
       document.getElementById('edit_dtP').value = t.dtP || '';
       document.getElementById('edit_dtE').value = t.dtE || '';
 
@@ -3836,10 +4631,11 @@
       if (event) event.preventDefault();
       if (!talhaoEmEdicao) return;
 
+      const cultObj = obterCulturaObj(culturaAtual);
       const gleba = document.getElementById('edit_gleba').value.trim();
       const ha = parseFloat(document.getElementById('edit_ha').value) || 0;
       const tipo = document.getElementById('edit_tipo').value;
-      const sem = parseFloat(document.getElementById('edit_sem').value) || 18;
+      const sem = parseFloat(document.getElementById('edit_sem').value) || cultObj.semPadrao || 15;
       const variedade = document.getElementById('edit_var').value.trim();
       const tec = document.getElementById('edit_tec').value;
       const dtP = document.getElementById('edit_dtP').value.trim();
@@ -3854,10 +4650,12 @@
       talhaoEmEdicao.dtP = dtP;
       talhaoEmEdicao.dtE = dtE;
 
-      // Atualizar tolerâncias
+      // Atualizar tolerâncias e reordenar pela data de plantio (sequência cronológica)
       atualizarToleranciasTalhao(talhaoEmEdicao);
+      reordenarTalhoes();
 
       salvarTalhoesAtivos(true);
+      popularFiltrosDinamicos();
       renderizar();
       fecharModalEditarTalhao();
       notificarSalvo('nuvem');
@@ -3936,6 +4734,7 @@
       reordenarTalhoes();
 
       salvarTalhoesAtivos(true);
+      popularFiltrosDinamicos();
       renderizar();
       fecharModalEditarTalhao();
       alert(`Gleba dividida com sucesso!
@@ -3951,14 +4750,9 @@ Parte B: ${haB.toFixed(2)} ha (${varB})`);
       TALHOES = TALHOES.filter(t => t.id != talhaoEmEdicao.id);
       reordenarTalhoes();
       salvarTalhoesAtivos(true);
+      popularFiltrosDinamicos();
       renderizar();
       fecharModalEditarTalhao();
-    }
-
-    function reordenarTalhoes() {
-      TALHOES.forEach((t, i) => {
-        t.ordem = i + 1;
-      });
     }
 
     // Modal de Adicionar Talhão
@@ -3966,6 +4760,11 @@ Parte B: ${haB.toFixed(2)} ha (${varB})`);
       atualizarTextosCultura();
       popularSelectsVariedades();
       document.getElementById('formAdicionarTalhao').reset();
+      const cultObj = obterCulturaObj(culturaAtual);
+      const inpSem = document.getElementById('add_sem');
+      if (inpSem) inpSem.value = cultObj.semPadrao || 15;
+      const selTec = document.getElementById('add_tec');
+      if (selTec) selTec.value = tecPadraoCultura(culturaAtual);
       aoSelecionarVariedade('add');
       document.getElementById('modalAdicionarTalhao').classList.remove('hidden');
     }
@@ -3976,11 +4775,12 @@ Parte B: ${haB.toFixed(2)} ha (${varB})`);
 
     function salvarNovoTalhao(event) {
       if (event) event.preventDefault();
+      const cultObj = obterCulturaObj(culturaAtual);
       const gleba = document.getElementById('add_gleba').value.trim();
       const ha = parseFloat(document.getElementById('add_ha').value) || 0;
       const tipo = document.getElementById('add_tipo').value;
-      const sem = parseFloat(document.getElementById('add_sem').value) || 18;
-      const variedade = document.getElementById('add_var').value.trim();
+      const sem = parseFloat(document.getElementById('add_sem').value) || cultObj.semPadrao || 15;
+      const variedade = document.getElementById('add_var').value.trim() || 'A DEFINIR';
       const tec = document.getElementById('add_tec').value;
       const dtP = document.getElementById('add_dtP').value.trim() || 'A definir';
       const dtE = document.getElementById('add_dtE').value.trim() || 'A definir';
@@ -4002,40 +4802,36 @@ Parte B: ${haB.toFixed(2)} ha (${varB})`);
       TALHOES.push(novoTalhao);
       reordenarTalhoes();
       salvarTalhoesAtivos(true);
+      popularFiltrosDinamicos();
       renderizar();
       fecharModalAdicionarTalhao();
       alert(`Gleba "${gleba}" (${ha.toFixed(2)} ha) cadastrada com sucesso!`);
     }
 
-    function atualizarToleranciasTalhao(t) {
-      if (t.tec_badge.includes('ENLIST')) {
-        t.tol_badge = 'GLUFOSINATO';
-        t.tol_plain = 'Glifosato + Glufosinato + 2,4-D Colina';
-        t.tol_html = '<span class="text-purple-300 font-bold">Glifosato + <span class="badge-glufosinato px-1.5 py-0.5 rounded text-[10px]">GLUFOSINATO</span> + 2,4-D</span>';
-      } else if (t.tec_badge.includes('XTEND')) {
-        t.tol_badge = 'DICAMBA';
-        t.tol_plain = 'Glifosato + Dicamba';
-        t.tol_html = '<span class="text-sky-300 font-bold">Glifosato + Dicamba</span>';
-      } else if (culturaAtual === 'milho') {
-        t.tol_badge = 'GLIFOSATO';
-        t.tol_plain = `${t.tec_badge} - Manejo Milho`;
-        t.tol_html = `<span class="text-emerald-400 font-bold">${t.tec_badge}</span>`;
-      } else {
-        t.tol_badge = 'GLIFOSATO';
-        t.tol_plain = 'Apenas Glifosato (Proibido Dicamba / Glufosinato)';
-        t.tol_html = '<span class="text-emerald-400 font-bold">Apenas Glifosato</span>';
-      }
-    }
-
     function popularFiltrosDinamicos() {
       const selVar = document.getElementById('filtroVariedade');
-      if (!selVar) return;
-      const vars = Array.from(new Set(TALHOES.map(t => t.var))).sort();
-      let html = '<option value="TODAS">Todas as Variedades</option>';
-      vars.forEach(v => {
-        html += `<option value="${v}">${v}</option>`;
-      });
-      selVar.innerHTML = html;
+      if (selVar) {
+        const atualVar = selVar.value;
+        const vars = Array.from(new Set(TALHOES.map(t => t.var).filter(Boolean))).sort();
+        let html = '<option value="TODAS">Todas as Variedades</option>';
+        vars.forEach(v => {
+          html += `<option value="${v}">${v}</option>`;
+        });
+        selVar.innerHTML = html;
+        if (atualVar && vars.includes(atualVar)) selVar.value = atualVar;
+      }
+
+      const selTec = document.getElementById('filtroTecnologia');
+      if (selTec) {
+        const atualTec = selTec.value;
+        const tecs = Array.from(new Set(TALHOES.map(t => t.tec_badge).filter(Boolean))).sort();
+        let htmlTec = '<option value="TODAS">Tecnologia</option>';
+        tecs.forEach(t => {
+          htmlTec += `<option value="${t}">${t}</option>`;
+        });
+        selTec.innerHTML = htmlTec;
+        if (atualTec && tecs.includes(atualTec)) selTec.value = atualTec;
+      }
     }
 
     // Iniciar escuta em tempo real dos talhões customizados
@@ -4045,8 +4841,10 @@ Parte B: ${haB.toFixed(2)} ha (${varB})`);
         const val = snap.val();
         if (val && Array.isArray(val) && val.length > 0) {
           TALHOES = val;
+          reordenarTalhoes();
           const chaves = obterChaves();
           try { localStorage.setItem(chaves.storageTalhoes, JSON.stringify(TALHOES)); } catch(e) {}
+          popularFiltrosDinamicos();
           renderizarTabelasVisiveis();
         }
       });
@@ -4086,8 +4884,13 @@ Parte B: ${haB.toFixed(2)} ha (${varB})`);
     // EXPORTAR EXCEL (.XLSX) COM TODAS AS INFORMAÇÕES UNIFICADAS
     function exportarExcel() {
       const wb = XLSX.utils.book_new();
+      const cultObj = obterCulturaObj(culturaAtual);
+      const nomeCultura = cultObj.nome || cultObj.label || 'Soja';
+      const safraObj = listaSafras.find(s => s.id === safraAtual);
+      const labelSafra = safraObj ? safraObj.nome.replace(' (Atual)', '') : safraAtual.replace(/_/g, '/');
+
       const linhas = [
-        ["SAFRA SOJA 2026/2027 - CONTROLE DE PULVERIZAÇÃO E TOLERÂNCIAS"],
+        [`SAFRA ${nomeCultura.toUpperCase()} ${labelSafra} - CONTROLE DE PULVERIZAÇÃO E TOLERÂNCIAS`],
         [`Área Total: ${TALHOES.reduce((a,b)=>a+(Number(b.ha)||0),0).toFixed(2)} ha | ${TALHOES.length} Parcelas em Ordem Cronológica de Plantio | 4 Aplicações de Fungicidas (2ª, 3ª e 4ª aos 17 dias)`],
         [],
         [
@@ -4121,7 +4924,6 @@ Parte B: ${haB.toFixed(2)} ha (${varB})`);
         const proxF3 = calcularProximaData(reg.f2_data, 17) || "";
         // 4ª aos 17 dias após a 3ª
         const proxF4 = calcularProximaData(reg.f3_data, 17) || "";
-        const diaEmerg = parseInt(t.dtE.slice(0, 2)) || 26;
 
         linhas.push([
           t.ordem,
@@ -4129,7 +4931,7 @@ Parte B: ${haB.toFixed(2)} ha (${varB})`);
           t.ha,
           t.tipo,
           t.var,
-          t.sem || 18,
+          t.sem || cultObj.semPadrao || 15,
           t.tec_badge,
           t.tol_plain,
           t.dtP,
@@ -4171,8 +4973,10 @@ Parte B: ${haB.toFixed(2)} ha (${varB})`);
         { wch: 30 }  // Obs
       ];
 
+      const nomeSeguroCult = normalizarIdCultura(nomeCultura);
+      const nomeSeguroSafra = safraAtual.replace(/[^a-zA-Z0-9_-]/g, '_');
       XLSX.utils.book_append_sheet(wb, ws, "Controle de Pulverização");
-      XLSX.writeFile(wb, "Controle_Pulverizacao_Soja_2026_2027.xlsx");
+      XLSX.writeFile(wb, `Controle_Pulverizacao_${nomeSeguroCult}_${nomeSeguroSafra}.xlsx`);
     }
 
     function compartilharApp() {
@@ -4200,7 +5004,7 @@ Parte B: ${haB.toFixed(2)} ha (${varB})`);
       const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(appState, null, 2));
       const a = document.createElement('a');
       a.setAttribute("href", dataStr);
-      a.setAttribute("download", `backup_pulverizacao_soja_${new Date().toISOString().slice(0,10)}.json`);
+      a.setAttribute("download", `backup_pulverizacao_${normalizarIdCultura(culturaAtual)}_${safraAtual}_${new Date().toISOString().slice(0,10)}.json`);
       document.body.appendChild(a);
       a.click();
       a.remove();
@@ -4319,10 +5123,20 @@ Parte B: ${haB.toFixed(2)} ha (${varB})`);
 
     // Inicialização
     window.addEventListener('DOMContentLoaded', () => {
+      popularSelectSafras();
+      popularSelectCulturas();
+      popularSelectCulturaNovaVar();
+      renderizarFiltrosCulturaBanco();
+      atualizarTextosCultura();
+      popularFiltrosDinamicos();
       alternarModoExibicao(modoExibicaoAtual);
       renderizar();
       atualizarStatusConexao();
       iniciarEscutaTempoReal();
+      escutarTalhoesConfigNuvem();
+      escutarSafrasNuvem();
+      escutarCulturasNuvem();
+      escutarBancoVariedadesNuvem();
 
       // Registro do Service Worker para funcionamento 100% Offline (PWA)
       if ('serviceWorker' in navigator) {
