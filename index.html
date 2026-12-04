@@ -2217,6 +2217,22 @@
     // ==========================================
     // SISTEMA MULTI-SAFRA & MULTI-CULTURA DINÂMICO
     // ==========================================
+    const FIREBASE_ROOT = 'safra_soja_2026';
+
+    function notificarAppPai(evento) {
+      try {
+        if (window.parent && window.parent !== window) {
+          window.parent.postMessage({
+            type: 'valim:fungicidas-updated',
+            evento,
+            safraId: safraAtual,
+            cultura: culturaAtual,
+            at: Date.now()
+          }, '*');
+        }
+      } catch (e) {}
+    }
+
     // Apenas safras a partir da atual (2026/2027) em diante (sempre para frente)
     const SAFRAS_PADRAO = [
       { id: '2026_2027', nome: '2026/2027 (Atual)' },
@@ -2253,14 +2269,15 @@
 
       if (atualizarNuvem && typeof firebase !== 'undefined' && firebase.apps.length) {
         try {
-          firebase.database().ref('config_safras').set(listaSafras);
+          firebase.database().ref(`${FIREBASE_ROOT}/config_safras`).set(listaSafras);
         } catch(e) {}
       }
+      if (atualizarNuvem) notificarAppPai('safras');
     }
 
     function escutarSafrasNuvem() {
       if (typeof firebase === 'undefined' || !firebase.apps.length) return;
-      const ref = firebase.database().ref('config_safras');
+      const ref = firebase.database().ref(`${FIREBASE_ROOT}/config_safras`);
       ref.off();
       ref.on('value', snap => {
         const val = snap.val();
@@ -2359,14 +2376,15 @@
 
       if (atualizarNuvem && typeof firebase !== 'undefined' && firebase.apps.length) {
         try {
-          firebase.database().ref('config_culturas').set(listaCulturas);
+          firebase.database().ref(`${FIREBASE_ROOT}/config_culturas`).set(listaCulturas);
         } catch(e) {}
       }
+      if (atualizarNuvem) notificarAppPai('culturas');
     }
 
     function escutarCulturasNuvem() {
       if (typeof firebase === 'undefined' || !firebase.apps.length) return;
-      const ref = firebase.database().ref('config_culturas');
+      const ref = firebase.database().ref(`${FIREBASE_ROOT}/config_culturas`);
       ref.off();
       ref.on('value', snap => {
         const val = snap.val();
@@ -2601,7 +2619,7 @@
 
       const copiarTalhoes = document.getElementById('chk_copiar_talhoes_cultura').checked;
       const storageKey = `safra_${safraAtual}_${idLimpo}_talhoes_custom_v1`;
-      const firebaseKey = `safra_${safraAtual}_${idLimpo}/config_talhoes`;
+      const firebaseKey = `${FIREBASE_ROOT}/safras/${safraAtual}_${idLimpo}/config_talhoes`;
       const tecPadrao = tecPadraoCultura(idLimpo);
 
       if (copiarTalhoes) {
@@ -2763,19 +2781,28 @@
       salvarListaSafras(true);
 
       const copiarTalhoes = document.getElementById('chk_copiar_talhoes').checked;
+      const cultNormNova = normalizarIdCultura(culturaAtual) || 'soja';
+      const chavesNova = {
+        storageTalhoes: `safra_${idLimpo}_${cultNormNova}_talhoes_custom_v1`,
+        firebaseTalhoes: `${FIREBASE_ROOT}/safras/${idLimpo}_${cultNormNova}/config_talhoes`
+      };
       if (copiarTalhoes && TALHOES && TALHOES.length > 0) {
         // Clonar base de talhões para a nova safra
-        const chavesNova = {
-          storageTalhoes: `safra_${idLimpo}_${culturaAtual}_talhoes_custom_v1`,
-          firebaseTalhoes: `safra_${idLimpo}_${culturaAtual}/config_talhoes`
-        };
         try {
           localStorage.setItem(chavesNova.storageTalhoes, JSON.stringify(TALHOES));
           if (typeof firebase !== 'undefined' && firebase.apps.length) {
             firebase.database().ref(chavesNova.firebaseTalhoes).set(TALHOES);
           }
         } catch(e) {}
+      } else {
+        try {
+          localStorage.setItem(chavesNova.storageTalhoes, JSON.stringify([]));
+          if (typeof firebase !== 'undefined' && firebase.apps.length) {
+            firebase.database().ref(chavesNova.firebaseTalhoes).set([]);
+          }
+        } catch(e) {}
       }
+      notificarAppPai('safras');
 
       // Definir como safra atual
       safraAtual = idLimpo;
@@ -2819,8 +2846,8 @@
       return {
         storageOperacoes: `safra_${safraAtual}_${cultId}_operacoes_v2`,
         storageTalhoes: `safra_${safraAtual}_${cultId}_talhoes_custom_v1`,
-        firebaseOperacoes: `safra_${safraAtual}_${cultId}/talhoes`,
-        firebaseTalhoes: `safra_${safraAtual}_${cultId}/config_talhoes`
+        firebaseOperacoes: `${FIREBASE_ROOT}/safras/${safraAtual}_${cultId}/talhoes`,
+        firebaseTalhoes: `${FIREBASE_ROOT}/safras/${safraAtual}_${cultId}/config_talhoes`
       };
     }
 
@@ -2904,6 +2931,7 @@
           firebase.database().ref(chaves.firebaseTalhoes).set(TALHOES);
         } catch(e) {}
       }
+      if (atualizarNuvem) notificarAppPai('talhoes');
     }
 
     function atualizarToleranciasTalhao(t, cultIdParam = null) {
@@ -3008,6 +3036,7 @@
           console.warn('[Firebase] Erro ao disparar sincronização:', err);
         }
       }
+      if (atualizarNuvem) notificarAppPai('operacoes');
     }
 
     function notificarSalvo(tipo = 'nuvem') {
@@ -4093,14 +4122,15 @@
 
       if (atualizarNuvem && typeof firebase !== 'undefined' && firebase.apps.length) {
         try {
-          firebase.database().ref('banco_variedades').set(bancoVariedades);
+          firebase.database().ref(`${FIREBASE_ROOT}/banco_variedades`).set(bancoVariedades);
         } catch(e) {}
       }
+      if (atualizarNuvem) notificarAppPai('variedades');
     }
 
     function escutarBancoVariedadesNuvem() {
       if (typeof firebase === 'undefined' || !firebase.apps.length) return;
-      const ref = firebase.database().ref('banco_variedades');
+      const ref = firebase.database().ref(`${FIREBASE_ROOT}/banco_variedades`);
       ref.off();
       ref.on('value', snap => {
         const val = snap.val();
@@ -4839,13 +4869,14 @@ Parte B: ${haB.toFixed(2)} ha (${varB})`);
       if (!dbConfigTalhoesRef) return;
       dbConfigTalhoesRef.on('value', (snap) => {
         const val = snap.val();
-        if (val && Array.isArray(val) && val.length > 0) {
+        const isDefaultSoja = safraAtual === '2026_2027' && normalizarIdCultura(culturaAtual) === 'soja';
+        if (Array.isArray(val) && (val.length > 0 || !isDefaultSoja)) {
           TALHOES = val;
           reordenarTalhoes();
           const chaves = obterChaves();
           try { localStorage.setItem(chaves.storageTalhoes, JSON.stringify(TALHOES)); } catch(e) {}
           popularFiltrosDinamicos();
-          renderizarTabelasVisiveis();
+          renderizar();
         }
       });
     }

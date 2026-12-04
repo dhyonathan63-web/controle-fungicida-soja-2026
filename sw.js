@@ -1,4 +1,4 @@
-const CACHE_NAME = 'soja-pulverizacao-v11-ordem-plantio-culturas';
+const CACHE_NAME = 'soja-pulverizacao-v12-sync-receitas';
 
 const ASSETS_TO_CACHE = [
   './',
