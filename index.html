@@ -167,6 +167,17 @@
               </button>
             </div>
 
+            <!-- Seletor Fazenda -->
+            <div class="flex items-center gap-1 bg-slate-950/90 border border-sky-500/50 rounded-lg px-2 py-1 shadow-sm">
+              <span class="text-[11px] text-slate-400 font-semibold">🚜 Fazenda:</span>
+              <select id="seletorFazenda" onchange="aoMudarFazenda()" class="bg-transparent text-sky-300 font-black text-xs focus:outline-none cursor-pointer">
+                <option value="1787850118438456">São Geraldo</option>
+                <option value="1787916884767709">São Domingos 1</option>
+                <option value="1787941841094339">São Domingos 2</option>
+                <option value="1788200000000001">Fazenda Paranoá</option>
+              </select>
+            </div>
+
             <!-- Seletor Cultura -->
             <div class="flex items-center gap-1 bg-slate-950/90 border border-emerald-500/50 rounded-lg px-2 py-1 shadow-sm">
               <span class="text-[11px] text-slate-400 font-semibold">🌾 Cultura:</span>
@@ -219,6 +230,9 @@
 
     <!-- Navigation Tabs -->
     <div class="w-full px-2.5 sm:px-4 lg:px-6 flex overflow-x-auto gap-2 border-t border-slate-800/80 pt-1.5 pb-1.5 tab-buttons">
+      <button onclick="mudarAba('plantio')" id="btn-tab-plantio" class="tab-btn px-3 py-1.5 text-xs font-bold rounded-lg transition whitespace-nowrap text-slate-400 hover:text-slate-200 hover:bg-slate-800 flex items-center gap-1.5 shrink-0">
+        <span>🌱</span> Plantio &amp; Sementes (KML + Baixa de Estoque)
+      </button>
       <button onclick="mudarAba('fungicidas')" id="btn-tab-fungicidas" class="tab-btn px-3 py-1.5 text-xs font-bold rounded-lg transition whitespace-nowrap bg-emerald-600 text-white flex items-center gap-1.5 shrink-0">
         <span>🔬</span> Fungicidas & Retornos (4 Aplicações • +17d)
       </button>
@@ -436,6 +450,87 @@
         <button onclick="limparFiltros()" class="text-xs text-slate-400 hover:text-white px-2 py-1 rounded bg-slate-700/50 hover:bg-slate-700 transition">
           Limpar
         </button>
+      </div>
+    </div>
+
+    <!-- SEÇÃO 0: PLANTIO & SEMENTES (KML DA FAZENDA + MÚLTIPLAS VARIEDADES + BAIXA DE ESTOQUE) -->
+    <div id="secao-plantio" class="tab-content hidden space-y-4">
+      <div class="bg-slate-800/80 border border-slate-700 rounded-xl p-4 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-sm sm:text-base font-extrabold text-emerald-400">🌱 Plantio &amp; Baixa de Estoque de Sementes (<span id="plantioFazendaNome">São Geraldo</span>)</h2>
+            <p class="text-[11px] text-slate-400">Gerencie os KMLs desta fazenda, divida talhões com mais de uma variedade e dê baixa no estoque de sementes por hectare e sementes/metro.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <label class="px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold cursor-pointer transition">
+              📍 Importar KML da Fazenda
+              <input type="file" accept=".kml" class="hidden" onchange="importarKmlFazendaOriginal(event)">
+            </label>
+            <button type="button" onclick="abrirModalAdicionarTalhao()" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition">
+              ➕ Lançar Plantio / Variedade
+            </button>
+          </div>
+        </div>
+
+        <!-- Estoque & Calculadora de Baixa de Sementes -->
+        <div class="bg-slate-950/80 border border-emerald-700/50 rounded-xl p-3 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-xs font-bold text-emerald-300">📦 Estoque de Sementes &amp; Baixa por Plantio (ha × sementes/m)</h3>
+            <div class="flex items-center gap-2 text-[11px]">
+              <input type="text" id="novoEstSementeNome" placeholder="Nome da semente (ex: GUEPARDO)" class="bg-slate-900 border border-slate-700 rounded px-2 py-1 text-white text-xs">
+              <input type="number" step="0.01" id="novoEstSementeSaldo" placeholder="Saldo (kg)" class="w-24 bg-slate-900 border border-slate-700 rounded px-2 py-1 text-white text-xs font-mono">
+              <button type="button" onclick="adicionarSementeEstoqueLocal()" class="px-2.5 py-1 rounded bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs">+ Estoque</button>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-6 gap-2 items-end">
+            <div>
+              <label class="block text-[10px] text-slate-400">Talhão / Parcela</label>
+              <select id="baixaTalhaoSelect" onchange="preencherCalculadoraSemente()" class="w-full bg-slate-900 border border-slate-700 rounded px-2 py-1.5 text-white text-xs"></select>
+            </div>
+            <div>
+              <label class="block text-[10px] text-slate-400">Área (ha)</label>
+              <input type="number" step="0.01" id="baixaAreaHa" oninput="atualizarPreviewBaixaSemente()" class="w-full bg-slate-900 border border-slate-700 rounded px-2 py-1.5 text-white text-xs font-mono">
+            </div>
+            <div>
+              <label class="block text-[10px] text-slate-400">Sementes / m</label>
+              <input type="number" step="0.1" id="baixaSemM" value="18" oninput="atualizarPreviewBaixaSemente()" class="w-full bg-slate-900 border border-slate-700 rounded px-2 py-1.5 text-white text-xs font-mono">
+            </div>
+            <div>
+              <label class="block text-[10px] text-slate-400">Espaçamento (m)</label>
+              <input type="number" step="0.05" id="baixaEspacamentoM" value="0.45" oninput="atualizarPreviewBaixaSemente()" class="w-full bg-slate-900 border border-slate-700 rounded px-2 py-1.5 text-white text-xs font-mono">
+            </div>
+            <div>
+              <label class="block text-[10px] text-slate-400">PMS (g)</label>
+              <input type="number" step="1" id="baixaPmsG" value="160" oninput="atualizarPreviewBaixaSemente()" class="w-full bg-slate-900 border border-slate-700 rounded px-2 py-1.5 text-white text-xs font-mono">
+            </div>
+            <div>
+              <label class="block text-[10px] text-slate-400">Semente no Estoque</label>
+              <select id="baixaEstoqueSelect" onchange="atualizarPreviewBaixaSemente()" class="w-full bg-slate-900 border border-slate-700 rounded px-2 py-1.5 text-white text-xs"></select>
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-900/90 border border-slate-800 rounded-lg px-3 py-2 text-xs">
+            <div id="previewBaixaSemente" class="text-slate-300">Selecione um talhão para calcular o consumo de sementes.</div>
+            <button type="button" onclick="confirmarBaixaEstoqueSementeLocal()" class="px-3 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-500 text-white font-bold text-xs">
+              ✅ Dar Baixa no Estoque
+            </button>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto bg-slate-900/70 border border-slate-700 rounded-xl">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="bg-slate-900 text-slate-400 uppercase text-[10px] border-b border-slate-700">
+                <th class="p-2.5">Gleba / KML</th>
+                <th class="p-2.5">Variedade</th>
+                <th class="p-2.5">Área (ha)</th>
+                <th class="p-2.5">Sem/m</th>
+                <th class="p-2.5">Plantio</th>
+                <th class="p-2.5 text-right">Ações</th>
+              </tr>
+            </thead>
+            <tbody id="tabela-plantio-corpo" class="divide-y divide-slate-800"></tbody>
+          </table>
+        </div>
       </div>
     </div>
 
@@ -2218,6 +2313,42 @@
     // SISTEMA MULTI-SAFRA & MULTI-CULTURA DINÂMICO
     // ==========================================
     const FIREBASE_ROOT = 'safra_soja_2026';
+    const urlParamsOriginal = new URLSearchParams(window.location.search);
+    let fazendaAtualId = urlParamsOriginal.get('farmId') || localStorage.getItem('valim_fungicidas_fazenda_id_v1') || '1787850118438456';
+    let fazendaAtualNome = urlParamsOriginal.get('farmName') || localStorage.getItem('valim_fungicidas_fazenda_nome_v1') || 'São Geraldo';
+    (function syncSelectFazendaInit() {
+      const sel = document.getElementById('seletorFazenda');
+      if (!sel) return;
+      if (fazendaAtualId && !Array.from(sel.options).some(o => o.value === fazendaAtualId)) {
+        const opt = document.createElement('option');
+        opt.value = fazendaAtualId;
+        opt.textContent = fazendaAtualNome || ('Fazenda ' + fazendaAtualId);
+        sel.appendChild(opt);
+      }
+      sel.value = fazendaAtualId;
+    })();
+    function isSaoGeraldoFazenda() {
+      const idLow = String(fazendaAtualId || '').trim().toLowerCase();
+      const nomeLow = String(fazendaAtualNome || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+      if (nomeLow.includes('sao geraldo')) return true;
+      return !idLow || idLow === '1787850118438456' || idLow === 'faz-sg' || idLow === 'sg';
+    }
+    function farmKeyOriginal() {
+      return isSaoGeraldoFazenda() ? 'sg' : String(fazendaAtualId).replace(/[^a-zA-Z0-9_-]/g, '_');
+    }
+    function aoMudarFazenda() {
+      const sel = document.getElementById('seletorFazenda');
+      if (!sel) return;
+      fazendaAtualId = sel.value;
+      fazendaAtualNome = sel.options[sel.selectedIndex]?.textContent || fazendaAtualId;
+      try {
+        localStorage.setItem('valim_fungicidas_fazenda_id_v1', fazendaAtualId);
+        localStorage.setItem('valim_fungicidas_fazenda_nome_v1', fazendaAtualNome);
+      } catch (e) {}
+      carregarTalhoesAtivos();
+      conectarFirebase();
+      renderizar();
+    }
 
     function notificarAppPai(evento) {
       try {
@@ -2832,10 +2963,12 @@
     // Lista dinâmica de talhões da safra selecionada (permite editar ha, glebas e dividir áreas)
     let TALHOES = [];
 
-    // Chaves de Storage e Referências do Firebase
+    // Chaves de Storage e Referências do Firebase (isoladas por fazenda; São Geraldo mantém caminho legado)
     function obterChaves() {
       const cultId = normalizarIdCultura(culturaAtual) || 'soja';
-      if (safraAtual === '2026_2027' && cultId === 'soja') {
+      const defaultFarm = isSaoGeraldoFazenda();
+      const fKey = farmKeyOriginal();
+      if (defaultFarm && safraAtual === '2026_2027' && cultId === 'soja') {
         return {
           storageOperacoes: 'safra_soja_2026_operacoes_v2',
           storageTalhoes: 'safra_soja_2026_talhoes_custom_v2',
@@ -2843,11 +2976,19 @@
           firebaseTalhoes: 'safra_soja_2026/config_talhoes'
         };
       }
+      if (defaultFarm) {
+        return {
+          storageOperacoes: `safra_${safraAtual}_${cultId}_operacoes_v2`,
+          storageTalhoes: `safra_${safraAtual}_${cultId}_talhoes_custom_v1`,
+          firebaseOperacoes: `${FIREBASE_ROOT}/safras/${safraAtual}_${cultId}/talhoes`,
+          firebaseTalhoes: `${FIREBASE_ROOT}/safras/${safraAtual}_${cultId}/config_talhoes`
+        };
+      }
       return {
-        storageOperacoes: `safra_${safraAtual}_${cultId}_operacoes_v2`,
-        storageTalhoes: `safra_${safraAtual}_${cultId}_talhoes_custom_v1`,
-        firebaseOperacoes: `${FIREBASE_ROOT}/safras/${safraAtual}_${cultId}/talhoes`,
-        firebaseTalhoes: `${FIREBASE_ROOT}/safras/${safraAtual}_${cultId}/config_talhoes`
+        storageOperacoes: `safra_fazenda_${fKey}_${safraAtual}_${cultId}_operacoes_v2`,
+        storageTalhoes: `safra_fazenda_${fKey}_${safraAtual}_${cultId}_talhoes_custom_v1`,
+        firebaseOperacoes: `${FIREBASE_ROOT}/fazendas/${fKey}/safras/${safraAtual}_${cultId}/talhoes`,
+        firebaseTalhoes: `${FIREBASE_ROOT}/fazendas/${fKey}/safras/${safraAtual}_${cultId}/config_talhoes`
       };
     }
 
@@ -2882,6 +3023,10 @@
       } catch(e) {}
 
       // Se não há customização prévia salva:
+      if (!isSaoGeraldoFazenda()) {
+        TALHOES = [];
+        return;
+      }
       if (safraAtual === '2026_2027' && cultId === 'soja') {
         TALHOES = JSON.parse(JSON.stringify(TALHOES_PADRAO_SOJA_2026));
       } else if (cultId === 'milho') {
@@ -3198,6 +3343,157 @@
       }
 
       renderizar();
+      renderizarSecaoPlantio();
+    }
+
+    function chaveEstoqueSementesFazenda() {
+      return `valim_estoque_sementes_${farmKeyOriginal()}_v1`;
+    }
+    function carregarEstoqueSementesLocal() {
+      try {
+        const raw = localStorage.getItem(chaveEstoqueSementesFazenda());
+        const arr = raw ? JSON.parse(raw) : [];
+        return Array.isArray(arr) ? arr : [];
+      } catch (e) { return []; }
+    }
+    function salvarEstoqueSementesLocal(lista) {
+      try { localStorage.setItem(chaveEstoqueSementesFazenda(), JSON.stringify(lista)); } catch (e) {}
+    }
+    function adicionarSementeEstoqueLocal() {
+      const nome = (document.getElementById('novoEstSementeNome')?.value || '').trim();
+      const saldo = parseFloat(String(document.getElementById('novoEstSementeSaldo')?.value || '0').replace(',', '.')) || 0;
+      if (!nome) return;
+      const lista = carregarEstoqueSementesLocal();
+      const idx = lista.findIndex(x => x.nome.toLowerCase() === nome.toLowerCase());
+      if (idx >= 0) lista[idx].saldoKg = Number(lista[idx].saldoKg || 0) + saldo;
+      else lista.push({ id: String(Date.now()), nome, saldoKg: saldo });
+      salvarEstoqueSementesLocal(lista);
+      document.getElementById('novoEstSementeNome').value = '';
+      document.getElementById('novoEstSementeSaldo').value = '';
+      renderizarSecaoPlantio();
+    }
+    function importarKmlFazendaOriginal(ev) {
+      const file = ev?.target?.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function() {
+        try {
+          const doc = new DOMParser().parseFromString(String(reader.result || ''), 'application/xml');
+          const placemarks = Array.from(doc.getElementsByTagName('Placemark'));
+          const novos = [];
+          let nextId = Math.max(0, ...TALHOES.map(t => t.id)) + 1;
+          placemarks.forEach(pm => {
+            const nome = (pm.getElementsByTagName('name')[0]?.textContent || '').trim() || ('Gleba ' + nextId);
+            const coordsTxt = (pm.getElementsByTagName('coordinates')[0]?.textContent || '').trim();
+            const pts = coordsTxt.split(/\s+/).map(s => s.split(',').slice(0, 2).map(Number)).filter(p => p.length === 2 && Number.isFinite(p[0]) && Number.isFinite(p[1]));
+            let areaHa = 0;
+            if (pts.length >= 3) {
+              const rad = Math.PI / 180, R = 6378137;
+              let areaM2 = 0;
+              for (let i = 0; i < pts.length; i++) {
+                const [lon1, lat1] = pts[i], [lon2, lat2] = pts[(i + 1) % pts.length];
+                areaM2 += (lon2 * rad - lon1 * rad) * (2 + Math.sin(lat1 * rad) + Math.sin(lat2 * rad));
+              }
+              areaHa = Number((Math.abs(areaM2 * R * R / 2) / 10000).toFixed(2));
+            }
+            if (!TALHOES.some(t => String(t.gleba).toLowerCase() === nome.toLowerCase())) {
+              novos.push({
+                id: nextId, ordem: nextId, gleba: nome, ha: areaHa,
+                tipo: /piv/i.test(nome) ? 'Pivô' : 'Gleba',
+                var: 'A DEFINIR', sem: 18, pop: 14.5, pms: 160,
+                tec_badge: 'IPRO / RR', tol_badge: 'GLIFOSATO',
+                tol_plain: 'Apenas Glifosato', dtP: '—', dtE: '—',
+                dias_r1: 31, int_1_2: 17, int_2_3: 17, int_3_4: 17
+              });
+              nextId++;
+            }
+          });
+          if (novos.length) {
+            TALHOES = [...TALHOES, ...novos];
+            salvarTalhoesAtivos();
+            renderizar();
+            renderizarSecaoPlantio();
+            alert(`✅ ${novos.length} gleba(s) importada(s) do KML para ${fazendaAtualNome}!`);
+          } else {
+            alert('Nenhuma gleba nova encontrada no KML.');
+          }
+        } catch (err) { alert('Erro ao ler KML: ' + err.message); }
+      };
+      reader.readAsText(file);
+    }
+    function renderizarSecaoPlantio() {
+      const fazEl = document.getElementById('plantioFazendaNome');
+      if (fazEl) fazEl.textContent = fazendaAtualNome || 'São Geraldo';
+      const tbody = document.getElementById('tabela-plantio-corpo');
+      if (tbody) {
+        tbody.innerHTML = TALHOES.length ? TALHOES.map(t => `
+          <tr class="hover:bg-slate-800/60">
+            <td class="p-2.5 font-bold text-white">${t.gleba}</td>
+            <td class="p-2.5 text-emerald-300 font-semibold">${t.var} <span class="text-[10px] text-slate-400">(${t.tec_badge || ''})</span></td>
+            <td class="p-2.5 font-mono text-slate-200">${Number(t.ha || 0).toFixed(2)} ha</td>
+            <td class="p-2.5 font-mono text-slate-300">${t.sem || 18} sem/m</td>
+            <td class="p-2.5 text-slate-300">${t.dtP || '—'}</td>
+            <td class="p-2.5 text-right space-x-1">
+              <button type="button" onclick="abrirModalEditarTalhao(${t.id}); setTimeout(()=>{ const s=document.getElementById('secaoDivisaoArea'); if(s&&s.classList.contains('hidden')) alternarSecaoDivisao(); }, 50);" class="px-2 py-1 rounded bg-sky-700 hover:bg-sky-600 text-white text-[11px] font-bold">✂️ + Variedade</button>
+              <button type="button" onclick="abrirModalEditarTalhao(${t.id})" class="px-2 py-1 rounded bg-slate-700 hover:bg-slate-600 text-white text-[11px]">✏️</button>
+            </td>
+          </tr>
+        `).join('') : '<tr><td colspan="6" class="p-4 text-center text-slate-400">Nenhuma gleba cadastrada nesta fazenda ainda. Importe o KML da fazenda acima ou clique em Nova Gleba.</td></tr>';
+      }
+      const selTalhao = document.getElementById('baixaTalhaoSelect');
+      if (selTalhao) {
+        selTalhao.innerHTML = TALHOES.map(t => `<option value="${t.id}">${t.gleba} · ${t.var} (${Number(t.ha || 0).toFixed(2)} ha)</option>`).join('');
+        preencherCalculadoraSemente();
+      }
+      const selEst = document.getElementById('baixaEstoqueSelect');
+      if (selEst) {
+        const est = carregarEstoqueSementesLocal();
+        selEst.innerHTML = est.length ? est.map(e => `<option value="${e.id}">${e.nome} (${Number(e.saldoKg || 0).toFixed(1)} kg)</option>`).join('') : '<option value="">Cadastre uma semente acima</option>';
+        atualizarPreviewBaixaSemente();
+      }
+    }
+    function preencherCalculadoraSemente() {
+      const id = Number(document.getElementById('baixaTalhaoSelect')?.value);
+      const t = TALHOES.find(x => x.id === id);
+      if (!t) return;
+      document.getElementById('baixaAreaHa').value = Number(t.ha || 0).toFixed(2);
+      document.getElementById('baixaSemM').value = t.sem || 18;
+      document.getElementById('baixaPmsG').value = t.pms || 160;
+      atualizarPreviewBaixaSemente();
+    }
+    function atualizarPreviewBaixaSemente() {
+      const areaHa = parseFloat(document.getElementById('baixaAreaHa')?.value || '0') || 0;
+      const semM = parseFloat(document.getElementById('baixaSemM')?.value || '0') || 0;
+      const espM = parseFloat(document.getElementById('baixaEspacamentoM')?.value || '0.45') || 0.45;
+      const pmsG = parseFloat(document.getElementById('baixaPmsG')?.value || '160') || 160;
+      const el = document.getElementById('previewBaixaSemente');
+      if (!el) return;
+      if (!(areaHa > 0) || !(semM > 0) || !(espM > 0)) {
+        el.textContent = 'Informe área, sementes/m e espaçamento maiores que zero.';
+        return;
+      }
+      const semHa = (semM * 10000) / espM;
+      const totalSem = semHa * areaHa;
+      const totalKg = (totalSem * pmsG) / 1000000;
+      const est = carregarEstoqueSementesLocal();
+      const item = est.find(x => x.id === document.getElementById('baixaEstoqueSelect')?.value);
+      const saldoTxt = item ? ` | Saldo: ${Number(item.saldoKg || 0).toFixed(1)} kg → ${(Number(item.saldoKg || 0) - totalKg).toFixed(1)} kg` : '';
+      el.innerHTML = `<b>${Math.round(semHa).toLocaleString('pt-BR')} sem/ha</b> · Total: <b class="text-emerald-400">${totalKg.toFixed(1)} kg</b> (${(totalSem / 200000).toFixed(2)} bags)${saldoTxt}`;
+    }
+    function confirmarBaixaEstoqueSementeLocal() {
+      const areaHa = parseFloat(document.getElementById('baixaAreaHa')?.value || '0') || 0;
+      const semM = parseFloat(document.getElementById('baixaSemM')?.value || '0') || 0;
+      const espM = parseFloat(document.getElementById('baixaEspacamentoM')?.value || '0.45') || 0.45;
+      const pmsG = parseFloat(document.getElementById('baixaPmsG')?.value || '160') || 160;
+      const estId = document.getElementById('baixaEstoqueSelect')?.value;
+      const est = carregarEstoqueSementesLocal();
+      const item = est.find(x => x.id === estId);
+      if (!item) return alert('Selecione ou cadastre uma semente no estoque desta fazenda.');
+      const totalKg = (((semM * 10000) / espM) * areaHa * pmsG) / 1000000;
+      item.saldoKg = Number((Number(item.saldoKg || 0) - totalKg).toFixed(2));
+      salvarEstoqueSementesLocal(est);
+      renderizarSecaoPlantio();
+      alert(`✅ Baixa realizada em ${fazendaAtualNome}: -${totalKg.toFixed(1)} kg de ${item.nome} (Saldo atual: ${item.saldoKg.toFixed(1)} kg)`);
     }
 
     function normalizarTextoBusca(str) {
@@ -4526,6 +4822,7 @@
       atualizarTextosCultura();
       popularFiltrosDinamicos();
       renderizar();
+      renderizarSecaoPlantio();
     }
 
     function atualizarTextosCultura() {
@@ -4910,6 +5207,7 @@ Parte B: ${haB.toFixed(2)} ha (${varB})`);
       document.getElementById('filtroTecnologia').value = 'TODAS';
       document.getElementById('filtroTipo').value = 'TODOS';
       renderizar();
+      renderizarSecaoPlantio();
     }
 
     // EXPORTAR EXCEL (.XLSX) COM TODAS AS INFORMAÇÕES UNIFICADAS
