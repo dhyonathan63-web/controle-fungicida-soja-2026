@@ -1,10 +1,11 @@
-const CACHE_NAME = 'soja-pulverizacao-v12-sync-receitas';
+const CACHE_NAME = 'soja-pulverizacao-v13-kml-fazendas';
 
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
   './ficha_de_campo_impressao.html',
   './talhoes_dados.json',
+  './kml_fazendas.json',
   './banco_sementes.json',
   './fichas_sementes_receitas.json',
   './manifest.json',

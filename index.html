@@ -175,6 +175,7 @@
                 <option value="1787916884767709">São Domingos 1</option>
                 <option value="1787941841094339">São Domingos 2</option>
                 <option value="1788200000000001">Fazenda Paranoá</option>
+                <option value="8541728818315">Thiago Falcão</option>
               </select>
             </div>
 
@@ -462,13 +463,27 @@
             <p class="text-[11px] text-slate-400">Gerencie os KMLs desta fazenda, divida talhões com mais de uma variedade e dê baixa no estoque de sementes por hectare e sementes/metro.</p>
           </div>
           <div class="flex flex-wrap items-center gap-2">
+            <button type="button" onclick="sincronizarKmlFazendaAtual(true)" class="px-3 py-1.5 rounded-lg bg-emerald-800 hover:bg-emerald-700 text-emerald-100 text-xs font-bold transition">
+              🔄 Carregar KML da Fazenda
+            </button>
             <label class="px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold cursor-pointer transition">
-              📍 Importar KML da Fazenda
+              📍 Importar KML (.kml)
               <input type="file" accept=".kml" class="hidden" onchange="importarKmlFazendaOriginal(event)">
             </label>
             <button type="button" onclick="abrirModalAdicionarTalhao()" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition">
               ➕ Lançar Plantio / Variedade
             </button>
+          </div>
+        </div>
+
+        <!-- Mapa KML da Fazenda Selecionada -->
+        <div class="bg-slate-950/90 border border-slate-700/80 rounded-xl p-3">
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <span class="text-xs font-bold text-sky-300">🗺️ Mapa KML da Fazenda (<span id="kmlMapaContador">0 glebas</span>)</span>
+            <span class="text-[11px] text-slate-400">Verde = plantado · Cinza = KML disponível</span>
+          </div>
+          <div id="kmlFazendaMapaSvg" class="w-full h-64 sm:h-72 bg-slate-900/90 rounded-lg border border-slate-800 flex items-center justify-center overflow-hidden text-xs text-slate-400">
+            Carregando KMLs da fazenda...
           </div>
         </div>
 
@@ -2336,6 +2351,132 @@
     function farmKeyOriginal() {
       return isSaoGeraldoFazenda() ? 'sg' : String(fazendaAtualId).replace(/[^a-zA-Z0-9_-]/g, '_');
     }
+    let KML_FAZENDAS_DB = { farms: [], areasByFarm: {} };
+    function preencherTalhoesDeKmlFazenda(areasLista) {
+      if (!Array.isArray(areasLista) || !areasLista.length) return [];
+      return areasLista.map((area, idx) => ({
+        id: idx + 1,
+        ordem: idx + 1,
+        gleba: area.name || ('Gleba ' + (idx + 1)),
+        ha: Number(area.hectares) || 0,
+        tipo: /piv/i.test(area.name || '') ? 'Pivô' : 'Gleba',
+        var: 'A DEFINIR',
+        sem: 18,
+        pop: 14.5,
+        pms: 160,
+        tec_badge: 'IPRO / RR',
+        tol_badge: 'GLIFOSATO',
+        tol_plain: 'Apenas Glifosato',
+        dtP: '—',
+        dtE: '—',
+        dias_r1: 31,
+        int_1_2: 17,
+        int_2_3: 17,
+        int_3_4: 17
+      }));
+    }
+    function obterKmlsDaFazendaAtual() {
+      const lista = KML_FAZENDAS_DB.areasByFarm?.[String(fazendaAtualId)] || [];
+      if (lista.length) return lista;
+      if (isSaoGeraldoFazenda()) {
+        return KML_FAZENDAS_DB.areasByFarm?.['1787850118438456'] || [];
+      }
+      return [];
+    }
+    function sincronizarKmlFazendaAtual(forcarAviso) {
+      const kmls = obterKmlsDaFazendaAtual();
+      if (!kmls.length) {
+        if (forcarAviso) alert('Nenhum KML pré-carregado encontrado para esta fazenda. Use "Importar KML (.kml)".');
+        return;
+      }
+      let nextId = Math.max(0, ...TALHOES.map(t => t.id)) + 1;
+      let adicionados = 0;
+      kmls.forEach(area => {
+        const nome = String(area.name || '').trim();
+        if (!nome) return;
+        if (!TALHOES.some(t => String(t.gleba || '').toLowerCase() === nome.toLowerCase())) {
+          TALHOES.push({
+            id: nextId,
+            ordem: nextId,
+            gleba: nome,
+            ha: Number(area.hectares) || 0,
+            tipo: /piv/i.test(nome) ? 'Pivô' : 'Gleba',
+            var: 'A DEFINIR',
+            sem: 18,
+            pop: 14.5,
+            pms: 160,
+            tec_badge: 'IPRO / RR',
+            tol_badge: 'GLIFOSATO',
+            tol_plain: 'Apenas Glifosato',
+            dtP: '—',
+            dtE: '—',
+            dias_r1: 31,
+            int_1_2: 17,
+            int_2_3: 17,
+            int_3_4: 17
+          });
+          nextId++;
+          adicionados++;
+        }
+      });
+      if (adicionados > 0) {
+        salvarTalhoesAtivos();
+        renderizar();
+      }
+      renderizarSecaoPlantio();
+      if (forcarAviso) {
+        alert(adicionados > 0
+          ? `✅ ${adicionados} gleba(s) do KML oficial de ${fazendaAtualNome} carregada(s)!`
+          : `✅ Todas as ${kmls.length} gleba(s) do KML de ${fazendaAtualNome} já estão carregadas.`);
+      }
+    }
+    function carregarKmlFazendasJson() {
+      fetch('kml_fazendas.json?t=' + Date.now())
+        .then(r => r.ok ? r.json() : null)
+        .then(data => {
+          if (!data || typeof data !== 'object') return;
+          KML_FAZENDAS_DB = data;
+          const sel = document.getElementById('seletorFazenda');
+          if (sel && Array.isArray(data.farms)) {
+            data.farms.forEach(f => {
+              if (!f?.id) return;
+              if (!Array.from(sel.options).some(o => o.value === String(f.id))) {
+                const opt = document.createElement('option');
+                opt.value = String(f.id);
+                opt.textContent = f.name || ('Fazenda ' + f.id);
+                sel.appendChild(opt);
+              }
+            });
+            sel.value = String(fazendaAtualId);
+          }
+          if (!isSaoGeraldoFazenda() && TALHOES.length === 0) {
+            const kmls = obterKmlsDaFazendaAtual();
+            if (kmls.length) {
+              TALHOES = preencherTalhoesDeKmlFazenda(kmls);
+              salvarTalhoesAtivos();
+              renderizar();
+            }
+          }
+          renderizarSecaoPlantio();
+        })
+        .catch(() => {});
+    }
+    window.addEventListener('message', function(ev) {
+      const msg = ev?.data;
+      if (!msg || msg.type !== 'valim:kml-fazenda') return;
+      if (msg.farmId) {
+        KML_FAZENDAS_DB.areasByFarm = KML_FAZENDAS_DB.areasByFarm || {};
+        KML_FAZENDAS_DB.areasByFarm[String(msg.farmId)] = Array.isArray(msg.areas) ? msg.areas : [];
+        if (String(msg.farmId) === String(fazendaAtualId) && !isSaoGeraldoFazenda() && TALHOES.length === 0) {
+          TALHOES = preencherTalhoesDeKmlFazenda(msg.areas || []);
+          salvarTalhoesAtivos();
+          renderizar();
+        }
+        renderizarSecaoPlantio();
+      }
+    });
+    carregarKmlFazendasJson();
+
     function aoMudarFazenda() {
       const sel = document.getElementById('seletorFazenda');
       if (!sel) return;
@@ -3024,7 +3165,7 @@
 
       // Se não há customização prévia salva:
       if (!isSaoGeraldoFazenda()) {
-        TALHOES = [];
+        TALHOES = preencherTalhoesDeKmlFazenda(obterKmlsDaFazendaAtual());
         return;
       }
       if (safraAtual === '2026_2027' && cultId === 'soja') {
@@ -3451,6 +3592,42 @@
         selEst.innerHTML = est.length ? est.map(e => `<option value="${e.id}">${e.nome} (${Number(e.saldoKg || 0).toFixed(1)} kg)</option>`).join('') : '<option value="">Cadastre uma semente acima</option>';
         atualizarPreviewBaixaSemente();
       }
+      renderizarMapaKmlFazendaSvg();
+    }
+    function renderizarMapaKmlFazendaSvg() {
+      const box = document.getElementById('kmlFazendaMapaSvg');
+      const countEl = document.getElementById('kmlMapaContador');
+      if (!box) return;
+      const kmls = obterKmlsDaFazendaAtual().filter(a => Array.isArray(a.polygons) && a.polygons.length);
+      if (countEl) countEl.textContent = `${kmls.length} gleba(s) com KML`;
+      if (!kmls.length) {
+        box.innerHTML = `<div class="p-4 text-center text-slate-400">Nenhum contorno KML encontrado para ${fazendaAtualNome}. Use <b>Importar KML (.kml)</b> acima.</div>`;
+        return;
+      }
+      let minLon = Infinity, maxLon = -Infinity, minLat = Infinity, maxLat = -Infinity;
+      kmls.forEach(a => a.polygons.forEach(poly => poly.forEach(pt => {
+        if (pt[0] < minLon) minLon = pt[0];
+        if (pt[0] > maxLon) maxLon = pt[0];
+        if (pt[1] < minLat) minLat = pt[1];
+        if (pt[1] > maxLat) maxLat = pt[1];
+      })));
+      const w = 800, h = 360, pad = 18;
+      const lonSpan = Math.max(maxLon - minLon, 0.0001), latSpan = Math.max(maxLat - minLat, 0.0001);
+      const scale = Math.min((w - pad * 2) / lonSpan, (h - pad * 2) / latSpan);
+      const ox = (w - lonSpan * scale) / 2, oy = (h - latSpan * scale) / 2;
+      const proj = (lon, lat) => [ox + (lon - minLon) * scale, oy + (maxLat - lat) * scale];
+      const polysHtml = kmls.map(a => {
+        const matches = TALHOES.filter(t => String(t.gleba || '').toLowerCase() === String(a.name || '').toLowerCase());
+        const planted = matches.some(t => t.var && t.var !== 'A DEFINIR');
+        const fill = planted ? 'rgba(16, 185, 129, 0.45)' : 'rgba(56, 189, 248, 0.20)';
+        const stroke = planted ? '#34d399' : '#38bdf8';
+        const paths = a.polygons.map(poly => {
+          const pts = poly.map(pt => proj(pt[0], pt[1]).map(n => n.toFixed(1)).join(',')).join(' ');
+          return `<polygon points="${pts}" fill="${fill}" stroke="${stroke}" stroke-width="1.5" class="cursor-pointer hover:opacity-80"><title>${a.name} · ${Number(a.hectares || 0).toFixed(2)} ha${matches.length ? ' · ' + matches.map(m => m.var).join(', ') : ''}</title></polygon>`;
+        }).join('');
+        return paths;
+      }).join('');
+      box.innerHTML = `<svg viewBox="0 0 ${w} ${h}" class="w-full h-full">${polysHtml}</svg>`;
     }
     function preencherCalculadoraSemente() {
       const id = Number(document.getElementById('baixaTalhaoSelect')?.value);
