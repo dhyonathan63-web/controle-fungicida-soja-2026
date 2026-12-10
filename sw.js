@@ -1,4 +1,4 @@
-const CACHE_NAME = 'soja-pulverizacao-v15-sync-granular';
+const CACHE_NAME = 'soja-pulverizacao-v16-cores-dia-a-dia';
 
 const ASSETS_TO_CACHE = [
   './',
