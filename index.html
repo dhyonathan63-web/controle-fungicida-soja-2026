@@ -3709,17 +3709,20 @@
     function atualizarCampo(id, campo, valor) {
       const reg = obterOuCriar(id);
       reg[campo] = valor;
-      salvarOperacoes();
-      
-      // Sincronização granular imediata na nuvem (em tempo real)
+      // Salva localmente sem sobrescrever os outros talhões na nuvem
+      salvarOperacoes(false);
+
+      // Sincronização granular imediata na nuvem (grava apenas o campo alterado, sem apagar dados de outros aparelhos)
       if (dbTalhoesRef) {
         try {
           dbTalhoesRef.child(id).child(campo).set(valor).then(() => {
             sincronizadoOnline = true;
             atualizarBadgeStatus();
+            notificarSalvo('nuvem');
           }).catch(e => console.warn('[Firebase] Gravação granular pendente:', e));
         } catch(e) {}
       }
+      notificarAppPai('operacoes');
 
       renderizarTabelasVisiveis();
     }
@@ -3811,6 +3814,7 @@
       const resumo = `Replicar as datas/marcações de FUNGICIDA desta variedade (${origem.var}) para todas as ${irmas.length + 1} variedades da gleba "${origem.gleba}"?`;
       if (!confirm(resumo)) return;
 
+      const updates = {};
       irmas.forEach(t => {
         const reg = obterOuCriar(t.id);
         reg.f1_status = !!regOrigem.f1_status;
@@ -3821,9 +3825,27 @@
         reg.f3_data = regOrigem.f3_data || '';
         reg.f4_status = !!regOrigem.f4_status;
         reg.f4_data = regOrigem.f4_data || '';
+        updates[`${t.id}/f1_status`] = reg.f1_status;
+        updates[`${t.id}/f1_data`] = reg.f1_data;
+        updates[`${t.id}/f2_status`] = reg.f2_status;
+        updates[`${t.id}/f2_data`] = reg.f2_data;
+        updates[`${t.id}/f3_status`] = reg.f3_status;
+        updates[`${t.id}/f3_data`] = reg.f3_data;
+        updates[`${t.id}/f4_status`] = reg.f4_status;
+        updates[`${t.id}/f4_data`] = reg.f4_data;
       });
 
-      salvarOperacoes(true);
+      salvarOperacoes(false);
+      if (dbTalhoesRef && Object.keys(updates).length > 0) {
+        try {
+          dbTalhoesRef.update(updates).then(() => {
+            sincronizadoOnline = true;
+            atualizarBadgeStatus();
+            notificarSalvo('nuvem');
+          }).catch(e => console.warn('[Firebase] Replicação pendente:', e));
+        } catch(e) {}
+      }
+      notificarAppPai('operacoes');
       renderizarTabelasVisiveis();
     }
 
