@@ -552,7 +552,79 @@
     <!-- ========================================================================= -->
     <!-- ABA 1: FUNGICIDAS, TOLERÂNCIAS & RETORNOS (2ª AOS 17 DIAS)               -->
     <!-- ========================================================================= -->
-    <div id="secao-fungicidas" class="tab-content space-y-4">
+    <div id="secao-fungicidas" class="tab-content space-y-3">
+
+      <!-- PAINEL AGENDA DO DIA / PRÓXIMOS 3 DIAS + WHATSAPP + IMPORTAR RECEITAS -->
+      <div id="painelAgendaDia" class="bg-slate-800/80 border border-slate-700/80 rounded-xl p-3 space-y-2.5 shadow-sm no-print">
+        <div class="flex items-center justify-between gap-2 flex-wrap">
+          <div class="flex items-center gap-2">
+            <span class="text-sm font-extrabold text-white flex items-center gap-1.5">
+              <span>📅</span> Agenda de Pulverização
+            </span>
+            <span id="agendaDataHojeBadge" class="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-900 text-slate-300 border border-slate-700"></span>
+          </div>
+          <div class="flex items-center gap-1.5 flex-wrap">
+            <button type="button" onclick="enviarAgendaWhatsApp()" class="px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-[11px] flex items-center gap-1 shadow-sm transition" title="Abrir lista das áreas urgentes pronta para enviar no WhatsApp">
+              <span>📲</span> Enviar no WhatsApp
+            </button>
+            <button type="button" onclick="copiarAgendaOperador()" id="btnCopiarAgenda" class="px-2.5 py-1.5 rounded-lg bg-slate-700 hover:bg-slate-600 text-slate-100 font-bold text-[11px] flex items-center gap-1 transition" title="Copiar checklist de pulverização">
+              <span>📋</span> Copiar Lista
+            </button>
+            <button type="button" onclick="abrirModalImportarReceitas()" class="px-2.5 py-1.5 rounded-lg bg-sky-700 hover:bg-sky-600 text-white font-bold text-[11px] flex items-center gap-1 shadow-sm transition" title="Importar datas de aplicação da planilha Receitas.xlsx do app Receitas Agrícolas">
+              <span>📥</span> Importar Receitas
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2">
+          <button type="button" onclick="filtrarPorUrgencia('ATRASADAS')" id="cardAgendaAtrasadas" class="text-left bg-red-950/40 hover:bg-red-950/70 border border-red-700/60 rounded-lg px-2.5 py-2 transition">
+            <div class="text-[10px] font-bold text-red-300 uppercase tracking-wide flex items-center justify-between gap-1">
+              <span>🚨 Atrasadas</span>
+              <span id="agendaAtrasadasQtd" class="font-mono text-xs font-extrabold text-white bg-red-600/80 px-1.5 py-0.2 rounded">0</span>
+            </div>
+            <div id="agendaAtrasadasHa" class="text-xs font-mono font-bold text-red-200 mt-0.5">0,00 ha</div>
+          </button>
+
+          <button type="button" onclick="filtrarPorUrgencia('HOJE')" id="cardAgendaHoje" class="text-left bg-orange-950/40 hover:bg-orange-950/70 border border-orange-600/60 rounded-lg px-2.5 py-2 transition">
+            <div class="text-[10px] font-bold text-orange-300 uppercase tracking-wide flex items-center justify-between gap-1">
+              <span>🔥 Fazer Hoje</span>
+              <span id="agendaHojeQtd" class="font-mono text-xs font-extrabold text-white bg-orange-600/80 px-1.5 py-0.2 rounded">0</span>
+            </div>
+            <div id="agendaHojeHa" class="text-xs font-mono font-bold text-orange-200 mt-0.5">0,00 ha</div>
+          </button>
+
+          <button type="button" onclick="filtrarPorUrgencia('PROX3D')" id="cardAgendaProx3d" class="text-left bg-amber-950/35 hover:bg-amber-950/65 border border-amber-600/50 rounded-lg px-2.5 py-2 transition">
+            <div class="text-[10px] font-bold text-amber-300 uppercase tracking-wide flex items-center justify-between gap-1">
+              <span>⚡ Próx. 3 dias</span>
+              <span id="agendaProx3Qtd" class="font-mono text-xs font-extrabold text-slate-950 bg-amber-400 px-1.5 py-0.2 rounded">0</span>
+            </div>
+            <div id="agendaProx3Ha" class="text-xs font-mono font-bold text-amber-200 mt-0.5">0,00 ha</div>
+          </button>
+        </div>
+
+        <!-- Filtros Rápidos por Urgência -->
+        <div id="barraFiltrosUrgencia" class="flex items-center gap-1.5 flex-wrap pt-1 border-t border-slate-700/60">
+          <span class="text-[10px] font-bold text-slate-400 mr-0.5">Filtrar:</span>
+          <button type="button" data-urg="TODAS" onclick="filtrarPorUrgencia('TODAS')" class="pill-urg px-2 py-0.5 rounded-full text-[10.5px] font-bold border transition bg-emerald-600 text-white border-emerald-500">
+            Todas (<span id="pillCntTodas">0</span>)
+          </button>
+          <button type="button" data-urg="ATRASADAS" onclick="filtrarPorUrgencia('ATRASADAS')" class="pill-urg px-2 py-0.5 rounded-full text-[10.5px] font-bold border transition bg-slate-900 text-red-300 border-red-800/70 hover:bg-red-950/60">
+            🚨 Atrasadas (<span id="pillCntAtrasadas">0</span>)
+          </button>
+          <button type="button" data-urg="HOJE" onclick="filtrarPorUrgencia('HOJE')" class="pill-urg px-2 py-0.5 rounded-full text-[10.5px] font-bold border transition bg-slate-900 text-orange-300 border-orange-700/70 hover:bg-orange-950/60">
+            🔥 Hoje (<span id="pillCntHoje">0</span>)
+          </button>
+          <button type="button" data-urg="PROX3D" onclick="filtrarPorUrgencia('PROX3D')" class="pill-urg px-2 py-0.5 rounded-full text-[10.5px] font-bold border transition bg-slate-900 text-amber-300 border-amber-700/70 hover:bg-amber-950/60">
+            ⚡ Próx. 3d (<span id="pillCntProx3d">0</span>)
+          </button>
+          <button type="button" data-urg="PEND_F3" onclick="filtrarPorUrgencia('PEND_F3')" class="pill-urg px-2 py-0.5 rounded-full text-[10.5px] font-bold border transition bg-slate-900 text-sky-300 border-sky-800/70 hover:bg-sky-950/60">
+            ⏳ Pend. 3ª (<span id="pillCntPendF3">0</span>)
+          </button>
+          <button type="button" data-urg="PEND_F4" onclick="filtrarPorUrgencia('PEND_F4')" class="pill-urg px-2 py-0.5 rounded-full text-[10.5px] font-bold border transition bg-slate-900 text-purple-300 border-purple-800/70 hover:bg-purple-950/60">
+            ⏳ Pend. 4ª (<span id="pillCntPendF4">0</span>)
+          </button>
+        </div>
+      </div>
 
       <!-- Barra Compacta de Regra dos Fungicidas (Sem bloco gigante ocupando a tela) -->
       <div class="bg-slate-800/70 border border-slate-700/80 px-3 py-2 rounded-xl flex items-center justify-between gap-2 flex-wrap text-xs">
@@ -1205,6 +1277,107 @@
           </button>
         </div>
       </form>
+    </div>
+  </div>
+
+  <!-- Lista de Produtos Fungicidas Comuns (Autocomplete) -->
+  <datalist id="listaProdutosFungicida">
+    <option value="Fox Xpro + Manzate"></option>
+    <option value="Fox Supra + Unizeb Gold"></option>
+    <option value="Elatus + Bravonil"></option>
+    <option value="Cronnos"></option>
+    <option value="Ativum + Mancozebe"></option>
+    <option value="Aproach Power + Unizeb"></option>
+    <option value="Orkestra SC"></option>
+    <option value="Sphere Max"></option>
+    <option value="Vessarya"></option>
+    <option value="Blavity"></option>
+    <option value="Mitreon"></option>
+    <option value="Fusão EC"></option>
+    <option value="Alade"></option>
+    <option value="Excalia Max"></option>
+  </datalist>
+
+  <!-- MODAL: PRODUTOS POR APLICAÇÃO & ROTAÇÃO DE ATIVOS -->
+  <div id="modalProdutosParcela" class="fixed inset-0 bg-black/75 z-50 flex items-center justify-center p-4 hidden no-print">
+    <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-md w-full p-5 space-y-3.5 shadow-2xl">
+      <div class="flex justify-between items-center border-b border-slate-800 pb-2.5">
+        <div>
+          <h3 class="text-sm font-extrabold text-white flex items-center gap-1.5">
+            <span>🧪</span> Fungicidas por Aplicação
+          </h3>
+          <p id="subtituloModalProdutos" class="text-[11px] text-slate-400 mt-0.5"></p>
+        </div>
+        <button type="button" onclick="fecharModalProdutosParcela()" class="text-slate-400 hover:text-white text-lg font-bold p-1">&times;</button>
+      </div>
+
+      <div id="alertaRotacaoModal" class="hidden bg-amber-950/70 border border-amber-500/80 rounded-xl p-2.5 text-[11px] text-amber-200 font-semibold">
+      </div>
+
+      <form id="formProdutosParcela" onsubmit="salvarProdutosParcela(event)" class="space-y-2.5 text-xs">
+        <input type="hidden" id="prod_talhao_id">
+        <div>
+          <label class="block text-emerald-400 text-[11px] font-bold mb-1">1ª Aplicação (R1)</label>
+          <input type="text" id="prod_f1" list="listaProdutosFungicida" oninput="atualizarAlertaRotacaoModal()" placeholder="Ex: Fox Xpro + Manzate" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-white text-xs focus:border-emerald-500 focus:outline-none">
+        </div>
+        <div>
+          <label class="block text-sky-400 text-[11px] font-bold mb-1">2ª Aplicação (+17d)</label>
+          <input type="text" id="prod_f2" list="listaProdutosFungicida" oninput="atualizarAlertaRotacaoModal()" placeholder="Ex: Elatus + Bravonil" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-white text-xs focus:border-sky-500 focus:outline-none">
+        </div>
+        <div>
+          <label class="block text-slate-200 text-[11px] font-bold mb-1">3ª Aplicação (+17d)</label>
+          <input type="text" id="prod_f3" list="listaProdutosFungicida" oninput="atualizarAlertaRotacaoModal()" placeholder="Ex: Cronnos" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-white text-xs focus:border-emerald-500 focus:outline-none">
+        </div>
+        <div>
+          <label class="block text-purple-300 text-[11px] font-bold mb-1">4ª Aplicação (+17d)</label>
+          <input type="text" id="prod_f4" list="listaProdutosFungicida" oninput="atualizarAlertaRotacaoModal()" placeholder="Ex: Orkestra SC + Mancozebe" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-white text-xs focus:border-purple-500 focus:outline-none">
+        </div>
+
+        <div class="flex items-center justify-end gap-2 pt-2.5 border-t border-slate-800">
+          <button type="button" onclick="fecharModalProdutosParcela()" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 font-medium text-xs">
+            Cancelar
+          </button>
+          <button type="submit" class="px-4 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs shadow-md">
+            💾 Salvar Produtos
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: IMPORTAR RECEITAS.XLSX (INTEGRAÇÃO RECEITAS AGRÍCOLAS) -->
+  <div id="modalImportarReceitas" class="fixed inset-0 bg-black/75 z-50 flex items-center justify-center p-4 hidden no-print">
+    <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-xl w-full p-5 space-y-3.5 shadow-2xl max-h-[90vh] flex flex-col">
+      <div class="flex justify-between items-center border-b border-slate-800 pb-2.5">
+        <div>
+          <h3 class="text-sm font-extrabold text-white flex items-center gap-1.5">
+            <span>📥</span> Importar Datas do Receitas Agrícolas
+          </h3>
+          <p class="text-[11px] text-slate-400 mt-0.5">
+            Selecione o arquivo <strong class="text-slate-200">Receitas.xlsx</strong> (ou Execuções.xlsx). Apenas campos vazios serão preenchidos — nenhuma data já lançada será apagada.
+          </p>
+        </div>
+        <button type="button" onclick="fecharModalImportarReceitas()" class="text-slate-400 hover:text-white text-lg font-bold p-1">&times;</button>
+      </div>
+
+      <div class="space-y-2">
+        <label class="block">
+          <span class="sr-only">Selecionar arquivo Receitas.xlsx</span>
+          <input type="file" id="inputArquivoReceitasXlsx" accept=".xlsx,.xls" onchange="processarArquivoReceitasXlsx(event)"
+                 class="block w-full text-xs text-slate-300 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-sky-700 file:text-white hover:file:bg-sky-600 bg-slate-950 border border-slate-700 rounded-xl p-1.5 cursor-pointer">
+        </label>
+        <div id="resumoPreviewReceitas" class="hidden bg-slate-950/90 border border-slate-800 rounded-xl p-3 text-xs space-y-2 max-h-60 overflow-y-auto">
+        </div>
+      </div>
+
+      <div class="flex items-center justify-end gap-2 pt-2.5 border-t border-slate-800">
+        <button type="button" onclick="fecharModalImportarReceitas()" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 font-medium text-xs">
+          Fechar
+        </button>
+        <button type="button" id="btnConfirmarImportReceitas" onclick="confirmarImportacaoReceitas()" disabled class="px-4 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 disabled:opacity-40 disabled:cursor-not-allowed text-white font-bold text-xs shadow-md transition">
+          ✅ Aplicar Atualizações
+        </button>
+      </div>
     </div>
   </div>
 
@@ -3391,12 +3564,16 @@
         appState[id] = {
           f1_data: '',
           f1_status: false,
+          f1_prod: '',
           f2_data: '',
           f2_status: false,
+          f2_prod: '',
           f3_data: '',
           f3_status: false,
+          f3_prod: '',
           f4_data: '',
           f4_status: false,
+          f4_prod: '',
           pos_check: false,
           herb_check: false,
           ins_check: false,
@@ -3405,6 +3582,80 @@
         };
       }
       return appState[id];
+    }
+
+    function obterHojeIso() {
+      const d = new Date();
+      const a = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const dia = String(d.getDate()).padStart(2, '0');
+      return `${a}-${m}-${dia}`;
+    }
+
+    function normalizarNomeProduto(str) {
+      return String(str || '')
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
+    function verificarRotacaoProdutos(reg) {
+      const alertas = [];
+      const prods = [
+        { num: 1, raw: String(reg.f1_prod || '').trim(), norm: normalizarNomeProduto(reg.f1_prod) },
+        { num: 2, raw: String(reg.f2_prod || '').trim(), norm: normalizarNomeProduto(reg.f2_prod) },
+        { num: 3, raw: String(reg.f3_prod || '').trim(), norm: normalizarNomeProduto(reg.f3_prod) },
+        { num: 4, raw: String(reg.f4_prod || '').trim(), norm: normalizarNomeProduto(reg.f4_prod) }
+      ];
+      for (let i = 1; i < prods.length; i++) {
+        if (prods[i].norm && prods[i - 1].norm && prods[i].norm === prods[i - 1].norm) {
+          alertas.push({ de: prods[i - 1].num, para: prods[i].num, produto: prods[i].raw });
+        }
+      }
+      return alertas;
+    }
+
+    function escaparHtmlAttr(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/"/g, '&quot;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+
+    let filtroUrgenciaAtual = 'TODAS';
+
+    function obterUrgenciaParcela(t, reg) {
+      const fases = [
+        { num: 2, label: '2ª', base: reg.f1_data, feita: !!reg.f2_status || !!reg.f2_data },
+        { num: 3, label: '3ª', base: reg.f2_data, feita: !!reg.f3_status || !!reg.f3_data },
+        { num: 4, label: '4ª', base: reg.f3_data, feita: !!reg.f4_status || !!reg.f4_data }
+      ];
+      let minDias = null;
+      let faseUrgente = '';
+      let dataUrgente = '';
+      fases.forEach(f => {
+        if (f.base && !f.feita) {
+          const dias = calcularDiasRestantes(f.base, 17);
+          if (dias !== null && (minDias === null || dias < minDias)) {
+            minDias = dias;
+            faseUrgente = f.label;
+            dataUrgente = calcularProximaData(f.base, 17) || '';
+          }
+        }
+      });
+      return {
+        minDias,
+        faseUrgente,
+        dataUrgente,
+        temAtrasada: minDias !== null && minDias < 0,
+        temHoje: minDias === 0,
+        temProx3d: minDias !== null && minDias >= 1 && minDias <= 3,
+        pendF3: !!reg.f2_data && !reg.f3_status && !reg.f3_data,
+        pendF4: !!reg.f3_data && !reg.f4_status && !reg.f4_data
+      };
     }
 
     // Cálculo de retorno com dias configuráveis (17 dias para a 2ª aplicação, 17 dias para a 3ª)
@@ -3742,20 +3993,200 @@
           if (tecFiltro.includes('ENLIST') && tecStr.includes('ENLIST')) mTec = true;
         }
         const mTipo = (tipoFiltro === 'TODOS' || t.tipo === tipoFiltro || (tipoFiltro === 'Gleba' && t.tipo !== 'Pivô'));
-        return mBusca && mVar && mTec && mTipo;
+        let mUrg = true;
+        if (filtroUrgenciaAtual && filtroUrgenciaAtual !== 'TODAS') {
+          const urg = obterUrgenciaParcela(t, obterOuCriar(t.id));
+          if (filtroUrgenciaAtual === 'ATRASADAS') mUrg = urg.temAtrasada;
+          else if (filtroUrgenciaAtual === 'HOJE') mUrg = urg.temHoje;
+          else if (filtroUrgenciaAtual === 'PROX3D') mUrg = urg.temProx3d;
+          else if (filtroUrgenciaAtual === 'PEND_F3') mUrg = urg.pendF3;
+          else if (filtroUrgenciaAtual === 'PEND_F4') mUrg = urg.pendF4;
+        }
+        return mBusca && mVar && mTec && mTipo && mUrg;
       });
+    }
+
+    function filtrarPorUrgencia(tipo) {
+      if (tipo !== 'TODAS' && filtroUrgenciaAtual === tipo) {
+        filtroUrgenciaAtual = 'TODAS';
+      } else {
+        filtroUrgenciaAtual = tipo || 'TODAS';
+      }
+      renderizarTabelasVisiveis();
+    }
+
+    function atualizarPainelAgendaDia() {
+      const badgeHoje = document.getElementById('agendaDataHojeBadge');
+      if (badgeHoje) {
+        const d = new Date();
+        badgeHoje.innerText = `Hoje: ${String(d.getDate()).padStart(2, '0')}/${String(d.getMonth() + 1).padStart(2, '0')}/${d.getFullYear()}`;
+      }
+
+      let atrQtd = 0, atrHa = 0;
+      let hojeQtd = 0, hojeHa = 0;
+      let proxQtd = 0, proxHa = 0;
+      let pendF3Qtd = 0, pendF4Qtd = 0;
+
+      TALHOES.forEach(t => {
+        const reg = obterOuCriar(t.id);
+        const urg = obterUrgenciaParcela(t, reg);
+        const ha = Number(t.ha) || 0;
+        if (urg.temAtrasada) { atrQtd++; atrHa += ha; }
+        if (urg.temHoje) { hojeQtd++; hojeHa += ha; }
+        if (urg.temProx3d) { proxQtd++; proxHa += ha; }
+        if (urg.pendF3) pendF3Qtd++;
+        if (urg.pendF4) pendF4Qtd++;
+      });
+
+      const fmtHa = v => `${v.toFixed(2).replace('.', ',')} ha`;
+      const setText = (id, val) => { const el = document.getElementById(id); if (el) el.innerText = val; };
+      setText('agendaAtrasadasQtd', atrQtd);
+      setText('agendaAtrasadasHa', fmtHa(atrHa));
+      setText('agendaHojeQtd', hojeQtd);
+      setText('agendaHojeHa', fmtHa(hojeHa));
+      setText('agendaProx3Qtd', proxQtd);
+      setText('agendaProx3Ha', fmtHa(proxHa));
+
+      setText('pillCntTodas', TALHOES.length);
+      setText('pillCntAtrasadas', atrQtd);
+      setText('pillCntHoje', hojeQtd);
+      setText('pillCntProx3d', proxQtd);
+      setText('pillCntPendF3', pendF3Qtd);
+      setText('pillCntPendF4', pendF4Qtd);
+
+      // Destaque visual no card e na pílula ativa
+      const cardMap = {
+        ATRASADAS: 'cardAgendaAtrasadas',
+        HOJE: 'cardAgendaHoje',
+        PROX3D: 'cardAgendaProx3d'
+      };
+      Object.keys(cardMap).forEach(k => {
+        const el = document.getElementById(cardMap[k]);
+        if (!el) return;
+        if (filtroUrgenciaAtual === k) el.classList.add('ring-2', 'ring-white/80');
+        else el.classList.remove('ring-2', 'ring-white/80');
+      });
+
+      document.querySelectorAll('#barraFiltrosUrgencia .pill-urg').forEach(btn => {
+        const tipo = btn.getAttribute('data-urg');
+        if (tipo === filtroUrgenciaAtual) {
+          btn.classList.add('ring-2', 'ring-white/80', 'scale-[1.02]');
+        } else {
+          btn.classList.remove('ring-2', 'ring-white/80', 'scale-[1.02]');
+        }
+      });
+    }
+
+    function gerarTextoAgendaWhatsApp() {
+      const cultObj = obterCulturaObj(culturaAtual);
+      const nomeCultura = cultObj.nome || cultObj.label || 'Soja';
+      const safraObj = listaSafras.find(s => s.id === safraAtual);
+      const labelSafra = safraObj ? safraObj.nome.replace(' (Atual)', '') : safraAtual.replace(/_/g, '/');
+      const d = new Date();
+      const hojeFmt = `${String(d.getDate()).padStart(2, '0')}/${String(d.getMonth() + 1).padStart(2, '0')}/${d.getFullYear()}`;
+
+      const atrasadas = [];
+      const hojeLista = [];
+      const prox3d = [];
+
+      TALHOES.forEach(t => {
+        const reg = obterOuCriar(t.id);
+        const urg = obterUrgenciaParcela(t, reg);
+        if (!urg.temAtrasada && !urg.temHoje && !urg.temProx3d) return;
+        const item = { t, reg, urg };
+        if (urg.temAtrasada) atrasadas.push(item);
+        else if (urg.temHoje) hojeLista.push(item);
+        else if (urg.temProx3d) prox3d.push(item);
+      });
+
+      atrasadas.sort((a, b) => a.urg.minDias - b.urg.minDias);
+      prox3d.sort((a, b) => a.urg.minDias - b.urg.minDias);
+
+      const linhas = [
+        `🚜 *AGENDA DE PULVERIZAÇÃO — ${(typeof fazendaAtualNome !== 'undefined' && fazendaAtualNome) ? fazendaAtualNome : 'Fazenda'}*`,
+        `🌱 ${nomeCultura} • Safra ${labelSafra} • Data: ${hojeFmt}`,
+        ''
+      ];
+
+      const formatarBloco = (titulo, arr) => {
+        if (!arr.length) return;
+        const totalHa = arr.reduce((s, x) => s + (Number(x.t.ha) || 0), 0);
+        linhas.push(`${titulo} (${arr.length} parc. | ${totalHa.toFixed(2).replace('.', ',')} ha)`);
+        arr.forEach(({ t, reg, urg }) => {
+          const diasTxt = urg.minDias < 0
+            ? `atrasada ${Math.abs(urg.minDias)}d`
+            : (urg.minDias === 0 ? 'HOJE' : `faltam ${urg.minDias}d`);
+          const ultProd = reg.f3_prod || reg.f2_prod || reg.f1_prod || '';
+          const prodTxt = ultProd ? ` | Últ.: ${ultProd}` : '';
+          linhas.push(`• *${t.gleba}* (${(Number(t.ha) || 0).toFixed(2).replace('.', ',')} ha) — ${t.var} | *${urg.faseUrgente}* (${urg.dataUrgente}, ${diasTxt})${prodTxt}`);
+        });
+        linhas.push('');
+      };
+
+      formatarBloco('🚨 *ATRASADAS*', atrasadas);
+      formatarBloco('🔥 *FAZER HOJE*', hojeLista);
+      formatarBloco('⚡ *PRÓXIMOS 3 DIAS*', prox3d);
+
+      if (!atrasadas.length && !hojeLista.length && !prox3d.length) {
+        linhas.push('✅ Nenhuma área atrasada ou prevista para os próximos 3 dias!');
+      }
+
+      return linhas.join('\n').trim();
+    }
+
+    function enviarAgendaWhatsApp() {
+      const texto = gerarTextoAgendaWhatsApp();
+      const url = `https://wa.me/?text=${encodeURIComponent(texto)}`;
+      window.open(url, '_blank');
+    }
+
+    function copiarAgendaOperador() {
+      const texto = gerarTextoAgendaWhatsApp();
+      const btn = document.getElementById('btnCopiarAgenda');
+      const feedbackOk = () => {
+        if (btn) {
+          const orig = btn.innerHTML;
+          btn.innerHTML = '<span>✅</span> Copiado!';
+          setTimeout(() => { btn.innerHTML = orig; }, 1800);
+        }
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(texto).then(feedbackOk).catch(() => {
+          prompt('Copie a lista abaixo:', texto);
+        });
+      } else {
+        prompt('Copie a lista abaixo:', texto);
+      }
     }
 
     function atualizarCampo(id, campo, valor) {
       const reg = obterOuCriar(id);
-      reg[campo] = valor;
+      const patch = { [campo]: valor };
+
+      // Auto-preenchimento 1 toque no campo:
+      // 1) Marcou checkbox sem data -> preenche automaticamente com a data de hoje
+      const mStatus = String(campo).match(/^f([1-4])_status$/);
+      if (mStatus) {
+        const campoData = `f${mStatus[1]}_data`;
+        if (valor === true && !reg[campoData]) {
+          patch[campoData] = obterHojeIso();
+        }
+      }
+      // 2) Preencheu data -> marca automaticamente o checkbox como feito
+      const mData = String(campo).match(/^f([1-4])_data$/);
+      if (mData && valor && String(valor).trim() !== '') {
+        const campoStatus = `f${mData[1]}_status`;
+        patch[campoStatus] = true;
+      }
+
+      Object.assign(reg, patch);
       // Salva localmente sem sobrescrever os outros talhões na nuvem
       salvarOperacoes(false);
 
-      // Sincronização granular imediata na nuvem (grava apenas o campo alterado, sem apagar dados de outros aparelhos)
+      // Sincronização granular imediata na nuvem (grava apenas os campos alterados)
       if (dbTalhoesRef) {
         try {
-          dbTalhoesRef.child(id).child(campo).set(valor).then(() => {
+          dbTalhoesRef.child(id).update(patch).then(() => {
             sincronizadoOnline = true;
             atualizarBadgeStatus();
             notificarSalvo('nuvem');
@@ -3764,7 +4195,10 @@
       }
       notificarAppPai('operacoes');
 
-      renderizarTabelasVisiveis();
+      // Evita recriar a tabela inteira a cada tecla digitada em obs
+      if (campo !== 'obs') {
+        renderizarTabelasVisiveis();
+      }
     }
 
     // TAB 1: FUNGICIDAS, TOLERÂNCIAS & RETORNOS (2ª APLICAÇÃO AOS 17 DIAS)
@@ -3859,20 +4293,28 @@
         const reg = obterOuCriar(t.id);
         reg.f1_status = !!regOrigem.f1_status;
         reg.f1_data = regOrigem.f1_data || '';
+        reg.f1_prod = regOrigem.f1_prod || '';
         reg.f2_status = !!regOrigem.f2_status;
         reg.f2_data = regOrigem.f2_data || '';
+        reg.f2_prod = regOrigem.f2_prod || '';
         reg.f3_status = !!regOrigem.f3_status;
         reg.f3_data = regOrigem.f3_data || '';
+        reg.f3_prod = regOrigem.f3_prod || '';
         reg.f4_status = !!regOrigem.f4_status;
         reg.f4_data = regOrigem.f4_data || '';
+        reg.f4_prod = regOrigem.f4_prod || '';
         updates[`${t.id}/f1_status`] = reg.f1_status;
         updates[`${t.id}/f1_data`] = reg.f1_data;
+        updates[`${t.id}/f1_prod`] = reg.f1_prod;
         updates[`${t.id}/f2_status`] = reg.f2_status;
         updates[`${t.id}/f2_data`] = reg.f2_data;
+        updates[`${t.id}/f2_prod`] = reg.f2_prod;
         updates[`${t.id}/f3_status`] = reg.f3_status;
         updates[`${t.id}/f3_data`] = reg.f3_data;
+        updates[`${t.id}/f3_prod`] = reg.f3_prod;
         updates[`${t.id}/f4_status`] = reg.f4_status;
         updates[`${t.id}/f4_data`] = reg.f4_data;
+        updates[`${t.id}/f4_prod`] = reg.f4_prod;
       });
 
       salvarOperacoes(false);
@@ -3983,10 +4425,30 @@
             </button>
           </div>` : '';
 
+        const urg = obterUrgenciaParcela(t, reg);
+        const alertasRotacao = verificarRotacaoProdutos(reg);
+        const qtdProdsPreenchidos = [reg.f1_prod, reg.f2_prod, reg.f3_prod, reg.f4_prod].filter(p => String(p || '').trim() !== '').length;
+        const tooltipProds = [
+          reg.f1_prod ? `1ª: ${reg.f1_prod}` : '',
+          reg.f2_prod ? `2ª: ${reg.f2_prod}` : '',
+          reg.f3_prod ? `3ª: ${reg.f3_prod}` : '',
+          reg.f4_prod ? `4ª: ${reg.f4_prod}` : ''
+        ].filter(Boolean).join(' | ');
+        const rotMap = {};
+        alertasRotacao.forEach(a => { rotMap[a.para] = a; });
+
         // 1. LINHA DA TABELA (DESKTOP)
         if (tbody) {
           const tr = document.createElement('tr');
-          tr.className = ehMultiVar ? 'hover:bg-slate-700/40 transition border-b border-slate-700/60 bg-amber-950/10 border-l-2 border-l-amber-500/70' : 'hover:bg-slate-700/30 transition border-b border-slate-700/50';
+          if (urg.temAtrasada) {
+            tr.className = 'hover:bg-red-950/35 transition border-b border-red-800/50 bg-red-950/20 border-l-4 border-l-red-500';
+          } else if (urg.temHoje) {
+            tr.className = 'hover:bg-orange-950/35 transition border-b border-orange-700/50 bg-orange-950/20 border-l-4 border-l-orange-500';
+          } else if (urg.temProx3d) {
+            tr.className = 'hover:bg-amber-950/30 transition border-b border-amber-700/40 bg-amber-950/15 border-l-4 border-l-amber-400';
+          } else {
+            tr.className = ehMultiVar ? 'hover:bg-slate-700/40 transition border-b border-slate-700/60 bg-amber-950/10 border-l-2 border-l-amber-500/70' : 'hover:bg-slate-700/30 transition border-b border-slate-700/50';
+          }
           
           let tolResumo = `<span class="text-emerald-400 font-medium">${tecStr}</span>`;
           if (tecUpper.includes('XTEND') || tecUpper.includes('I2X')) {
@@ -4091,8 +4553,13 @@
                        class="bg-slate-900 border border-slate-700 rounded px-1 py-0.5 text-xs text-white focus:border-emerald-500 focus:outline-none w-[112px]">
               </div>
             </td>
-            <td class="p-1.5 text-center min-w-[115px]">
-              <input type="text" value="${reg.obs || ''}" placeholder="Ex: FOX + Manzate" 
+            <td class="p-1.5 text-center min-w-[115px] space-y-1">
+              <button type="button" onclick="abrirModalProdutosParcela(${t.id})"
+                      title="${escaparHtmlAttr(alertasRotacao.length ? ('⚠️ Mesmo produto repetido em sequência! ' + tooltipProds) : (tooltipProds || 'Registrar fungicidas por aplicação (1ª a 4ª)'))}"
+                      class="w-full px-1.5 py-0.5 rounded text-[10px] font-bold border transition flex items-center justify-center gap-1 ${alertasRotacao.length ? 'bg-amber-950/90 text-amber-300 border-amber-500 animate-pulse' : (qtdProdsPreenchidos > 0 ? 'bg-emerald-950/80 text-emerald-300 border-emerald-700 hover:bg-emerald-900/80' : 'bg-slate-800/90 text-slate-300 border-slate-700 hover:bg-slate-700')}">
+                ${alertasRotacao.length ? `⚠️ Rotação (${qtdProdsPreenchidos}/4)` : (qtdProdsPreenchidos > 0 ? `🧪 ${qtdProdsPreenchidos}/4 prod.` : '🧪 Produtos')}
+              </button>
+              <input type="text" value="${escaparHtmlAttr(reg.obs || '')}" placeholder="Obs / Nota..." 
                      oninput="atualizarCampo(${t.id}, 'obs', this.value)"
                      class="w-full bg-slate-900 border border-slate-700 rounded px-1.5 py-1 text-xs text-slate-200 placeholder-slate-600 focus:border-emerald-500 focus:outline-none">
             </td>
@@ -4103,9 +4570,17 @@
         // 2. CARD MOBILE LIMPO E OBJETIVO (SUPER DIRETO AO PONTO - ZERO OVERFLOW)
         if (cardsContainer) {
           const card = document.createElement('div');
-          card.className = (ehMultiVar 
-            ? 'bg-slate-800/95 border border-amber-500/60 rounded-xl p-3 shadow-md space-y-2.5 max-w-full overflow-hidden' 
-            : 'bg-slate-800/95 border border-slate-700/80 rounded-xl p-3 shadow-md space-y-2.5 max-w-full overflow-hidden');
+          if (urg.temAtrasada) {
+            card.className = 'bg-slate-800/95 border border-red-500/80 border-l-4 border-l-red-500 rounded-xl p-3 shadow-md space-y-2.5 max-w-full overflow-hidden';
+          } else if (urg.temHoje) {
+            card.className = 'bg-slate-800/95 border border-orange-500/80 border-l-4 border-l-orange-500 rounded-xl p-3 shadow-md space-y-2.5 max-w-full overflow-hidden';
+          } else if (urg.temProx3d) {
+            card.className = 'bg-slate-800/95 border border-amber-500/70 border-l-4 border-l-amber-400 rounded-xl p-3 shadow-md space-y-2.5 max-w-full overflow-hidden';
+          } else {
+            card.className = (ehMultiVar 
+              ? 'bg-slate-800/95 border border-amber-500/60 rounded-xl p-3 shadow-md space-y-2.5 max-w-full overflow-hidden' 
+              : 'bg-slate-800/95 border border-slate-700/80 rounded-xl p-3 shadow-md space-y-2.5 max-w-full overflow-hidden');
+          }
           
           // Badge direto e conciso de tecnologia
           let badgeTecnologiaCard = `<span class="text-[10px] font-semibold px-2 py-0.5 rounded bg-emerald-950 text-emerald-300 border border-emerald-800">${tecStr}</span>`;
@@ -4178,6 +4653,10 @@
                          onchange="atualizarCampo(${t.id}, 'f1_data', this.value)"
                          class="bg-slate-950 border border-slate-700 rounded px-2 py-1 text-xs text-white font-mono focus:border-emerald-500 focus:outline-none w-36 max-w-full">
                 </div>
+                <input type="text" list="listaProdutosFungicida" value="${escaparHtmlAttr(reg.f1_prod || '')}"
+                       onchange="atualizarCampo(${t.id}, 'f1_prod', this.value)"
+                       placeholder="🧪 Produto 1ª (ex: Fox Xpro + Manzate)"
+                       class="w-full bg-slate-950/90 border border-slate-800 rounded px-2 py-1 text-[11px] text-slate-200 placeholder-slate-500 focus:border-emerald-500 focus:outline-none">
               </div>
 
               <!-- 2ª Fungicida (+17d) -->
@@ -4199,6 +4678,11 @@
                          onchange="atualizarCampo(${t.id}, 'f2_data', this.value)"
                          class="bg-slate-950 border border-slate-700 rounded px-2 py-1 text-xs text-white font-mono focus:border-sky-500 focus:outline-none w-36 max-w-full">
                 </div>
+                <input type="text" list="listaProdutosFungicida" value="${escaparHtmlAttr(reg.f2_prod || '')}"
+                       onchange="atualizarCampo(${t.id}, 'f2_prod', this.value)"
+                       placeholder="🧪 Produto 2ª (ex: Elatus + Bravonil)"
+                       class="w-full bg-slate-950/90 border ${rotMap[2] ? 'border-amber-500' : 'border-slate-800'} rounded px-2 py-1 text-[11px] text-slate-200 placeholder-slate-500 focus:border-sky-500 focus:outline-none">
+                ${rotMap[2] ? `<div class="text-[10px] text-amber-300 font-bold">⚠️ Mesmo produto da 1ª (${escaparHtmlAttr(rotMap[2].produto)}) — rotacione o ativo!</div>` : ''}
               </div>
 
               <!-- 3ª Fungicida (+17d) -->
@@ -4220,6 +4704,11 @@
                          onchange="atualizarCampo(${t.id}, 'f3_data', this.value)"
                          class="bg-slate-950 border border-slate-700 rounded px-2 py-1 text-xs text-white font-mono focus:border-emerald-500 focus:outline-none w-36 max-w-full">
                 </div>
+                <input type="text" list="listaProdutosFungicida" value="${escaparHtmlAttr(reg.f3_prod || '')}"
+                       onchange="atualizarCampo(${t.id}, 'f3_prod', this.value)"
+                       placeholder="🧪 Produto 3ª (ex: Cronnos)"
+                       class="w-full bg-slate-950/90 border ${rotMap[3] ? 'border-amber-500' : 'border-slate-800'} rounded px-2 py-1 text-[11px] text-slate-200 placeholder-slate-500 focus:border-emerald-500 focus:outline-none">
+                ${rotMap[3] ? `<div class="text-[10px] text-amber-300 font-bold">⚠️ Mesmo produto da 2ª (${escaparHtmlAttr(rotMap[3].produto)}) — rotacione o ativo!</div>` : ''}
               </div>
 
               <!-- 4ª Fungicida (+17d) -->
@@ -4241,6 +4730,11 @@
                          onchange="atualizarCampo(${t.id}, 'f4_data', this.value)"
                          class="bg-slate-950 border border-slate-700 rounded px-2 py-1 text-xs text-white font-mono focus:border-emerald-500 focus:outline-none w-36 max-w-full">
                 </div>
+                <input type="text" list="listaProdutosFungicida" value="${escaparHtmlAttr(reg.f4_prod || '')}"
+                       onchange="atualizarCampo(${t.id}, 'f4_prod', this.value)"
+                       placeholder="🧪 Produto 4ª (ex: Orkestra SC)"
+                       class="w-full bg-slate-950/90 border ${rotMap[4] ? 'border-amber-500' : 'border-slate-800'} rounded px-2 py-1 text-[11px] text-slate-200 placeholder-slate-500 focus:border-purple-500 focus:outline-none">
+                ${rotMap[4] ? `<div class="text-[10px] text-amber-300 font-bold">⚠️ Mesmo produto da 3ª (${escaparHtmlAttr(rotMap[4].produto)}) — rotacione o ativo!</div>` : ''}
               </div>
 
             </div>
@@ -5434,6 +5928,7 @@ Parte B: ${haB.toFixed(2)} ha (${varB})`);
 
       atualizarVisibilidadeModo();
       atualizarHectaresPendentes();
+      atualizarPainelAgendaDia();
     }
 
     function renderizar() {
@@ -5445,8 +5940,323 @@ Parte B: ${haB.toFixed(2)} ha (${varB})`);
       document.getElementById('filtroVariedade').value = 'TODAS';
       document.getElementById('filtroTecnologia').value = 'TODAS';
       document.getElementById('filtroTipo').value = 'TODOS';
+      filtroUrgenciaAtual = 'TODAS';
       renderizar();
       renderizarSecaoPlantio();
+    }
+
+    // =========================================================================
+    // MODAL DE PRODUTOS POR APLICAÇÃO & ROTAÇÃO DE ATIVOS
+    // =========================================================================
+    function abrirModalProdutosParcela(id) {
+      const t = TALHOES.find(x => x.id == id);
+      if (!t) return;
+      const reg = obterOuCriar(id);
+      document.getElementById('prod_talhao_id').value = id;
+      document.getElementById('subtituloModalProdutos').innerText = `${t.gleba} • ${t.var} (${(Number(t.ha) || 0).toFixed(2)} ha)`;
+      document.getElementById('prod_f1').value = reg.f1_prod || '';
+      document.getElementById('prod_f2').value = reg.f2_prod || '';
+      document.getElementById('prod_f3').value = reg.f3_prod || '';
+      document.getElementById('prod_f4').value = reg.f4_prod || '';
+      atualizarAlertaRotacaoModal();
+      document.getElementById('modalProdutosParcela').classList.remove('hidden');
+    }
+
+    function fecharModalProdutosParcela() {
+      document.getElementById('modalProdutosParcela').classList.add('hidden');
+    }
+
+    function atualizarAlertaRotacaoModal() {
+      const fakeReg = {
+        f1_prod: document.getElementById('prod_f1')?.value || '',
+        f2_prod: document.getElementById('prod_f2')?.value || '',
+        f3_prod: document.getElementById('prod_f3')?.value || '',
+        f4_prod: document.getElementById('prod_f4')?.value || ''
+      };
+      const alertas = verificarRotacaoProdutos(fakeReg);
+      const box = document.getElementById('alertaRotacaoModal');
+      if (!box) return;
+      if (alertas.length > 0) {
+        box.innerHTML = alertas.map(a => `⚠️ Mesmo produto repetido da ${a.de}ª para a ${a.para}ª aplicação (<strong>${escaparHtmlAttr(a.produto)}</strong>) — recomenda-se rotacionar o ativo!`).join('<br>');
+        box.classList.remove('hidden');
+      } else {
+        box.innerHTML = '';
+        box.classList.add('hidden');
+      }
+    }
+
+    function salvarProdutosParcela(event) {
+      event.preventDefault();
+      const id = document.getElementById('prod_talhao_id').value;
+      if (!id) return;
+      const reg = obterOuCriar(id);
+      const patch = {
+        f1_prod: (document.getElementById('prod_f1').value || '').trim(),
+        f2_prod: (document.getElementById('prod_f2').value || '').trim(),
+        f3_prod: (document.getElementById('prod_f3').value || '').trim(),
+        f4_prod: (document.getElementById('prod_f4').value || '').trim()
+      };
+      Object.assign(reg, patch);
+      salvarOperacoes(false);
+      if (dbTalhoesRef) {
+        try {
+          dbTalhoesRef.child(id).update(patch).then(() => {
+            sincronizadoOnline = true;
+            atualizarBadgeStatus();
+            notificarSalvo('nuvem');
+          }).catch(e => console.warn('[Firebase] Gravação de produtos pendente:', e));
+        } catch(e) {}
+      }
+      notificarAppPai('operacoes');
+      fecharModalProdutosParcela();
+      renderizarTabelasVisiveis();
+    }
+
+    // =========================================================================
+    // IMPORTADOR DE RECEITAS.XLSX (INTEGRAÇÃO RECEITAS AGRÍCOLAS)
+    // =========================================================================
+    let importacaoReceitasPendente = null;
+
+    function abrirModalImportarReceitas() {
+      importacaoReceitasPendente = null;
+      const inp = document.getElementById('inputArquivoReceitasXlsx');
+      if (inp) inp.value = '';
+      const box = document.getElementById('resumoPreviewReceitas');
+      if (box) { box.innerHTML = ''; box.classList.add('hidden'); }
+      const btn = document.getElementById('btnConfirmarImportReceitas');
+      if (btn) btn.disabled = true;
+      document.getElementById('modalImportarReceitas').classList.remove('hidden');
+    }
+
+    function fecharModalImportarReceitas() {
+      document.getElementById('modalImportarReceitas').classList.add('hidden');
+    }
+
+    function canonizarAreaReceita(nome) {
+      let s = String(nome || '')
+        .toUpperCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .trim();
+      if (!s) return '';
+      // Pivô: P2, P02, PIVO 2, PIVO 02
+      const mPivo = s.match(/^(?:PIVO|P)\s*[-_]?\s*0*(\d+)([A-Z]?)$/);
+      if (mPivo) {
+        return `PIVO_${String(mPivo[1]).padStart(2, '0')}${mPivo[2] || ''}`;
+      }
+      // Gleba: G- 10A, GLEBA 10 A, GLEBA 20 A -> G_20 (regra específica de 20/21/22)
+      const mGleba = s.match(/^(?:GLEBA|G)\s*[-_]?\s*0*(\d+)\s*([A-Z]?)$/);
+      if (mGleba) {
+        const num = mGleba[1];
+        let suf = mGleba[2] || '';
+        if ((num === '20' || num === '21' || num === '22') && suf === 'A') {
+          suf = '';
+        }
+        return `G_${num}${suf}`;
+      }
+      return s.replace(/[^A-Z0-9]/g, '');
+    }
+
+    function encontrarTalhoesPorAreaReceita(areaRaw) {
+      const alvo = canonizarAreaReceita(areaRaw);
+      if (!alvo) return [];
+      const exatos = TALHOES.filter(t => canonizarAreaReceita(t.gleba) === alvo);
+      if (exatos.length > 0) return exatos;
+      // Se a receita aponta para uma gleba pai (ex: GLEBA 12 -> G_12) e o app tem sub-glebas (G_12A, G_12B)
+      return TALHOES.filter(t => {
+        const chave = canonizarAreaReceita(t.gleba);
+        return chave.startsWith(alvo) && /^[A-Z]+$/.test(chave.slice(alvo.length));
+      });
+    }
+
+    function detectarFaseFungicidaReceita(texto) {
+      const s = String(texto || '')
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '');
+      if (!s.includes('fung')) return null;
+      const m = s.match(/([1-4])\s*(?:°|º|ª|a|o)?\s*(?:de\s*)?(?:aplicacao\s*(?:de\s*)?)?fung/);
+      if (m) return parseInt(m[1], 10);
+      const mAlt = s.match(/fung[^\d]*([1-4])/);
+      if (mAlt) return parseInt(mAlt[1], 10);
+      return null;
+    }
+
+    function converterDataExcelParaIso(val) {
+      if (!val) return '';
+      if (val instanceof Date && !isNaN(val.getTime())) {
+        const a = val.getFullYear();
+        const m = String(val.getMonth() + 1).padStart(2, '0');
+        const d = String(val.getDate()).padStart(2, '0');
+        return `${a}-${m}-${d}`;
+      }
+      if (typeof val === 'number' && val > 25000 && val < 70000) {
+        const dt = new Date(Math.round((val - 25569) * 86400 * 1000));
+        const a = dt.getUTCFullYear();
+        const m = String(dt.getUTCMonth() + 1).padStart(2, '0');
+        const d = String(dt.getUTCDate()).padStart(2, '0');
+        return `${a}-${m}-${d}`;
+      }
+      const s = String(val).trim();
+      const mIso = s.match(/^(\d{4})-(\d{2})-(\d{2})/);
+      if (mIso) return `${mIso[1]}-${mIso[2]}-${mIso[3]}`;
+      const mBr = s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/);
+      if (mBr) return `${mBr[3]}-${mBr[2].padStart(2, '0')}-${mBr[1].padStart(2, '0')}`;
+      return '';
+    }
+
+    function processarArquivoReceitasXlsx(event) {
+      const file = event.target.files && event.target.files[0];
+      const box = document.getElementById('resumoPreviewReceitas');
+      const btn = document.getElementById('btnConfirmarImportReceitas');
+      if (!file || !box || !btn) return;
+      if (typeof XLSX === 'undefined') {
+        box.innerHTML = '<div class="text-rose-400 font-bold">Biblioteca XLSX não carregada.</div>';
+        box.classList.remove('hidden');
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          const data = new Uint8Array(e.target.result);
+          const wb = XLSX.read(data, { type: 'array', cellDates: true });
+          const cultAtivaNorm = normalizarIdCultura(culturaAtual) || 'soja';
+
+          const updates = {};
+          const listaAlteracoes = [];
+          const contagemPorFase = { 1: 0, 2: 0, 3: 0, 4: 0 };
+          let linhasLidas = 0;
+
+          const normCol = c => String(c || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
+
+          wb.SheetNames.forEach(sheetName => {
+            const rows = XLSX.utils.sheet_to_json(wb.Sheets[sheetName], { defval: '' });
+            if (!rows || !rows.length) return;
+            const cols = Object.keys(rows[0]);
+            const colArea = cols.find(c => /^(area|talhao|gleba|pivo)/.test(normCol(c)));
+            const colAplic = cols.find(c => /(aplicacao|operacao|etapa|fase|observacao|descricao|tipo|titulo|receita)/.test(normCol(c)));
+            const colData = cols.find(c => /(data.*aplic|data.*exec|data.*real|data)/.test(normCol(c)));
+            const colCult = cols.find(c => /cultura/.test(normCol(c)));
+            const colProd = cols.find(c => /(produto|fungicida|calda|insumo)/.test(normCol(c)));
+            if (!colArea || !colData) return;
+
+            rows.forEach(r => {
+              linhasLidas++;
+              if (colCult && r[colCult]) {
+                const cNorm = normalizarIdCultura(r[colCult]);
+                if (cNorm && !cNorm.includes(cultAtivaNorm) && !cultAtivaNorm.includes(cNorm)) return;
+              }
+              const textoFase = colAplic ? r[colAplic] : Object.values(r).join(' ');
+              const fase = detectarFaseFungicidaReceita(textoFase);
+              if (!fase) return;
+              const dataIso = converterDataExcelParaIso(r[colData]);
+              if (!dataIso) return;
+              const prodStr = colProd ? String(r[colProd] || '').trim() : '';
+
+              const areasStr = String(r[colArea] || '').split(/[,;+]+/).map(x => x.trim()).filter(Boolean);
+              areasStr.forEach(areaNome => {
+                const talhoesMatch = encontrarTalhoesPorAreaReceita(areaNome);
+                talhoesMatch.forEach(t => {
+                  const reg = obterOuCriar(t.id);
+                  const campoData = `f${fase}_data`;
+                  const campoStatus = `f${fase}_status`;
+                  const campoProd = `f${fase}_prod`;
+                  // Não destrutivo: só preenche se estiver vazio
+                  if (!reg[campoData] && !updates[`${t.id}/${campoData}`]) {
+                    updates[`${t.id}/${campoData}`] = dataIso;
+                    updates[`${t.id}/${campoStatus}`] = true;
+                    contagemPorFase[fase]++;
+                    listaAlteracoes.push({
+                      id: t.id,
+                      gleba: t.gleba,
+                      variedade: t.var,
+                      fase,
+                      dataIso,
+                      prod: (!reg[campoProd] && prodStr) ? prodStr : ''
+                    });
+                  }
+                  if (prodStr && !reg[campoProd] && !updates[`${t.id}/${campoProd}`]) {
+                    updates[`${t.id}/${campoProd}`] = prodStr;
+                  }
+                });
+              });
+            });
+          });
+
+          const totalCampos = Object.keys(updates).length;
+          if (totalCampos === 0) {
+            importacaoReceitasPendente = null;
+            btn.disabled = true;
+            box.innerHTML = `
+              <div class="text-emerald-300 font-bold">✅ Tudo já está atualizado!</div>
+              <div class="text-slate-400">Foram analisadas ${linhasLidas} linhas de <strong>${escaparHtmlAttr(file.name)}</strong> e nenhuma data nova faltante foi encontrada para ${escaparHtmlAttr(obterCulturaObj(culturaAtual).nome || 'esta cultura')}.</div>
+            `;
+            box.classList.remove('hidden');
+            return;
+          }
+
+          importacaoReceitasPendente = { updates, listaAlteracoes, contagemPorFase };
+          btn.disabled = false;
+
+          const resumoFases = [1, 2, 3, 4]
+            .filter(f => contagemPorFase[f] > 0)
+            .map(f => `<span class="px-2 py-0.5 rounded bg-emerald-950 text-emerald-300 border border-emerald-700 font-bold">${f}ª: +${contagemPorFase[f]}</span>`)
+            .join(' ');
+
+          const itensPreview = listaAlteracoes.slice(0, 15).map(it =>
+            `<div class="flex items-center justify-between gap-2 text-[11px] py-0.5 border-b border-slate-800/80">
+              <span class="text-slate-200 font-semibold">${escaparHtmlAttr(it.gleba)} <span class="text-slate-400 font-normal">(${escaparHtmlAttr(it.variedade)})</span></span>
+              <span class="font-mono text-emerald-300 font-bold">${it.fase}ª → ${it.dataIso.split('-').reverse().join('/')}</span>
+            </div>`
+          ).join('');
+
+          const maisTxt = listaAlteracoes.length > 15 ? `<div class="text-[10px] text-slate-400 pt-1">... e mais ${listaAlteracoes.length - 15} parcela(s).</div>` : '';
+
+          box.innerHTML = `
+            <div class="flex items-center justify-between flex-wrap gap-1.5">
+              <span class="text-sky-300 font-extrabold">📋 ${listaAlteracoes.length} preenchimento(s) pronto(s) para importar</span>
+              <div class="flex gap-1 flex-wrap">${resumoFases}</div>
+            </div>
+            <div class="divide-y divide-slate-800/60 pt-1">${itensPreview}</div>
+            ${maisTxt}
+          `;
+          box.classList.remove('hidden');
+        } catch (err) {
+          console.error('[ImportarReceitas] Erro:', err);
+          importacaoReceitasPendente = null;
+          btn.disabled = true;
+          box.innerHTML = `<div class="text-rose-400 font-bold">Erro ao ler a planilha: ${escaparHtmlAttr(err.message || err)}</div>`;
+          box.classList.remove('hidden');
+        }
+      };
+      reader.readAsArrayBuffer(file);
+    }
+
+    function confirmarImportacaoReceitas() {
+      if (!importacaoReceitasPendente || !importacaoReceitasPendente.updates) return;
+      const { updates, listaAlteracoes } = importacaoReceitasPendente;
+      Object.keys(updates).forEach(path => {
+        const [id, campo] = path.split('/');
+        const reg = obterOuCriar(id);
+        reg[campo] = updates[path];
+      });
+
+      salvarOperacoes(false);
+      if (dbTalhoesRef && Object.keys(updates).length > 0) {
+        try {
+          dbTalhoesRef.update(updates).then(() => {
+            sincronizadoOnline = true;
+            atualizarBadgeStatus();
+            notificarSalvo('nuvem');
+          }).catch(e => console.warn('[Firebase] Importação granular pendente:', e));
+        } catch(e) {}
+      }
+      notificarAppPai('operacoes');
+      importacaoReceitasPendente = null;
+      fecharModalImportarReceitas();
+      renderizarTabelasVisiveis();
+      alert(`✅ Importação concluída! ${listaAlteracoes.length} registro(s) atualizado(s) sem apagar nenhum dado existente.`);
     }
 
     // EXPORTAR EXCEL (.XLSX) COM TODAS AS INFORMAÇÕES UNIFICADAS
@@ -5474,13 +6284,17 @@ Parte B: ${haB.toFixed(2)} ha (${varB})`);
           "Data Emergência",
           "1º Fungicida Previsto (R1)",
           "1ª Aplicação Realizada (Data)",
+          "1ª Produto",
           "2ª Prevista (+17d da 1ª)",
           "2ª Aplicação Realizada (Data)",
+          "2ª Produto",
           "3ª Prevista (+17d da 2ª)",
           "3ª Aplicação Realizada (Data)",
+          "3ª Produto",
           "4ª Prevista (+17d da 3ª)",
           "4ª Aplicação Realizada (Data)",
-          "Anotações / Produto Utilizado"
+          "4ª Produto",
+          "Anotações / Obs"
         ]
       ];
 
@@ -5506,12 +6320,16 @@ Parte B: ${haB.toFixed(2)} ha (${varB})`);
           t.dtE,
           calcularPrevisaoR1(t.dtE, false),
           reg.f1_data || "",
+          reg.f1_prod || "",
           proxF2,
           reg.f2_data || "",
+          reg.f2_prod || "",
           proxF3,
           reg.f3_data || "",
+          reg.f3_prod || "",
           proxF4,
           reg.f4_data || "",
+          reg.f4_prod || "",
           reg.obs || ""
         ]);
       });
@@ -5532,12 +6350,16 @@ Parte B: ${haB.toFixed(2)} ha (${varB})`);
         { wch: 12 }, // dtE
         { wch: 18 }, // 1º Previsto
         { wch: 16 }, // 1ª Data
+        { wch: 22 }, // 1ª Produto
         { wch: 18 }, // 2ª Prevista (+17d)
         { wch: 16 }, // 2ª Data
+        { wch: 22 }, // 2ª Produto
         { wch: 18 }, // 3ª Prevista (+17d)
         { wch: 16 }, // 3ª Data
+        { wch: 22 }, // 3ª Produto
         { wch: 18 }, // 4ª Prevista (+17d)
         { wch: 16 }, // 4ª Data
+        { wch: 22 }, // 4ª Produto
         { wch: 30 }  // Obs
       ];
 
