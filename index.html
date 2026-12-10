@@ -5646,8 +5646,22 @@ Parte B: ${haB.toFixed(2)} ha (${varB})`);
 
       // Registro do Service Worker para funcionamento 100% Offline (PWA)
       if ('serviceWorker' in navigator) {
-        navigator.serviceWorker.register('./sw.js').then((reg) => {
+        // Recarrega automaticamente quando uma nova versão do app assume o controle
+        let jaTinhaControlador = !!navigator.serviceWorker.controller;
+        let recarregando = false;
+        navigator.serviceWorker.addEventListener('controllerchange', () => {
+          if (!jaTinhaControlador) { jaTinhaControlador = true; return; }
+          if (recarregando) return;
+          recarregando = true;
+          window.location.reload();
+        });
+        navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' }).then((reg) => {
           console.log('[PWA] Service Worker registrado com sucesso:', reg.scope);
+          reg.update().catch(() => {});
+          document.addEventListener('visibilitychange', () => {
+            if (document.visibilityState === 'visible') reg.update().catch(() => {});
+          });
+          setInterval(() => reg.update().catch(() => {}), 5 * 60 * 1000);
         }).catch((err) => {
           console.warn('[PWA] Erro ao registrar Service Worker:', err);
         });

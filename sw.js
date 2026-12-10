@@ -1,4 +1,4 @@
-const CACHE_NAME = 'soja-pulverizacao-v13-kml-fazendas';
+const CACHE_NAME = 'soja-pulverizacao-v14-sempre-atualizado';
 
 const ASSETS_TO_CACHE = [
   './',
@@ -53,7 +53,7 @@ self.addEventListener('fetch', (event) => {
 
   if (ehDocumentoOuJson) {
     event.respondWith(
-      fetch(event.request).then((networkResponse) => {
+      fetch(event.request, { cache: 'no-cache' }).then((networkResponse) => {
         if (networkResponse && networkResponse.status === 200) {
           const clone = networkResponse.clone();
           caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
@@ -66,7 +66,7 @@ self.addEventListener('fetch', (event) => {
 
   event.respondWith(
     caches.match(event.request).then((cachedResponse) => {
-      const fetchPromise = fetch(event.request).then((networkResponse) => {
+      const fetchPromise = fetch(event.request, { cache: 'no-cache' }).then((networkResponse) => {
         if (networkResponse && networkResponse.status === 200) {
           const clone = networkResponse.clone();
           caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
