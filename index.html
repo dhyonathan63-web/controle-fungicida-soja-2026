@@ -554,14 +554,24 @@
     <!-- ========================================================================= -->
     <div id="secao-fungicidas" class="tab-content space-y-3">
 
-      <!-- PAINEL AGENDA DO DIA / PRÓXIMOS 3 DIAS + WHATSAPP + IMPORTAR RECEITAS -->
+      <!-- PAINEL AGENDA DO DIA / PRÓXIMOS DIAS + WHATSAPP + IMPORTAR RECEITAS -->
       <div id="painelAgendaDia" class="bg-slate-800/80 border border-slate-700/80 rounded-xl p-3 space-y-2.5 shadow-sm no-print">
         <div class="flex items-center justify-between gap-2 flex-wrap">
-          <div class="flex items-center gap-2">
+          <div class="flex items-center gap-2 flex-wrap">
             <span class="text-sm font-extrabold text-white flex items-center gap-1.5">
               <span>📅</span> Agenda de Pulverização
             </span>
             <span id="agendaDataHojeBadge" class="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-900 text-slate-300 border border-slate-700"></span>
+            <label class="flex items-center gap-1 text-[10.5px] text-slate-300 bg-slate-900/90 border border-amber-600/50 rounded-lg px-2 py-0.5">
+              <span class="text-amber-300 font-bold">⚡ Mostrar:</span>
+              <select id="seletorJanelaAgenda" onchange="alterarJanelaAgenda(this.value)" class="bg-transparent text-amber-200 font-bold text-[10.5px] focus:outline-none cursor-pointer">
+                <option value="3" class="bg-slate-900 text-white">Próx. 3 dias</option>
+                <option value="4" class="bg-slate-900 text-white">Próx. 4 dias</option>
+                <option value="5" class="bg-slate-900 text-white">Próx. 5 dias</option>
+                <option value="6" class="bg-slate-900 text-white">Próx. 6 dias</option>
+                <option value="7" class="bg-slate-900 text-white">Próx. 1 semana (7d)</option>
+              </select>
+            </label>
           </div>
           <div class="flex items-center gap-1.5 flex-wrap">
             <button type="button" onclick="enviarAgendaWhatsApp()" class="px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-[11px] flex items-center gap-1 shadow-sm transition" title="Abrir lista das áreas urgentes pronta para enviar no WhatsApp">
@@ -595,7 +605,7 @@
 
           <button type="button" onclick="filtrarPorUrgencia('PROX3D')" id="cardAgendaProx3d" class="text-left bg-amber-950/35 hover:bg-amber-950/65 border border-amber-600/50 rounded-lg px-2.5 py-2 transition">
             <div class="text-[10px] font-bold text-amber-300 uppercase tracking-wide flex items-center justify-between gap-1">
-              <span>⚡ Próx. 3 dias</span>
+              <span id="agendaProxLabel">⚡ Próx. 3 dias</span>
               <span id="agendaProx3Qtd" class="font-mono text-xs font-extrabold text-slate-950 bg-amber-400 px-1.5 py-0.2 rounded">0</span>
             </div>
             <div id="agendaProx3Ha" class="text-xs font-mono font-bold text-amber-200 mt-0.5">0,00 ha</div>
@@ -615,7 +625,7 @@
             🔥 Hoje (<span id="pillCntHoje">0</span>)
           </button>
           <button type="button" data-urg="PROX3D" onclick="filtrarPorUrgencia('PROX3D')" class="pill-urg px-2 py-0.5 rounded-full text-[10.5px] font-bold border transition bg-slate-900 text-amber-300 border-amber-700/70 hover:bg-amber-950/60">
-            ⚡ Próx. 3d (<span id="pillCntProx3d">0</span>)
+            <span id="pillLabelProx">⚡ Próx. 3d</span> (<span id="pillCntProx3d">0</span>)
           </button>
           <button type="button" data-urg="PEND_F3" onclick="filtrarPorUrgencia('PEND_F3')" class="pill-urg px-2 py-0.5 rounded-full text-[10.5px] font-bold border transition bg-slate-900 text-sky-300 border-sky-800/70 hover:bg-sky-950/60">
             ⏳ Pend. 3ª (<span id="pillCntPendF3">0</span>)
@@ -671,26 +681,25 @@
       <!-- Visualização em Cards (Mobile First - Super Prático no Celular) -->
       <div id="container-fungicidas-cards" class="space-y-3.5"></div>
 
-      <!-- Tabela Principal Unificada (Desktop / Modo Tabela) -->
+      <!-- Tabela Principal Unificada (Desktop / Modo Tabela — 100% sem rolagem lateral) -->
       <div id="container-fungicidas-tabela" class="bg-slate-800/70 border border-slate-700 rounded-xl overflow-hidden shadow-xl w-full">
-        <div class="overflow-x-auto w-full">
-          <table class="w-full text-left border-collapse text-xs">
+        <div class="w-full overflow-x-hidden">
+          <table class="w-full text-left border-collapse text-[11px]">
             <thead>
-              <tr class="bg-slate-900 text-slate-300 border-b border-slate-700 uppercase font-semibold text-[10px]">
-                <th class="p-2 w-10 text-center">ORD</th>
-                <th class="p-2">Talhão / Área</th>
-                <th class="p-2">Variedade & S/m</th>
-                <th class="p-2">Tecnologia & Tolerância</th>
-                <th class="p-2 text-center">Plantio / Emerg.</th>
-                <th class="p-2 text-center bg-slate-950/40">1º Fungicida (R1 & Data)</th>
-                <th class="p-2 text-center bg-sky-950/30 text-sky-200 font-bold border-x border-sky-800/50">2ª Prevista (+17d)</th>
-                <th class="p-2 text-center bg-slate-950/40">2ª Feita</th>
-                <th class="p-2 text-center bg-emerald-950/20 text-emerald-300">3ª Prevista (+17d)</th>
-                <th class="p-2 text-center bg-slate-950/40">3ª Feita</th>
-                <th class="p-2 text-center bg-purple-950/30 text-purple-200 font-bold border-x border-purple-800/50">4ª Prevista (+17d)</th>
-                <th class="p-2 text-center bg-slate-950/40">4ª Feita</th>
-                <th class="p-2 text-center">Obs / Produto</th>
-                <th class="p-2 text-center bg-amber-950/30 text-amber-200 font-bold border-l border-amber-800/50">🌾 Colheita (Ciclo)</th>
+              <tr class="bg-slate-900 text-slate-300 border-b border-slate-700 uppercase font-semibold text-[9.5px] leading-tight">
+                <th class="px-1 py-1.5 w-8 text-center">#</th>
+                <th class="px-1.5 py-1.5">Talhão / ha</th>
+                <th class="px-1 py-1.5">Variedade</th>
+                <th class="px-1 py-1.5">Tec. / Tolerância</th>
+                <th class="px-1 py-1.5 text-center">Plantio</th>
+                <th class="px-1 py-1.5 text-center bg-slate-950/40">1ª (R1)</th>
+                <th class="px-1 py-1.5 text-center bg-sky-950/30 text-sky-200 font-bold border-x border-sky-800/50">2ª Prev.</th>
+                <th class="px-1 py-1.5 text-center bg-slate-950/40">2ª Feita</th>
+                <th class="px-1 py-1.5 text-center bg-emerald-950/20 text-emerald-300">3ª Prev.</th>
+                <th class="px-1 py-1.5 text-center bg-slate-950/40">3ª Feita</th>
+                <th class="px-1 py-1.5 text-center bg-purple-950/30 text-purple-200 font-bold border-x border-purple-800/50">4ª Prev.</th>
+                <th class="px-1 py-1.5 text-center bg-slate-950/40">4ª Feita</th>
+                <th class="px-1 py-1.5 text-center bg-amber-950/30 text-amber-200 font-bold border-l border-amber-800/50">🌾 Colheita</th>
               </tr>
             </thead>
             <tbody id="tabela-fungicidas-corpo" class="divide-y divide-slate-700/50"></tbody>
@@ -3637,6 +3646,22 @@
     }
 
     let filtroUrgenciaAtual = 'TODAS';
+    let janelaAgendaDias = (() => {
+      try {
+        const saved = parseInt(localStorage.getItem('agenda_janela_dias_v1'), 10);
+        if (!isNaN(saved) && saved >= 3 && saved <= 7) return saved;
+      } catch(e) {}
+      return 3;
+    })();
+
+    function alterarJanelaAgenda(valor) {
+      let dias = parseInt(valor, 10);
+      if (isNaN(dias) || dias < 3) dias = 3;
+      if (dias > 7) dias = 7;
+      janelaAgendaDias = dias;
+      try { localStorage.setItem('agenda_janela_dias_v1', String(dias)); } catch(e) {}
+      renderizarTabelasVisiveis();
+    }
 
     function obterUrgenciaParcela(t, reg) {
       const fases = [
@@ -3663,7 +3688,7 @@
         dataUrgente,
         temAtrasada: minDias !== null && minDias < 0,
         temHoje: minDias === 0,
-        temProx3d: minDias !== null && minDias >= 1 && minDias <= 3,
+        temProx3d: minDias !== null && minDias >= 1 && minDias <= janelaAgendaDias,
         pendF3: !!reg.f2_data && !reg.f3_status && !reg.f3_data,
         pendF4: !!reg.f3_data && !reg.f4_status && !reg.f4_data
       };
@@ -4032,6 +4057,18 @@
         const d = new Date();
         badgeHoje.innerText = `Hoje: ${String(d.getDate()).padStart(2, '0')}/${String(d.getMonth() + 1).padStart(2, '0')}/${d.getFullYear()}`;
       }
+      const selJanela = document.getElementById('seletorJanelaAgenda');
+      if (selJanela && String(selJanela.value) !== String(janelaAgendaDias)) {
+        selJanela.value = String(janelaAgendaDias);
+      }
+      const lblCardProx = document.getElementById('agendaProxLabel');
+      if (lblCardProx) {
+        lblCardProx.innerText = janelaAgendaDias === 7 ? '⚡ Próx. 1 semana' : `⚡ Próx. ${janelaAgendaDias} dias`;
+      }
+      const lblPillProx = document.getElementById('pillLabelProx');
+      if (lblPillProx) {
+        lblPillProx.innerText = janelaAgendaDias === 7 ? '⚡ Próx. 1 sem.' : `⚡ Próx. ${janelaAgendaDias}d`;
+      }
 
       let atrQtd = 0, atrHa = 0;
       let hojeQtd = 0, hojeHa = 0;
@@ -4136,10 +4173,11 @@
 
       formatarBloco('🚨 *ATRASADAS*', atrasadas);
       formatarBloco('🔥 *FAZER HOJE*', hojeLista);
-      formatarBloco('⚡ *PRÓXIMOS 3 DIAS*', prox3d);
+      const tituloJanela = janelaAgendaDias === 7 ? '⚡ *PRÓXIMA SEMANA (7 DIAS)*' : `⚡ *PRÓXIMOS ${janelaAgendaDias} DIAS*`;
+      formatarBloco(tituloJanela, prox3d);
 
       if (!atrasadas.length && !hojeLista.length && !prox3d.length) {
-        linhas.push('✅ Nenhuma área atrasada ou prevista para os próximos 3 dias!');
+        linhas.push(`✅ Nenhuma área atrasada ou prevista para os próximos ${janelaAgendaDias} dias!`);
       }
 
       return linhas.join('\n').trim();
@@ -4460,14 +4498,31 @@
     }
 
     function resetarCicloAutoTalhao(id) {
-      const t = TALHOES.find(x => x.id == id);
-      if (t) delete t.ciclo;
-      const reg = obterOuCriar(id);
-      delete reg.ciclo;
+      const origem = TALHOES.find(x => x.id == id);
+      const chaveVar = origem ? normalizarChaveVariedade(origem.var) : '';
+      const alvos = chaveVar
+        ? TALHOES.filter(x => normalizarChaveVariedade(x.var) === chaveVar)
+        : (origem ? [origem] : []);
+
+      const updates = {};
+      alvos.forEach(x => {
+        delete x.ciclo;
+        const reg = obterOuCriar(x.id);
+        delete reg.ciclo;
+        updates[`${x.id}/ciclo`] = null;
+      });
+
       salvarOperacoes(false);
-      if (dbTalhoesRef) {
-        try { dbTalhoesRef.child(id).child('ciclo').remove().catch(() => {}); } catch(e) {}
+      if (dbTalhoesRef && Object.keys(updates).length > 0) {
+        try {
+          dbTalhoesRef.update(updates).then(() => {
+            sincronizadoOnline = true;
+            atualizarBadgeStatus();
+            notificarSalvo('nuvem');
+          }).catch(() => {});
+        } catch(e) {}
       }
+      notificarAppPai('operacoes');
       renderizarTabelasVisiveis();
     }
 
@@ -4524,9 +4579,48 @@
       if (isNaN(dias)) return;
       if (dias < 40) dias = 40;
       if (dias > 365) dias = 365;
-      const t = TALHOES.find(x => x.id == id);
-      if (t) t.ciclo = dias;
-      atualizarCampo(id, 'ciclo', dias);
+
+      const origem = TALHOES.find(x => x.id == id);
+      const chaveVar = origem ? normalizarChaveVariedade(origem.var) : '';
+      // Propaga automaticamente para TODOS os talhões com a mesma variedade
+      const alvos = chaveVar
+        ? TALHOES.filter(x => normalizarChaveVariedade(x.var) === chaveVar)
+        : (origem ? [origem] : []);
+
+      const updates = {};
+      alvos.forEach(x => {
+        x.ciclo = dias;
+        const reg = obterOuCriar(x.id);
+        reg.ciclo = dias;
+        updates[`${x.id}/ciclo`] = dias;
+      });
+
+      // Atualiza também no banco de variedades para futuros cadastros da mesma cultivar
+      if (chaveVar && typeof bancoVariedades !== 'undefined' && Array.isArray(bancoVariedades)) {
+        const cultNorm = normalizarIdCultura(culturaAtual) || 'soja';
+        const itemVar = bancoVariedades.find(v =>
+          normalizarIdCultura(v.cultura) === cultNorm &&
+          normalizarChaveVariedade(v.nome) === chaveVar
+        );
+        if (itemVar) {
+          itemVar.ciclo = dias;
+          itemVar.ciclo_fonte = `Ajustado (${dias}d)`;
+          salvarBancoVariedades(false);
+        }
+      }
+
+      salvarOperacoes(false);
+      if (dbTalhoesRef && Object.keys(updates).length > 0) {
+        try {
+          dbTalhoesRef.update(updates).then(() => {
+            sincronizadoOnline = true;
+            atualizarBadgeStatus();
+            notificarSalvo('nuvem');
+          }).catch(e => console.warn('[Firebase] Gravação de ciclo pendente:', e));
+        } catch(e) {}
+      }
+      notificarAppPai('operacoes');
+      renderizarTabelasVisiveis();
     }
 
     // Mapear glebas que possuem múltiplas variedades com o mesmo nome (ex: G- 27, G- 40, G- 39)
@@ -4626,7 +4720,7 @@
         if (tbody) {
           tbody.innerHTML = `
             <tr>
-              <td colspan="14" class="p-8 text-center text-slate-400">
+              <td colspan="13" class="p-8 text-center text-slate-400">
                 <div class="text-2xl mb-1">${cultObj.icone || '🌿'}</div>
                 <div class="font-bold text-slate-200 text-sm">${msgTitulo}</div>
                 <div class="text-xs text-slate-400 mt-1">${msgSub}</div>
@@ -4741,114 +4835,97 @@
           }
 
           tr.innerHTML = `
-            <td class="p-1.5 text-center font-bold text-slate-400 font-mono w-10">
-              <div>${t.ordem}</div>
-              <button onclick="abrirModalEditarTalhao(${t.id})" class="mt-0.5 p-0.5 text-[11px] rounded text-slate-400 hover:text-emerald-400 hover:bg-slate-800/80 transition" title="Editar hectares, variedade ou dividir área">✏️</button>
-            </td>
-            <td class="p-2 min-w-[95px]">
-              <div class="flex items-center justify-between gap-1">
-                <div class="font-bold text-white text-xs">${t.gleba}</div>
-                <button type="button" onclick="abrirModalEditarTalhao(${t.id})" class="p-0.5 rounded text-slate-400 hover:text-emerald-400 hover:bg-slate-800 transition text-[11px]" title="Editar Hectares / Dividir Variedade">
-                  ✏️
-                </button>
+            <td class="px-1 py-1 text-center font-bold text-slate-400 font-mono w-8">
+              <div class="text-[11px]">${t.ordem}</div>
+              <div class="flex flex-col items-center gap-0.5 mt-0.5">
+                <button onclick="abrirModalEditarTalhao(${t.id})" class="p-0.5 text-[10px] rounded text-slate-400 hover:text-emerald-400 hover:bg-slate-800/80 transition" title="Editar hectares, variedade ou dividir área">✏️</button>
+                <button type="button" onclick="abrirModalProdutosParcela(${t.id})" class="p-0.5 text-[10px] rounded transition ${alertasRotacao.length ? 'text-amber-300 bg-amber-950/90 animate-pulse' : (qtdProdsPreenchidos > 0 ? 'text-emerald-300' : 'text-slate-500 hover:text-emerald-400')}" title="${escaparHtmlAttr(alertasRotacao.length ? ('⚠️ Mesmo produto repetido! ' + tooltipProds) : (tooltipProds || 'Fungicidas por aplicação'))}">${alertasRotacao.length ? '⚠️' : '🧪'}</button>
               </div>
-              <div class="text-[11px] text-emerald-400 font-mono font-semibold">${(Number(t.ha) || 0).toFixed(2)} ha</div>
-              <div class="text-[10px] text-slate-400">${t.tipo || 'Gleba'}</div>
+            </td>
+            <td class="px-1.5 py-1">
+              <div class="font-bold text-white text-[11px] leading-tight whitespace-nowrap">${t.gleba}</div>
+              <div class="text-[10px] text-emerald-400 font-mono font-semibold whitespace-nowrap">${(Number(t.ha) || 0).toFixed(2)} ha</div>
+              <div class="text-[9px] text-slate-400 leading-tight">${t.tipo || 'Gleba'}</div>
               ${badgeMultiDesktop}
             </td>
-            <td class="p-2 min-w-[85px]">
-              <span class="px-1.5 py-0.5 rounded bg-slate-800 text-slate-100 font-bold text-xs">${t.var}</span>
-              <div class="text-[10px] text-slate-400 mt-0.5">(${t.sem || obterCulturaObj(cultId).semPadrao || 15} s/m)</div>
+            <td class="px-1 py-1">
+              <span class="px-1 py-0.5 rounded bg-slate-800 text-slate-100 font-bold text-[10.5px] inline-block leading-tight">${t.var}</span>
+              <div class="text-[9.5px] text-slate-400 mt-0.5">${t.sem || obterCulturaObj(cultId).semPadrao || 15} s/m</div>
             </td>
-            <td class="p-2 min-w-[125px]">
-              <div class="flex items-center gap-1 flex-wrap">
-                <span class="px-1.5 py-0.5 rounded text-[10px] font-extrabold border ${tecBadgeClass}">
+            <td class="px-1 py-1 max-w-[110px]">
+              <div class="flex items-center gap-0.5 flex-wrap">
+                <span class="px-1 py-0.5 rounded text-[9px] font-extrabold border ${tecBadgeClass}">
                   ${tecStr}
                 </span>
-                ${(tecUpper.includes('ENLIST') || tecUpper.includes('CONKESTA')) ? '<span class="badge-gluf-alerta">GLUFOSINATO</span>' : ''}
+                ${(tecUpper.includes('ENLIST') || tecUpper.includes('CONKESTA')) ? '<span class="badge-gluf-alerta text-[8.5px]">GLUF.</span>' : ''}
               </div>
-              <div class="text-[10px] mt-0.5 leading-tight">${tolResumo}</div>
+              <div class="text-[9.5px] mt-0.5 leading-tight">${tolResumo}</div>
             </td>
-            <td class="p-1.5 text-center text-xs text-slate-300 min-w-[80px]">
+            <td class="px-1 py-1 text-center text-[10.5px] text-slate-300 whitespace-nowrap">
               <div>P: <strong class="text-white">${t.dtP}</strong></div>
-              <div class="text-slate-400 text-[10px] mt-0.5">E: ${t.dtE}</div>
+              <div class="text-slate-400 text-[9.5px]">E: ${t.dtE}</div>
             </td>
-            <td class="p-1.5 text-center bg-slate-950/20 min-w-[125px]">
-              <div class="text-[10px] font-bold text-emerald-400 mb-0.5 flex items-center justify-center gap-1">
-                <span>🌱</span> ${previsaoR1Curta}
-              </div>
-              <div class="flex items-center justify-center gap-1">
+            <td class="px-1 py-1 text-center bg-slate-950/20">
+              <div class="text-[9px] font-bold text-emerald-400 mb-0.5 leading-none">🌱 ${previsaoR1Curta}</div>
+              <div class="flex items-center justify-center gap-0.5">
                 <input type="checkbox" ${reg.f1_status ? 'checked' : ''} 
                        onchange="atualizarCampo(${t.id}, 'f1_status', this.checked)"
-                       class="w-4 h-4 accent-emerald-500 rounded cursor-pointer" title="Marcar como aplicado">
+                       class="w-3.5 h-3.5 accent-emerald-500 rounded cursor-pointer shrink-0" title="Marcar como aplicado">
                 <input type="date" value="${reg.f1_data}" 
                        onchange="atualizarCampo(${t.id}, 'f1_data', this.value)"
-                       class="bg-slate-900 border border-slate-700 rounded px-1 py-0.5 text-xs text-white focus:border-emerald-500 focus:outline-none w-[112px]">
+                       class="bg-slate-900 border border-slate-700 rounded px-0.5 py-0.5 text-[10.5px] text-white focus:border-emerald-500 focus:outline-none w-[92px]">
               </div>
             </td>
-            <td class="p-1.5 text-center bg-sky-950/20 border-x border-sky-800/40 min-w-[100px]">
+            <td class="px-1 py-1 text-center bg-sky-950/20 border-x border-sky-800/40">
               ${obterStatusBadge(proxF2, reg.f1_data, 17, !!reg.f2_status || !!reg.f2_data)}
-              <span class="text-[9px] text-sky-400/80 block mt-0.5">(+17 dias)</span>
             </td>
-            <td class="p-1.5 text-center bg-slate-950/20 min-w-[125px]">
-              <div class="flex items-center justify-center gap-1">
+            <td class="px-1 py-1 text-center bg-slate-950/20">
+              <div class="flex items-center justify-center gap-0.5">
                 <input type="checkbox" ${reg.f2_status ? 'checked' : ''} 
                        onchange="atualizarCampo(${t.id}, 'f2_status', this.checked)"
-                       class="w-4 h-4 accent-emerald-500 rounded cursor-pointer" title="Marcar como aplicado">
+                       class="w-3.5 h-3.5 accent-emerald-500 rounded cursor-pointer shrink-0" title="Marcar como aplicado">
                 <input type="date" value="${reg.f2_data}" 
                        onchange="atualizarCampo(${t.id}, 'f2_data', this.value)"
-                       class="bg-slate-900 border border-slate-700 rounded px-1 py-0.5 text-xs text-white focus:border-emerald-500 focus:outline-none w-[112px]">
+                       class="bg-slate-900 border border-slate-700 rounded px-0.5 py-0.5 text-[10.5px] text-white focus:border-emerald-500 focus:outline-none w-[92px]">
               </div>
             </td>
-            <td class="p-1.5 text-center bg-emerald-950/10 min-w-[100px]">
+            <td class="px-1 py-1 text-center bg-emerald-950/10">
               ${obterStatusBadge(proxF3, reg.f2_data, 17, !!reg.f3_status || !!reg.f3_data)}
-              <span class="text-[9px] text-emerald-400/80 block mt-0.5">(+17 dias)</span>
             </td>
-            <td class="p-1.5 text-center bg-slate-950/20 min-w-[125px]">
-              <div class="flex items-center justify-center gap-1">
+            <td class="px-1 py-1 text-center bg-slate-950/20">
+              <div class="flex items-center justify-center gap-0.5">
                 <input type="checkbox" ${reg.f3_status ? 'checked' : ''} 
                        onchange="atualizarCampo(${t.id}, 'f3_status', this.checked)"
-                       class="w-4 h-4 accent-emerald-500 rounded cursor-pointer" title="Marcar como aplicado">
+                       class="w-3.5 h-3.5 accent-emerald-500 rounded cursor-pointer shrink-0" title="Marcar como aplicado">
                 <input type="date" value="${reg.f3_data}" 
                        onchange="atualizarCampo(${t.id}, 'f3_data', this.value)"
-                       class="bg-slate-900 border border-slate-700 rounded px-1 py-0.5 text-xs text-white focus:border-emerald-500 focus:outline-none w-[112px]">
+                       class="bg-slate-900 border border-slate-700 rounded px-0.5 py-0.5 text-[10.5px] text-white focus:border-emerald-500 focus:outline-none w-[92px]">
               </div>
             </td>
-            <td class="p-1.5 text-center bg-purple-950/20 border-x border-purple-800/40 min-w-[100px]">
+            <td class="px-1 py-1 text-center bg-purple-950/20 border-x border-purple-800/40">
               ${obterStatusBadge(proxF4, reg.f3_data, 17, !!reg.f4_status || !!reg.f4_data)}
-              <span class="text-[9px] text-purple-300/80 block mt-0.5">(+17 dias)</span>
             </td>
-            <td class="p-1.5 text-center bg-slate-950/20 min-w-[125px]">
-              <div class="flex items-center justify-center gap-1">
+            <td class="px-1 py-1 text-center bg-slate-950/20">
+              <div class="flex items-center justify-center gap-0.5">
                 <input type="checkbox" ${reg.f4_status ? 'checked' : ''} 
                        onchange="atualizarCampo(${t.id}, 'f4_status', this.checked)"
-                       class="w-4 h-4 accent-emerald-500 rounded cursor-pointer" title="Marcar como aplicado">
+                       class="w-3.5 h-3.5 accent-emerald-500 rounded cursor-pointer shrink-0" title="Marcar como aplicado">
                 <input type="date" value="${reg.f4_data}" 
                        onchange="atualizarCampo(${t.id}, 'f4_data', this.value)"
-                       class="bg-slate-900 border border-slate-700 rounded px-1 py-0.5 text-xs text-white focus:border-emerald-500 focus:outline-none w-[112px]">
+                       class="bg-slate-900 border border-slate-700 rounded px-0.5 py-0.5 text-[10.5px] text-white focus:border-emerald-500 focus:outline-none w-[92px]">
               </div>
             </td>
-            <td class="p-1.5 text-center min-w-[115px] space-y-1">
-              <button type="button" onclick="abrirModalProdutosParcela(${t.id})"
-                      title="${escaparHtmlAttr(alertasRotacao.length ? ('⚠️ Mesmo produto repetido em sequência! ' + tooltipProds) : (tooltipProds || 'Registrar fungicidas por aplicação (1ª a 4ª)'))}"
-                      class="w-full px-1.5 py-0.5 rounded text-[10px] font-bold border transition flex items-center justify-center gap-1 ${alertasRotacao.length ? 'bg-amber-950/90 text-amber-300 border-amber-500 animate-pulse' : (qtdProdsPreenchidos > 0 ? 'bg-emerald-950/80 text-emerald-300 border-emerald-700 hover:bg-emerald-900/80' : 'bg-slate-800/90 text-slate-300 border-slate-700 hover:bg-slate-700')}">
-                ${alertasRotacao.length ? `⚠️ Rotação (${qtdProdsPreenchidos}/4)` : (qtdProdsPreenchidos > 0 ? `🧪 ${qtdProdsPreenchidos}/4 prod.` : '🧪 Produtos')}
-              </button>
-              <input type="text" value="${escaparHtmlAttr(reg.obs || '')}" placeholder="Obs / Nota..." 
-                     oninput="atualizarCampo(${t.id}, 'obs', this.value)"
-                     class="w-full bg-slate-900 border border-slate-700 rounded px-1.5 py-1 text-xs text-slate-200 placeholder-slate-600 focus:border-emerald-500 focus:outline-none">
-            </td>
-            <td class="p-1.5 text-center bg-amber-950/20 border-l border-amber-800/40 min-w-[108px]" title="${escaparHtmlAttr(colheitaInfo.fonte || '')}">
-              <div class="font-mono font-extrabold text-amber-200 text-[11px] leading-tight">${colheitaInfo.dataStr}</div>
+            <td class="px-1 py-1 text-center bg-amber-950/20 border-l border-amber-800/40" title="${escaparHtmlAttr(colheitaInfo.fonte || '')}">
+              <div class="font-mono font-extrabold text-amber-200 text-[10.5px] leading-tight whitespace-nowrap">${colheitaInfo.dataStr}</div>
               <div class="mt-0.5">${gerarBadgeColheitaHtml(colheitaInfo)}</div>
-              <div class="mt-1 flex items-center justify-center gap-1" title="Alterar dias de ciclo deste talhão">
+              <div class="mt-0.5 flex items-center justify-center gap-0.5" title="Alterar ciclo desta variedade (aplica em todos os talhões dela)">
                 <input type="number" min="40" max="365" value="${colheitaInfo.ciclo}"
                        onchange="atualizarCicloTalhao(${t.id}, this.value)"
-                       class="w-12 bg-slate-950 border border-amber-700/60 rounded px-1 py-0.5 text-[10.5px] text-center text-amber-300 font-mono font-bold focus:border-amber-400 focus:outline-none">
-                <span class="text-[9.5px] text-slate-400 font-semibold">d</span>
-                ${colheitaInfo.editadoManual ? `<button type="button" onclick="resetarCicloAutoTalhao(${t.id})" class="text-[10px] text-slate-400 hover:text-amber-300" title="Voltar para o ciclo automático da variedade">↺</button>` : ''}
+                       class="w-11 bg-slate-950 border border-amber-700/60 rounded px-0.5 py-0.5 text-[10px] text-center text-amber-300 font-mono font-bold focus:border-amber-400 focus:outline-none">
+                <span class="text-[9px] text-slate-400 font-semibold">d</span>
+                ${colheitaInfo.editadoManual ? `<button type="button" onclick="resetarCicloAutoTalhao(${t.id})" class="text-[9.5px] text-slate-400 hover:text-amber-300" title="Voltar para o ciclo automático da variedade">↺</button>` : ''}
               </div>
-              <div class="text-[8.5px] text-slate-400 mt-0.5 truncate max-w-[104px] mx-auto">${escaparHtmlAttr(colheitaInfo.origemCurta || '')}</div>
+              <div class="text-[8px] text-slate-400 truncate max-w-[82px] mx-auto">${escaparHtmlAttr(colheitaInfo.origemCurta || '')}</div>
             </td>
           `;
           tbody.appendChild(tr);
@@ -5024,13 +5101,6 @@
                 ${rotMap[4] ? `<div class="text-[10px] text-amber-300 font-bold">⚠️ Mesmo produto da 3ª (${escaparHtmlAttr(rotMap[4].produto)}) — rotacione o ativo!</div>` : ''}
               </div>
 
-            </div>
-
-            <!-- Obs / Produto (Opcional) -->
-            <div class="pt-0.5">
-              <input type="text" value="${escaparHtmlAttr(reg.obs || '')}" placeholder="Produto / Obs (Ex: FOX + Manzate)"
-                     oninput="atualizarCampo(${t.id}, 'obs', this.value)"
-                     class="w-full bg-slate-900/90 border border-slate-700/70 rounded-lg px-2.5 py-1.5 text-xs text-slate-200 placeholder-slate-500 focus:border-emerald-500 focus:outline-none">
             </div>
 
             <!-- Previsão de Colheita & Ciclo Editável -->
@@ -6053,12 +6123,19 @@
       talhaoEmEdicao.dtP = dtP;
       talhaoEmEdicao.dtE = dtE;
       if (!isNaN(cicloEdit) && cicloEdit >= 40 && cicloEdit <= 365) {
-        talhaoEmEdicao.ciclo = cicloEdit;
-        const regEdit = obterOuCriar(talhaoEmEdicao.id);
-        regEdit.ciclo = cicloEdit;
+        const chaveVarEdit = normalizarChaveVariedade(variedade);
+        const updatesCiclo = {};
+        TALHOES.forEach(x => {
+          if (x.id == talhaoEmEdicao.id || (chaveVarEdit && normalizarChaveVariedade(x.var) === chaveVarEdit)) {
+            x.ciclo = cicloEdit;
+            const regX = obterOuCriar(x.id);
+            regX.ciclo = cicloEdit;
+            updatesCiclo[`${x.id}/ciclo`] = cicloEdit;
+          }
+        });
         salvarOperacoes(false);
-        if (dbTalhoesRef) {
-          try { dbTalhoesRef.child(talhaoEmEdicao.id).update({ ciclo: cicloEdit }).catch(() => {}); } catch(e) {}
+        if (dbTalhoesRef && Object.keys(updatesCiclo).length > 0) {
+          try { dbTalhoesRef.update(updatesCiclo).catch(() => {}); } catch(e) {}
         }
       }
 
