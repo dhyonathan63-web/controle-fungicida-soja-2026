@@ -4266,6 +4266,91 @@
       return curto ? `~${dStr}${mStr}` : `R1 (~${dStr} ${mStr})`;
     }
 
+    let fichasSementesReceitas = [];
+
+    function normalizarChaveVariedade(str) {
+      return String(str || '')
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/[^a-z0-9]/g, '');
+    }
+
+    function gmrParaDiasSoja(gmr) {
+      if (!gmr || gmr < 4.5 || gmr > 9.9) return null;
+      return Math.round(64 + gmr * 7.2);
+    }
+
+    function inferirGmrCodigoSoja(nome) {
+      const s = String(nome || '').toUpperCase().trim();
+      let m = s.match(/\bNEO[\s\-]*([5-9])(\d)\d\b/);
+      if (m) return parseFloat(m[1] + '.' + m[2]);
+      m = s.match(/(?:^|[\s\-])([5-9])(\d)\s*(?:I\s*X|IX|K|I|E)\s*\d{2}/);
+      if (m) return parseFloat(m[1] + '.' + m[2]);
+      m = s.match(/\bC2([5-9])(\d)\d[A-Z]*\b/);
+      if (m) return parseFloat(m[1] + '.' + m[2]);
+      m = s.match(/\b(?:M|NS|DM|BMX|AS|BS|HO|CZ|FT|BRS|SYN|NK)[\s\-]*([5-9])(\d)\d{2}/);
+      if (m) return parseFloat(m[1] + '.' + m[2]);
+      m = s.match(/(?:^|[\s\-])([5-9])(\d)(?:\d{2})?\s*(?:RSF|I2X|IPRO|CE|E3)\b/);
+      if (m) return parseFloat(m[1] + '.' + m[2]);
+      return null;
+    }
+
+    function extrairCicloDeFichaReceitas(sheet) {
+      if (!sheet) return null;
+      const chars = sheet.characteristics || {};
+      const crop = normalizarIdCultura(sheet.crop || '');
+      const cicloTxt = chars['Ciclo de referência'] || chars['Ciclo'] || chars['Ciclo (dias)'] || '';
+      if (cicloTxt) {
+        const mRange = String(cicloTxt).match(/(\d{2,3})\s*[–\-a]\s*(\d{2,3})\s*dias?/i);
+        if (mRange) {
+          const media = Math.round((parseInt(mRange[1], 10) + parseInt(mRange[2], 10)) / 2);
+          return { ciclo: media, gmr: null, fonte: `Receitas Agrícolas (${cicloTxt})`, origemCurta: `Receitas • ${media}d` };
+        }
+        const mSingle = String(cicloTxt).match(/(\d{2,3})\s*dias?/i);
+        if (mSingle) {
+          const dias = parseInt(mSingle[1], 10);
+          return { ciclo: dias, gmr: null, fonte: `Receitas Agrícolas (${cicloTxt})`, origemCurta: `Receitas • ${dias}d` };
+        }
+        const low = String(cicloTxt).toLowerCase();
+        if (crop === 'milho') {
+          if (low.includes('hiperprecoce')) return { ciclo: 115, gmr: null, fonte: 'Receitas Agrícolas (Hiperprecoce)', origemCurta: 'Receitas • Hiperp.' };
+          if (low.includes('superprecoce')) return { ciclo: 120, gmr: null, fonte: 'Receitas Agrícolas (Superprecoce)', origemCurta: 'Receitas • Superp.' };
+          if (low.includes('precoce')) return { ciclo: 125, gmr: null, fonte: 'Receitas Agrícolas (Precoce)', origemCurta: 'Receitas • Precoce' };
+          if (low.includes('semiprecoce')) return { ciclo: 132, gmr: null, fonte: 'Receitas Agrícolas (Semiprecoce)', origemCurta: 'Receitas • Semip.' };
+          if (low.includes('normal') || low.includes('tardio')) return { ciclo: 140, gmr: null, fonte: `Receitas Agrícolas (${cicloTxt})`, origemCurta: 'Receitas • Tardio' };
+        }
+      }
+      const gmTxt = chars['Grupo de maturação'] || '';
+      const nums = [];
+      if (gmTxt) {
+        const re = /(\d)[,.](\d)/g;
+        let m;
+        while ((m = re.exec(String(gmTxt))) !== null) {
+          const val = parseFloat(m[1] + '.' + m[2]);
+          if (val >= 4.5 && val <= 9.9) nums.push(val);
+        }
+      }
+      if (!nums.length && sheet.planting && Array.isArray(sheet.planting.regions)) {
+        sheet.planting.regions.forEach(r => {
+          if (r.maturityGroup) {
+            const val = parseFloat(String(r.maturityGroup).replace(',', '.'));
+            if (val >= 4.5 && val <= 9.9) nums.push(val);
+          }
+        });
+      }
+      if (nums.length) {
+        const mediaGmr = Number((nums.reduce((a, b) => a + b, 0) / nums.length).toFixed(1));
+        return {
+          ciclo: gmrParaDiasSoja(mediaGmr),
+          gmr: mediaGmr,
+          fonte: `Receitas Agrícolas (GMR ${mediaGmr.toFixed(1)})`,
+          origemCurta: `GMR ${mediaGmr.toFixed(1)} • Receitas`
+        };
+      }
+      return null;
+    }
+
     function obterCicloPadraoCultura(cultId) {
       const id = normalizarIdCultura(cultId || culturaAtual) || 'soja';
       const mapa = {
@@ -4281,19 +4366,117 @@
       return mapa[id] || 115;
     }
 
-    function obterCicloTalhao(t, reg) {
+    function buscarCicloNoBancoReceitas(variedade, cultId) {
+      const cNorm = normalizarIdCultura(cultId || culturaAtual) || 'soja';
+      const vNorm = normalizarChaveVariedade(variedade);
+
+      // 1. Ficha técnica oficial do Receitas Agrícolas (fichas_sementes_receitas.json)
+      if (vNorm && Array.isArray(fichasSementesReceitas) && fichasSementesReceitas.length > 0) {
+        const ficha = fichasSementesReceitas.find(s =>
+          normalizarIdCultura(s.crop) === cNorm &&
+          Array.isArray(s.names) &&
+          s.names.some(n => {
+            const nn = normalizarChaveVariedade(n);
+            return nn === vNorm || (vNorm.length >= 4 && (nn.includes(vNorm) || vNorm.includes(nn)));
+          })
+        );
+        const infoFicha = extrairCicloDeFichaReceitas(ficha);
+        if (infoFicha && infoFicha.ciclo) return infoFicha;
+      }
+
+      // 2. Catálogo unificado de sementes (banco_sementes.json + cultivares cadastradas)
+      if (vNorm && typeof bancoVariedades !== 'undefined' && Array.isArray(bancoVariedades)) {
+        const item = bancoVariedades.find(v =>
+          normalizarIdCultura(v.cultura) === cNorm &&
+          normalizarChaveVariedade(v.nome) === vNorm
+        );
+        if (item && Number(item.ciclo) >= 40 && Number(item.ciclo) <= 365) {
+          const c = Math.round(Number(item.ciclo));
+          const fonte = item.ciclo_fonte || 'Banco de Sementes';
+          const origemCurta = item.gmr
+            ? `GMR ${Number(item.gmr).toFixed(1)}${fonte.includes('Receitas') ? ' • Receitas' : ''}`
+            : (fonte.includes('Receitas') ? 'Receitas' : fonte);
+          return { ciclo: c, gmr: item.gmr || null, fonte, origemCurta };
+        }
+      }
+
+      // 3. Inferência por Grupo de Maturação (GMR) no código da cultivar de soja
+      if (cNorm === 'soja' && variedade) {
+        const gmr = inferirGmrCodigoSoja(variedade);
+        if (gmr) {
+          return {
+            ciclo: gmrParaDiasSoja(gmr),
+            gmr,
+            fonte: `GMR ${gmr.toFixed(1)} (Cultivar)`,
+            origemCurta: `GMR ${gmr.toFixed(1)}`
+          };
+        }
+      }
+
+      // 4. Padrão específico da cultura
+      const padrao = obterCicloPadraoCultura(cNorm);
+      const cultObj = typeof obterCulturaObj === 'function' ? obterCulturaObj(cNorm) : { nome: cNorm };
+      return {
+        ciclo: padrao,
+        gmr: null,
+        fonte: `Padrão ${cultObj.nome || cNorm}`,
+        origemCurta: `Padrão ${cultObj.nome || cNorm}`
+      };
+    }
+
+    function obterDetalhesCicloTalhao(t, reg) {
+      const auto = buscarCicloNoBancoReceitas(t && t.var, culturaAtual);
       const cReg = reg && Number(reg.ciclo);
-      if (cReg && cReg >= 40 && cReg <= 365) return Math.round(cReg);
+      if (cReg && cReg >= 40 && cReg <= 365) {
+        return {
+          ciclo: Math.round(cReg),
+          fonte: `Editado manualmente (auto: ${auto.ciclo}d — ${auto.fonte})`,
+          origemCurta: '✏️ Editado',
+          editadoManual: true,
+          cicloAuto: auto.ciclo
+        };
+      }
       const cTalhao = t && Number(t.ciclo);
-      if (cTalhao && cTalhao >= 40 && cTalhao <= 365) return Math.round(cTalhao);
-      return obterCicloPadraoCultura(culturaAtual);
+      if (cTalhao && cTalhao >= 40 && cTalhao <= 365 && cTalhao !== auto.ciclo) {
+        return {
+          ciclo: Math.round(cTalhao),
+          fonte: `Configurado no talhão (auto: ${auto.ciclo}d — ${auto.fonte})`,
+          origemCurta: '✏️ Talhão',
+          editadoManual: true,
+          cicloAuto: auto.ciclo
+        };
+      }
+      return {
+        ciclo: auto.ciclo,
+        fonte: auto.fonte,
+        origemCurta: auto.origemCurta,
+        editadoManual: false,
+        cicloAuto: auto.ciclo
+      };
+    }
+
+    function obterCicloTalhao(t, reg) {
+      return obterDetalhesCicloTalhao(t, reg).ciclo;
+    }
+
+    function resetarCicloAutoTalhao(id) {
+      const t = TALHOES.find(x => x.id == id);
+      if (t) delete t.ciclo;
+      const reg = obterOuCriar(id);
+      delete reg.ciclo;
+      salvarOperacoes(false);
+      if (dbTalhoesRef) {
+        try { dbTalhoesRef.child(id).child('ciclo').remove().catch(() => {}); } catch(e) {}
+      }
+      renderizarTabelasVisiveis();
     }
 
     function calcularPrevisaoColheita(t, reg) {
-      const ciclo = obterCicloTalhao(t, reg);
+      const det = obterDetalhesCicloTalhao(t, reg);
+      const ciclo = det.ciclo;
       const base = parsearDataPlantio(t.dtP) || parsearDataPlantio(t.dtE);
       if (!base) {
-        return { dataStr: '—', dataCurta: '—', ciclo, diasRestantes: null };
+        return { dataStr: '—', dataCurta: '—', ciclo, diasRestantes: null, fonte: det.fonte, origemCurta: det.origemCurta, editadoManual: det.editadoManual };
       }
       const alvo = new Date(base.getFullYear(), base.getMonth(), base.getDate());
       alvo.setDate(alvo.getDate() + ciclo);
@@ -4309,7 +4492,10 @@
         dataStr: `${d}/${m}/${a}`,
         dataCurta: `${d}/${m}`,
         ciclo,
-        diasRestantes
+        diasRestantes,
+        fonte: det.fonte,
+        origemCurta: det.origemCurta,
+        editadoManual: det.editadoManual
       };
     }
 
@@ -4652,7 +4838,7 @@
                      oninput="atualizarCampo(${t.id}, 'obs', this.value)"
                      class="w-full bg-slate-900 border border-slate-700 rounded px-1.5 py-1 text-xs text-slate-200 placeholder-slate-600 focus:border-emerald-500 focus:outline-none">
             </td>
-            <td class="p-1.5 text-center bg-amber-950/20 border-l border-amber-800/40 min-w-[105px]">
+            <td class="p-1.5 text-center bg-amber-950/20 border-l border-amber-800/40 min-w-[108px]" title="${escaparHtmlAttr(colheitaInfo.fonte || '')}">
               <div class="font-mono font-extrabold text-amber-200 text-[11px] leading-tight">${colheitaInfo.dataStr}</div>
               <div class="mt-0.5">${gerarBadgeColheitaHtml(colheitaInfo)}</div>
               <div class="mt-1 flex items-center justify-center gap-1" title="Alterar dias de ciclo deste talhão">
@@ -4660,7 +4846,9 @@
                        onchange="atualizarCicloTalhao(${t.id}, this.value)"
                        class="w-12 bg-slate-950 border border-amber-700/60 rounded px-1 py-0.5 text-[10.5px] text-center text-amber-300 font-mono font-bold focus:border-amber-400 focus:outline-none">
                 <span class="text-[9.5px] text-slate-400 font-semibold">d</span>
+                ${colheitaInfo.editadoManual ? `<button type="button" onclick="resetarCicloAutoTalhao(${t.id})" class="text-[10px] text-slate-400 hover:text-amber-300" title="Voltar para o ciclo automático da variedade">↺</button>` : ''}
               </div>
+              <div class="text-[8.5px] text-slate-400 mt-0.5 truncate max-w-[104px] mx-auto">${escaparHtmlAttr(colheitaInfo.origemCurta || '')}</div>
             </td>
           `;
           tbody.appendChild(tr);
@@ -4846,19 +5034,25 @@
             </div>
 
             <!-- Previsão de Colheita & Ciclo Editável -->
-            <div class="bg-amber-950/30 border border-amber-700/50 rounded-lg px-2.5 py-2 flex items-center justify-between gap-2 flex-wrap">
-              <div class="flex items-center gap-1.5 flex-wrap">
-                <span class="text-xs font-bold text-amber-300">🌾 Colheita:</span>
-                <span class="font-mono font-extrabold text-white text-xs bg-slate-950 px-1.5 py-0.5 rounded border border-amber-700/60">${colheitaInfo.dataStr}</span>
-                ${gerarBadgeColheitaHtml(colheitaInfo)}
+            <div class="bg-amber-950/30 border border-amber-700/50 rounded-lg px-2.5 py-2 space-y-1">
+              <div class="flex items-center justify-between gap-2 flex-wrap">
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <span class="text-xs font-bold text-amber-300">🌾 Colheita:</span>
+                  <span class="font-mono font-extrabold text-white text-xs bg-slate-950 px-1.5 py-0.5 rounded border border-amber-700/60">${colheitaInfo.dataStr}</span>
+                  ${gerarBadgeColheitaHtml(colheitaInfo)}
+                </div>
+                <div class="flex items-center gap-1">
+                  <label class="flex items-center gap-1 text-[11px] text-slate-300">
+                    <span>Ciclo:</span>
+                    <input type="number" min="40" max="365" value="${colheitaInfo.ciclo}"
+                           onchange="atualizarCicloTalhao(${t.id}, this.value)"
+                           class="w-14 bg-slate-950 border border-amber-700/70 rounded px-1.5 py-0.5 text-xs text-center text-amber-300 font-mono font-bold focus:border-amber-400 focus:outline-none">
+                    <span class="text-[10px] text-slate-400">d</span>
+                  </label>
+                  ${colheitaInfo.editadoManual ? `<button type="button" onclick="resetarCicloAutoTalhao(${t.id})" class="text-xs text-slate-400 hover:text-amber-300 px-1" title="Voltar para o ciclo automático da variedade">↺</button>` : ''}
+                </div>
               </div>
-              <label class="flex items-center gap-1 text-[11px] text-slate-300">
-                <span>Ciclo:</span>
-                <input type="number" min="40" max="365" value="${colheitaInfo.ciclo}"
-                       onchange="atualizarCicloTalhao(${t.id}, this.value)"
-                       class="w-14 bg-slate-950 border border-amber-700/70 rounded px-1.5 py-0.5 text-xs text-center text-amber-300 font-mono font-bold focus:border-amber-400 focus:outline-none">
-                <span class="text-[10px] text-slate-400">dias</span>
-              </label>
+              <div class="text-[10px] text-slate-400">${escaparHtmlAttr(colheitaInfo.fonte || '')}</div>
             </div>
           `;
           cardsContainer.appendChild(card);
@@ -5223,12 +5417,17 @@
           const sementesOficiais = await resp.json();
           let novosAdicionados = 0;
           sementesOficiais.forEach(item => {
-            const existe = bancoVariedades.some(v =>
+            const existente = bancoVariedades.find(v =>
               String(v.nome || '').trim().toUpperCase() === String(item.nome || '').trim().toUpperCase() &&
               normalizarIdCultura(v.cultura) === normalizarIdCultura(item.cultura)
             );
-            if (!existe) {
+            if (!existente) {
               bancoVariedades.push(item);
+              novosAdicionados++;
+            } else if (item.ciclo && (!existente.ciclo || !existente.ciclo_fonte)) {
+              existente.ciclo = item.ciclo;
+              if (item.gmr) existente.gmr = item.gmr;
+              if (item.ciclo_fonte) existente.ciclo_fonte = item.ciclo_fonte;
               novosAdicionados++;
             }
           });
@@ -5241,9 +5440,25 @@
         console.log('[Banco Sementes] Usando base offline/local:', e);
       }
 
+      // 3. Carregar fichas técnicas oficiais do App Receitas Agrícolas (fichas_sementes_receitas.json)
+      try {
+        const respFichas = await fetch('./fichas_sementes_receitas.json');
+        if (respFichas.ok) {
+          const dadosFichas = await respFichas.json();
+          if (dadosFichas && Array.isArray(dadosFichas.sheets)) {
+            fichasSementesReceitas = dadosFichas.sheets;
+          }
+        }
+      } catch(e) {
+        console.log('[Fichas Sementes Receitas] Usando fallback local:', e);
+      }
+
       atualizarContadorSementesUI();
       popularSelectsVariedades();
       renderizarFiltrosCulturaBanco();
+      if (typeof renderizarTabelasVisiveis === 'function') {
+        renderizarTabelasVisiveis();
+      }
     }
 
     function atualizarContadorSementesUI() {
@@ -5315,7 +5530,9 @@
         Object.keys(grupos).sort().forEach(tec => {
           html += `<optgroup label="${tec} (${grupos[tec].length} variedades)">`;
           grupos[tec].sort((a,b) => a.nome.localeCompare(b.nome)).forEach(v => {
-            html += `<option value="${v.nome}" data-tec="${v.tec || 'CONVENCIONAL'}" data-sem="${v.sem || cultObj.semPadrao || 15}">${v.nome} - ${v.tec || 'CONVENCIONAL'}</option>`;
+            const cicloInfo = buscarCicloNoBancoReceitas(v.nome, cultNorm);
+            const cicloVal = v.ciclo || cicloInfo.ciclo || obterCicloPadraoCultura(cultNorm);
+            html += `<option value="${v.nome}" data-tec="${v.tec || 'CONVENCIONAL'}" data-sem="${v.sem || cultObj.semPadrao || 15}" data-ciclo="${cicloVal}">${v.nome} - ${v.tec || 'CONVENCIONAL'} (${cicloVal}d)</option>`;
           });
           html += '</optgroup>';
         });
@@ -5368,6 +5585,14 @@
       if (inputSemId && sem) {
         const inpSem = document.getElementById(inputSemId);
         if (inpSem) inpSem.value = sem;
+      }
+
+      const inputCicloId = origem === 'edit' ? 'edit_ciclo' : (origem === 'add' ? 'add_ciclo' : null);
+      if (inputCicloId && nomeVar) {
+        const cicloAttr = opt ? parseInt(opt.getAttribute('data-ciclo'), 10) : NaN;
+        const cicloAuto = (!isNaN(cicloAttr) && cicloAttr >= 40) ? cicloAttr : buscarCicloNoBancoReceitas(nomeVar, culturaAtual).ciclo;
+        const inpCiclo = document.getElementById(inputCicloId);
+        if (inpCiclo && cicloAuto) inpCiclo.value = cicloAuto;
       }
     }
 

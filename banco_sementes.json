@@ -6,7 +6,10 @@
     "tec": "IPRO / RR",
     "sem": 18,
     "tolerancias": "Apenas Glifosato (Proibido Dicamba / Glufosinato / 2,4-D)",
-    "fonte": "Fazenda São Geraldo"
+    "fonte": "Fazenda São Geraldo",
+    "ciclo": 113,
+    "gmr": 6.8,
+    "ciclo_fonte": "Receitas Agrícolas (GMR 6.8)"
   },
   {
     "id": "sem_2",
@@ -15,7 +18,10 @@
     "tec": "IPRO / RR",
     "sem": 18,
     "tolerancias": "Apenas Glifosato (Proibido Dicamba / Glufosinato / 2,4-D)",
-    "fonte": "Fazenda São Geraldo"
+    "fonte": "Fazenda São Geraldo",
+    "ciclo": 120,
+    "gmr": 7.8,
+    "ciclo_fonte": "Receitas Agrícolas (GMR 7.8)"
   },
   {
     "id": "sem_3",
@@ -24,7 +30,10 @@
     "tec": "XTEND / I2X",
     "sem": 18,
     "tolerancias": "Glifosato + Dicamba (Proibido Glufosinato / 2,4-D)",
-    "fonte": "Fazenda São Geraldo"
+    "fonte": "Fazenda São Geraldo",
+    "ciclo": 116,
+    "gmr": 7.2,
+    "ciclo_fonte": "GMR 7.2 (Cultivar)"
   },
   {
     "id": "sem_4",
@@ -33,7 +42,10 @@
     "tec": "XTEND / I2X",
     "sem": 18,
     "tolerancias": "Glifosato + Dicamba (Proibido Glufosinato / 2,4-D)",
-    "fonte": "Fazenda São Geraldo"
+    "fonte": "Fazenda São Geraldo",
+    "ciclo": 119,
+    "gmr": 7.6,
+    "ciclo_fonte": "GMR 7.6 (Cultivar)"
   },
   {
     "id": "sem_5",
@@ -42,7 +54,10 @@
     "tec": "XTEND / I2X",
     "sem": 18,
     "tolerancias": "Glifosato + Dicamba (Proibido Glufosinato / 2,4-D)",
-    "fonte": "Fazenda São Geraldo"
+    "fonte": "Fazenda São Geraldo",
+    "ciclo": 120,
+    "gmr": 7.8,
+    "ciclo_fonte": "GMR 7.8 (Cultivar)"
   },
   {
     "id": "sem_6",
@@ -51,7 +66,10 @@
     "tec": "XTEND / I2X",
     "sem": 18,
     "tolerancias": "Glifosato + Dicamba (Proibido Glufosinato / 2,4-D)",
-    "fonte": "Fazenda São Geraldo"
+    "fonte": "Fazenda São Geraldo",
+    "ciclo": 114,
+    "gmr": 7,
+    "ciclo_fonte": "GMR 7.0 (Cultivar)"
   },
   {
     "id": "sem_7",
@@ -60,7 +78,10 @@
     "tec": "CONKESTA ENLIST",
     "sem": 18,
     "tolerancias": "Glifosato + Glufosinato + 2,4-D Colina (Proibido Dicamba)",
-    "fonte": "Fazenda São Geraldo"
+    "fonte": "Fazenda São Geraldo",
+    "ciclo": 117,
+    "gmr": 7.4,
+    "ciclo_fonte": "GMR 7.4 (Cultivar)"
   },
   {
     "id": "sem_8",
@@ -69,7 +90,10 @@
     "tec": "CONKESTA ENLIST",
     "sem": 18,
     "tolerancias": "Glifosato + Glufosinato + 2,4-D Colina (Proibido Dicamba)",
-    "fonte": "Fazenda São Geraldo"
+    "fonte": "Fazenda São Geraldo",
+    "ciclo": 117,
+    "gmr": 7.4,
+    "ciclo_fonte": "GMR 7.4 (Cultivar)"
   },
   {
     "id": "sem_9",
@@ -78,7 +102,10 @@
     "tec": "CONKESTA ENLIST",
     "sem": 13,
     "tolerancias": "Glifosato + Glufosinato + 2,4-D Colina (Proibido Dicamba)",
-    "fonte": "Fazenda São Geraldo"
+    "fonte": "Fazenda São Geraldo",
+    "ciclo": 122,
+    "gmr": 8,
+    "ciclo_fonte": "GMR 8.0 (Cultivar)"
   },
   {
     "id": "sem_10",
@@ -87,7 +114,10 @@
     "tec": "IPRO / RR",
     "sem": 13,
     "tolerancias": "Apenas Glifosato (Proibido Dicamba / Glufosinato / 2,4-D)",
-    "fonte": "Fazenda São Geraldo"
+    "fonte": "Fazenda São Geraldo",
+    "ciclo": 123,
+    "gmr": 8.2,
+    "ciclo_fonte": "GMR 8.2 (Cultivar)"
   },
   {
     "id": "sem_11",
@@ -96,7 +126,10 @@
     "tec": "XTEND / I2X",
     "sem": 13,
     "tolerancias": "Glifosato + Dicamba (Proibido Glufosinato / 2,4-D)",
-    "fonte": "Fazenda São Geraldo"
+    "fonte": "Fazenda São Geraldo",
+    "ciclo": 119,
+    "gmr": 7.7,
+    "ciclo_fonte": "GMR 7.7 (Cultivar)"
   },
   {
     "id": "sem_12",
@@ -105,7 +138,9 @@
     "tec": "IPRO / RR",
     "sem": 18,
     "tolerancias": "Apenas Glifosato (Proibido Dicamba / Glufosinato / 2,4-D)",
-    "fonte": "Fazenda São Geraldo"
+    "fonte": "Fazenda São Geraldo",
+    "ciclo": 115,
+    "ciclo_fonte": "Padrão Soja"
   },
   {
     "id": "sem_13",
@@ -114,7 +149,10 @@
     "tec": "IPRO / RR",
     "sem": 18,
     "tolerancias": "Apenas Glifosato (Proibido Dicamba / Glufosinato / 2,4-D)",
-    "fonte": "Fazenda São Geraldo"
+    "fonte": "Fazenda São Geraldo",
+    "ciclo": 112,
+    "gmr": 6.6,
+    "ciclo_fonte": "GMR 6.6 (Cultivar)"
   },
   {
     "id": "sem_14",
@@ -123,7 +161,9 @@
     "tec": "IPRO / RR",
     "sem": 18,
     "tolerancias": "Apenas Glifosato (Proibido Dicamba / Glufosinato / 2,4-D)",
-    "fonte": "Fazenda São Geraldo"
+    "fonte": "Fazenda São Geraldo",
+    "ciclo": 115,
+    "ciclo_fonte": "Padrão Soja"
   },
   {
     "id": "sem_15",
@@ -132,7 +172,9 @@
     "tec": "XTEND / I2X",
     "sem": 18,
     "tolerancias": "Glifosato + Dicamba (Proibido Glufosinato / 2,4-D)",
-    "fonte": "Fazenda São Geraldo"
+    "fonte": "Fazenda São Geraldo",
+    "ciclo": 115,
+    "ciclo_fonte": "Padrão Soja"
   },
   {
     "id": "sem_16",
@@ -141,7 +183,9 @@
     "tec": "CONKESTA ENLIST",
     "sem": 18,
     "tolerancias": "Glifosato + Glufosinato + 2,4-D Colina (Proibido Dicamba)",
-    "fonte": "Fazenda São Geraldo"
+    "fonte": "Fazenda São Geraldo",
+    "ciclo": 115,
+    "ciclo_fonte": "Padrão Soja"
   },
   {
     "id": "sem_17",
@@ -150,7 +194,9 @@
     "tec": "VT PRO 4",
     "sem": 3.5,
     "tolerancias": "Glifosato",
-    "fonte": "Fazenda São Geraldo"
+    "fonte": "Fazenda São Geraldo",
+    "ciclo": 130,
+    "ciclo_fonte": "Padrão milho"
   },
   {
     "id": "sem_18",
@@ -159,7 +205,9 @@
     "tec": "VT PRO 4",
     "sem": 3.5,
     "tolerancias": "Glifosato",
-    "fonte": "Fazenda São Geraldo"
+    "fonte": "Fazenda São Geraldo",
+    "ciclo": 130,
+    "ciclo_fonte": "Padrão milho"
   },
   {
     "id": "sem_19",
@@ -168,7 +216,9 @@
     "tec": "POWERCORE ULTRA",
     "sem": 3.5,
     "tolerancias": "Glifosato + Glufosinato",
-    "fonte": "Fazenda São Geraldo"
+    "fonte": "Fazenda São Geraldo",
+    "ciclo": 130,
+    "ciclo_fonte": "Padrão milho"
   },
   {
     "id": "sem_20",
@@ -177,7 +227,9 @@
     "tec": "POWERCORE ULTRA",
     "sem": 3.5,
     "tolerancias": "Glifosato + Glufosinato",
-    "fonte": "Fazenda São Geraldo"
+    "fonte": "Fazenda São Geraldo",
+    "ciclo": 130,
+    "ciclo_fonte": "Padrão milho"
   },
   {
     "id": "sem_21",
@@ -186,7 +238,9 @@
     "tec": "LEPTRA / VIPTERA 3",
     "sem": 3.5,
     "tolerancias": "Glifosato + Glufosinato",
-    "fonte": "Fazenda São Geraldo"
+    "fonte": "Fazenda São Geraldo",
+    "ciclo": 130,
+    "ciclo_fonte": "Padrão milho"
   },
   {
     "id": "sem_22",
@@ -195,7 +249,9 @@
     "tec": "VIPTERA 3",
     "sem": 3.5,
     "tolerancias": "Glifosato",
-    "fonte": "Fazenda São Geraldo"
+    "fonte": "Fazenda São Geraldo",
+    "ciclo": 130,
+    "ciclo_fonte": "Padrão milho"
   },
   {
     "id": "sem_23",
@@ -204,7 +260,9 @@
     "tec": "VIPTERA 3",
     "sem": 3.5,
     "tolerancias": "Glifosato",
-    "fonte": "Fazenda São Geraldo"
+    "fonte": "Fazenda São Geraldo",
+    "ciclo": 130,
+    "ciclo_fonte": "Padrão milho"
   },
   {
     "id": "sem_24",
@@ -213,7 +271,9 @@
     "tec": "POWERCORE ULTRA",
     "sem": 3.5,
     "tolerancias": "Glifosato + Glufosinato",
-    "fonte": "Fazenda São Geraldo"
+    "fonte": "Fazenda São Geraldo",
+    "ciclo": 130,
+    "ciclo_fonte": "Padrão milho"
   },
   {
     "id": "sem_25",
@@ -222,7 +282,9 @@
     "tec": "VT PRO 4",
     "sem": 3.5,
     "tolerancias": "Glifosato",
-    "fonte": "Fazenda São Geraldo"
+    "fonte": "Fazenda São Geraldo",
+    "ciclo": 130,
+    "ciclo_fonte": "Padrão milho"
   },
   {
     "id": "sem_26",
@@ -231,7 +293,9 @@
     "tec": "VT PRO 4",
     "sem": 3.5,
     "tolerancias": "Glifosato",
-    "fonte": "Fazenda São Geraldo"
+    "fonte": "Fazenda São Geraldo",
+    "ciclo": 130,
+    "ciclo_fonte": "Padrão milho"
   },
   {
     "id": "sem_27",
@@ -244,7 +308,9 @@
     "tec": "XTEND / I2X",
     "sem": 18,
     "tolerancias": "Glifosato + Dicamba (Proibido Glufosinato / 2,4-D)",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 115,
+    "ciclo_fonte": "Padrão Soja"
   },
   {
     "id": "sem_28",
@@ -257,7 +323,9 @@
     "tec": "XTEND / I2X",
     "sem": 18,
     "tolerancias": "Glifosato + Dicamba (Proibido Glufosinato / 2,4-D)",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 115,
+    "ciclo_fonte": "Padrão Soja"
   },
   {
     "id": "sem_29",
@@ -270,7 +338,9 @@
     "tec": "XTEND / I2X",
     "sem": 18,
     "tolerancias": "Glifosato + Dicamba (Proibido Glufosinato / 2,4-D)",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 115,
+    "ciclo_fonte": "Padrão Soja"
   },
   {
     "id": "sem_30",
@@ -283,7 +353,9 @@
     "tec": "XTEND / I2X",
     "sem": 18,
     "tolerancias": "Glifosato + Dicamba (Proibido Glufosinato / 2,4-D)",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 115,
+    "ciclo_fonte": "Padrão Soja"
   },
   {
     "id": "sem_31",
@@ -296,7 +368,9 @@
     "tec": "XTEND / I2X",
     "sem": 18,
     "tolerancias": "Glifosato + Dicamba (Proibido Glufosinato / 2,4-D)",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 115,
+    "ciclo_fonte": "Padrão Soja"
   },
   {
     "id": "sem_32",
@@ -311,7 +385,9 @@
     "tec": "XTEND / I2X",
     "sem": 18,
     "tolerancias": "Glifosato + Dicamba (Proibido Glufosinato / 2,4-D)",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 115,
+    "ciclo_fonte": "Padrão Soja"
   },
   {
     "id": "sem_33",
@@ -324,7 +400,9 @@
     "tec": "XTEND / I2X",
     "sem": 18,
     "tolerancias": "Glifosato + Dicamba (Proibido Glufosinato / 2,4-D)",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 115,
+    "ciclo_fonte": "Padrão Soja"
   },
   {
     "id": "sem_34",
@@ -337,7 +415,9 @@
     "tec": "XTEND / I2X",
     "sem": 18,
     "tolerancias": "Glifosato + Dicamba (Proibido Glufosinato / 2,4-D)",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 115,
+    "ciclo_fonte": "Padrão Soja"
   },
   {
     "id": "sem_35",
@@ -350,7 +430,9 @@
     "tec": "XTEND / I2X",
     "sem": 18,
     "tolerancias": "Glifosato + Dicamba (Proibido Glufosinato / 2,4-D)",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 115,
+    "ciclo_fonte": "Padrão Soja"
   },
   {
     "id": "sem_36",
@@ -363,7 +445,9 @@
     "tec": "XTEND / I2X",
     "sem": 18,
     "tolerancias": "Glifosato + Dicamba (Proibido Glufosinato / 2,4-D)",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 115,
+    "ciclo_fonte": "Padrão Soja"
   },
   {
     "id": "sem_37",
@@ -376,7 +460,9 @@
     "tec": "XTEND / I2X",
     "sem": 18,
     "tolerancias": "Glifosato + Dicamba (Proibido Glufosinato / 2,4-D)",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 115,
+    "ciclo_fonte": "Padrão Soja"
   },
   {
     "id": "sem_38",
@@ -389,7 +475,9 @@
     "tec": "XTEND / I2X",
     "sem": 18,
     "tolerancias": "Glifosato + Dicamba (Proibido Glufosinato / 2,4-D)",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 115,
+    "ciclo_fonte": "Padrão Soja"
   },
   {
     "id": "sem_39",
@@ -403,7 +491,9 @@
     "tec": "XTEND / I2X",
     "sem": 18,
     "tolerancias": "Glifosato + Dicamba (Proibido Glufosinato / 2,4-D)",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 115,
+    "ciclo_fonte": "Padrão Soja"
   },
   {
     "id": "sem_40",
@@ -416,7 +506,10 @@
     "tec": "XTEND / I2X",
     "sem": 18,
     "tolerancias": "Glifosato + Dicamba (Proibido Glufosinato / 2,4-D)",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 124,
+    "gmr": 8.3,
+    "ciclo_fonte": "GMR 8.3 (Cultivar)"
   },
   {
     "id": "sem_41",
@@ -429,7 +522,10 @@
     "tec": "XTEND / I2X",
     "sem": 18,
     "tolerancias": "Glifosato + Dicamba (Proibido Glufosinato / 2,4-D)",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 122,
+    "gmr": 8.1,
+    "ciclo_fonte": "GMR 8.1 (Cultivar)"
   },
   {
     "id": "sem_42",
@@ -443,7 +539,9 @@
     "tec": "XTEND / I2X",
     "sem": 18,
     "tolerancias": "Glifosato + Dicamba (Proibido Glufosinato / 2,4-D)",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 115,
+    "ciclo_fonte": "Padrão Soja"
   },
   {
     "id": "sem_43",
@@ -456,7 +554,9 @@
     "tec": "XTEND / I2X",
     "sem": 18,
     "tolerancias": "Glifosato + Dicamba (Proibido Glufosinato / 2,4-D)",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 115,
+    "ciclo_fonte": "Padrão Soja"
   },
   {
     "id": "sem_44",
@@ -471,7 +571,9 @@
     "tec": "XTEND / I2X",
     "sem": 18,
     "tolerancias": "Glifosato + Dicamba (Proibido Glufosinato / 2,4-D)",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 115,
+    "ciclo_fonte": "Padrão Soja"
   },
   {
     "id": "sem_45",
@@ -484,7 +586,9 @@
     "tec": "XTEND / I2X",
     "sem": 18,
     "tolerancias": "Glifosato + Dicamba (Proibido Glufosinato / 2,4-D)",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 115,
+    "ciclo_fonte": "Padrão Soja"
   },
   {
     "id": "sem_46",
@@ -498,7 +602,9 @@
     "tec": "XTEND / I2X",
     "sem": 18,
     "tolerancias": "Glifosato + Dicamba (Proibido Glufosinato / 2,4-D)",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 115,
+    "ciclo_fonte": "Padrão Soja"
   },
   {
     "id": "sem_47",
@@ -511,7 +617,9 @@
     "tec": "XTEND / I2X",
     "sem": 18,
     "tolerancias": "Glifosato + Dicamba (Proibido Glufosinato / 2,4-D)",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 115,
+    "ciclo_fonte": "Padrão Soja"
   },
   {
     "id": "sem_48",
@@ -524,7 +632,10 @@
     "tec": "XTEND / I2X",
     "sem": 18,
     "tolerancias": "Glifosato + Dicamba (Proibido Glufosinato / 2,4-D)",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 126,
+    "gmr": 8.6,
+    "ciclo_fonte": "GMR 8.6 (Cultivar)"
   },
   {
     "id": "sem_49",
@@ -537,7 +648,9 @@
     "tec": "XTEND / I2X",
     "sem": 18,
     "tolerancias": "Glifosato + Dicamba (Proibido Glufosinato / 2,4-D)",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 115,
+    "ciclo_fonte": "Padrão Soja"
   },
   {
     "id": "sem_50",
@@ -550,7 +663,9 @@
     "tec": "XTEND / I2X",
     "sem": 18,
     "tolerancias": "Glifosato + Dicamba (Proibido Glufosinato / 2,4-D)",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 115,
+    "ciclo_fonte": "Padrão Soja"
   },
   {
     "id": "sem_51",
@@ -563,7 +678,10 @@
     "tec": "XTEND / I2X",
     "sem": 18,
     "tolerancias": "Glifosato + Dicamba (Proibido Glufosinato / 2,4-D)",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 122,
+    "gmr": 8,
+    "ciclo_fonte": "GMR 8.0 (Cultivar)"
   },
   {
     "id": "sem_52",
@@ -576,7 +694,9 @@
     "tec": "XTEND / I2X",
     "sem": 18,
     "tolerancias": "Glifosato + Dicamba (Proibido Glufosinato / 2,4-D)",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 115,
+    "ciclo_fonte": "Padrão Soja"
   },
   {
     "id": "sem_53",
@@ -589,7 +709,10 @@
     "tec": "XTEND / I2X",
     "sem": 18,
     "tolerancias": "Glifosato + Dicamba (Proibido Glufosinato / 2,4-D)",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 124,
+    "gmr": 8.4,
+    "ciclo_fonte": "GMR 8.4 (Cultivar)"
   },
   {
     "id": "sem_54",
@@ -602,7 +725,10 @@
     "tec": "XTEND / I2X",
     "sem": 18,
     "tolerancias": "Glifosato + Dicamba (Proibido Glufosinato / 2,4-D)",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 119,
+    "gmr": 7.6,
+    "ciclo_fonte": "GMR 7.6 (Cultivar)"
   },
   {
     "id": "sem_55",
@@ -615,7 +741,10 @@
     "tec": "XTEND / I2X",
     "sem": 18,
     "tolerancias": "Glifosato + Dicamba (Proibido Glufosinato / 2,4-D)",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 119,
+    "gmr": 7.6,
+    "ciclo_fonte": "GMR 7.6 (Cultivar)"
   },
   {
     "id": "sem_56",
@@ -628,7 +757,10 @@
     "tec": "XTEND / I2X",
     "sem": 18,
     "tolerancias": "Glifosato + Dicamba (Proibido Glufosinato / 2,4-D)",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 119,
+    "gmr": 7.7,
+    "ciclo_fonte": "GMR 7.7 (Cultivar)"
   },
   {
     "id": "sem_57",
@@ -643,7 +775,10 @@
     "tec": "XTEND / I2X",
     "sem": 18,
     "tolerancias": "Glifosato + Dicamba (Proibido Glufosinato / 2,4-D)",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 123,
+    "gmr": 8.2,
+    "ciclo_fonte": "GMR 8.2 (Cultivar)"
   },
   {
     "id": "sem_58",
@@ -657,7 +792,9 @@
     "tec": "XTEND / I2X",
     "sem": 18,
     "tolerancias": "Glifosato + Dicamba (Proibido Glufosinato / 2,4-D)",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 115,
+    "ciclo_fonte": "Padrão Soja"
   },
   {
     "id": "sem_59",
@@ -670,7 +807,10 @@
     "tec": "XTEND / I2X",
     "sem": 18,
     "tolerancias": "Glifosato + Dicamba (Proibido Glufosinato / 2,4-D)",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 121,
+    "gmr": 7.9,
+    "ciclo_fonte": "GMR 7.9 (Cultivar)"
   },
   {
     "id": "sem_60",
@@ -683,7 +823,10 @@
     "tec": "XTEND / I2X",
     "sem": 18,
     "tolerancias": "Glifosato + Dicamba (Proibido Glufosinato / 2,4-D)",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 121,
+    "gmr": 7.9,
+    "ciclo_fonte": "GMR 7.9 (Cultivar)"
   },
   {
     "id": "sem_61",
@@ -696,7 +839,9 @@
     "tec": "XTEND / I2X",
     "sem": 18,
     "tolerancias": "Glifosato + Dicamba (Proibido Glufosinato / 2,4-D)",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 115,
+    "ciclo_fonte": "Padrão Soja"
   },
   {
     "id": "sem_62",
@@ -709,7 +854,10 @@
     "tec": "XTEND / I2X",
     "sem": 18,
     "tolerancias": "Glifosato + Dicamba (Proibido Glufosinato / 2,4-D)",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 120,
+    "gmr": 7.8,
+    "ciclo_fonte": "GMR 7.8 (Cultivar)"
   },
   {
     "id": "sem_63",
@@ -722,7 +870,9 @@
     "tec": "XTEND / I2X",
     "sem": 18,
     "tolerancias": "Glifosato + Dicamba (Proibido Glufosinato / 2,4-D)",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 115,
+    "ciclo_fonte": "Padrão Soja"
   },
   {
     "id": "sem_64",
@@ -735,7 +885,9 @@
     "tec": "XTEND / I2X",
     "sem": 18,
     "tolerancias": "Glifosato + Dicamba (Proibido Glufosinato / 2,4-D)",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 115,
+    "ciclo_fonte": "Padrão Soja"
   },
   {
     "id": "sem_65",
@@ -748,7 +900,10 @@
     "tec": "XTEND / I2X",
     "sem": 18,
     "tolerancias": "Glifosato + Dicamba (Proibido Glufosinato / 2,4-D)",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 119,
+    "gmr": 7.6,
+    "ciclo_fonte": "GMR 7.6 (Cultivar)"
   },
   {
     "id": "sem_66",
@@ -761,7 +916,9 @@
     "tec": "XTEND / I2X",
     "sem": 18,
     "tolerancias": "Glifosato + Dicamba (Proibido Glufosinato / 2,4-D)",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 115,
+    "ciclo_fonte": "Padrão Soja"
   },
   {
     "id": "sem_67",
@@ -775,7 +932,9 @@
     "tec": "XTEND / I2X",
     "sem": 18,
     "tolerancias": "Glifosato + Dicamba (Proibido Glufosinato / 2,4-D)",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 115,
+    "ciclo_fonte": "Padrão Soja"
   },
   {
     "id": "sem_68",
@@ -788,7 +947,10 @@
     "tec": "XTEND / I2X",
     "sem": 18,
     "tolerancias": "Glifosato + Dicamba (Proibido Glufosinato / 2,4-D)",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 124,
+    "gmr": 8.3,
+    "ciclo_fonte": "GMR 8.3 (Cultivar)"
   },
   {
     "id": "sem_69",
@@ -802,7 +964,10 @@
     "tec": "XTEND / I2X",
     "sem": 18,
     "tolerancias": "Glifosato + Dicamba (Proibido Glufosinato / 2,4-D)",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 106,
+    "gmr": 5.9,
+    "ciclo_fonte": "GMR 5.9 (Cultivar)"
   },
   {
     "id": "sem_70",
@@ -816,7 +981,9 @@
     "tec": "XTEND / I2X",
     "sem": 18,
     "tolerancias": "Glifosato + Dicamba (Proibido Glufosinato / 2,4-D)",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 115,
+    "ciclo_fonte": "Padrão Soja"
   },
   {
     "id": "sem_71",
@@ -829,7 +996,9 @@
     "tec": "XTEND / I2X",
     "sem": 18,
     "tolerancias": "Glifosato + Dicamba (Proibido Glufosinato / 2,4-D)",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 115,
+    "ciclo_fonte": "Padrão Soja"
   },
   {
     "id": "sem_72",
@@ -842,7 +1011,10 @@
     "tec": "XTEND / I2X",
     "sem": 18,
     "tolerancias": "Glifosato + Dicamba (Proibido Glufosinato / 2,4-D)",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 123,
+    "gmr": 8.2,
+    "ciclo_fonte": "GMR 8.2 (Cultivar)"
   },
   {
     "id": "sem_73",
@@ -855,7 +1027,10 @@
     "tec": "XTEND / I2X",
     "sem": 18,
     "tolerancias": "Glifosato + Dicamba (Proibido Glufosinato / 2,4-D)",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 114,
+    "gmr": 6.9,
+    "ciclo_fonte": "GMR 6.9 (Cultivar)"
   },
   {
     "id": "sem_74",
@@ -868,7 +1043,10 @@
     "tec": "XTEND / I2X",
     "sem": 18,
     "tolerancias": "Glifosato + Dicamba (Proibido Glufosinato / 2,4-D)",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 122,
+    "gmr": 8,
+    "ciclo_fonte": "GMR 8.0 (Cultivar)"
   },
   {
     "id": "sem_75",
@@ -881,7 +1059,9 @@
     "tec": "XTEND / I2X",
     "sem": 18,
     "tolerancias": "Glifosato + Dicamba (Proibido Glufosinato / 2,4-D)",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 115,
+    "ciclo_fonte": "Padrão Soja"
   },
   {
     "id": "sem_76",
@@ -894,7 +1074,9 @@
     "tec": "XTEND / I2X",
     "sem": 18,
     "tolerancias": "Glifosato + Dicamba (Proibido Glufosinato / 2,4-D)",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 115,
+    "ciclo_fonte": "Padrão Soja"
   },
   {
     "id": "sem_77",
@@ -908,7 +1090,10 @@
     "tec": "XTEND / I2X",
     "sem": 18,
     "tolerancias": "Glifosato + Dicamba (Proibido Glufosinato / 2,4-D)",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 117,
+    "gmr": 7.4,
+    "ciclo_fonte": "Receitas Agrícolas (GMR 7.4)"
   },
   {
     "id": "sem_78",
@@ -921,7 +1106,9 @@
     "tec": "XTEND / I2X",
     "sem": 18,
     "tolerancias": "Glifosato + Dicamba (Proibido Glufosinato / 2,4-D)",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 115,
+    "ciclo_fonte": "Padrão Soja"
   },
   {
     "id": "sem_79",
@@ -934,7 +1121,9 @@
     "tec": "XTEND / I2X",
     "sem": 18,
     "tolerancias": "Glifosato + Dicamba (Proibido Glufosinato / 2,4-D)",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 115,
+    "ciclo_fonte": "Padrão Soja"
   },
   {
     "id": "sem_80",
@@ -947,7 +1136,9 @@
     "tec": "XTEND / I2X",
     "sem": 18,
     "tolerancias": "Glifosato + Dicamba (Proibido Glufosinato / 2,4-D)",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 115,
+    "ciclo_fonte": "Padrão Soja"
   },
   {
     "id": "sem_81",
@@ -960,7 +1151,9 @@
     "tec": "XTEND / I2X",
     "sem": 18,
     "tolerancias": "Glifosato + Dicamba (Proibido Glufosinato / 2,4-D)",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 115,
+    "ciclo_fonte": "Padrão Soja"
   },
   {
     "id": "sem_82",
@@ -973,7 +1166,9 @@
     "tec": "XTEND / I2X",
     "sem": 18,
     "tolerancias": "Glifosato + Dicamba (Proibido Glufosinato / 2,4-D)",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 115,
+    "ciclo_fonte": "Padrão Soja"
   },
   {
     "id": "sem_83",
@@ -986,7 +1181,9 @@
     "tec": "XTEND / I2X",
     "sem": 18,
     "tolerancias": "Glifosato + Dicamba (Proibido Glufosinato / 2,4-D)",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 115,
+    "ciclo_fonte": "Padrão Soja"
   },
   {
     "id": "sem_84",
@@ -999,7 +1196,9 @@
     "tec": "XTEND / I2X",
     "sem": 18,
     "tolerancias": "Glifosato + Dicamba (Proibido Glufosinato / 2,4-D)",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 115,
+    "ciclo_fonte": "Padrão Soja"
   },
   {
     "id": "sem_85",
@@ -1012,7 +1211,9 @@
     "tec": "XTEND / I2X",
     "sem": 18,
     "tolerancias": "Glifosato + Dicamba (Proibido Glufosinato / 2,4-D)",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 115,
+    "ciclo_fonte": "Padrão Soja"
   },
   {
     "id": "sem_86",
@@ -1025,7 +1226,10 @@
     "tec": "XTEND / I2X",
     "sem": 18,
     "tolerancias": "Glifosato + Dicamba (Proibido Glufosinato / 2,4-D)",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 122,
+    "gmr": 8.1,
+    "ciclo_fonte": "GMR 8.1 (Cultivar)"
   },
   {
     "id": "sem_87",
@@ -1038,7 +1242,10 @@
     "tec": "XTEND / I2X",
     "sem": 18,
     "tolerancias": "Glifosato + Dicamba (Proibido Glufosinato / 2,4-D)",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 117,
+    "gmr": 7.4,
+    "ciclo_fonte": "GMR 7.4 (Cultivar)"
   },
   {
     "id": "sem_88",
@@ -1051,7 +1258,9 @@
     "tec": "XTEND / I2X",
     "sem": 18,
     "tolerancias": "Glifosato + Dicamba (Proibido Glufosinato / 2,4-D)",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 115,
+    "ciclo_fonte": "Padrão Soja"
   },
   {
     "id": "sem_89",
@@ -1064,7 +1273,10 @@
     "tec": "XTEND / I2X",
     "sem": 18,
     "tolerancias": "Glifosato + Dicamba (Proibido Glufosinato / 2,4-D)",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 121,
+    "gmr": 7.9,
+    "ciclo_fonte": "GMR 7.9 (Cultivar)"
   },
   {
     "id": "sem_90",
@@ -1078,7 +1290,9 @@
     "tec": "XTEND / I2X",
     "sem": 18,
     "tolerancias": "Glifosato + Dicamba (Proibido Glufosinato / 2,4-D)",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 115,
+    "ciclo_fonte": "Padrão Soja"
   },
   {
     "id": "sem_91",
@@ -1091,7 +1305,10 @@
     "tec": "XTEND / I2X",
     "sem": 18,
     "tolerancias": "Glifosato + Dicamba (Proibido Glufosinato / 2,4-D)",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 119,
+    "gmr": 7.7,
+    "ciclo_fonte": "GMR 7.7 (Cultivar)"
   },
   {
     "id": "sem_92",
@@ -1104,7 +1321,9 @@
     "tec": "XTEND / I2X",
     "sem": 18,
     "tolerancias": "Glifosato + Dicamba (Proibido Glufosinato / 2,4-D)",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 115,
+    "ciclo_fonte": "Padrão Soja"
   },
   {
     "id": "sem_93",
@@ -1117,7 +1336,9 @@
     "tec": "XTEND / I2X",
     "sem": 18,
     "tolerancias": "Glifosato + Dicamba (Proibido Glufosinato / 2,4-D)",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 115,
+    "ciclo_fonte": "Padrão Soja"
   },
   {
     "id": "sem_94",
@@ -1130,7 +1351,9 @@
     "tec": "XTEND / I2X",
     "sem": 18,
     "tolerancias": "Glifosato + Dicamba (Proibido Glufosinato / 2,4-D)",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 115,
+    "ciclo_fonte": "Padrão Soja"
   },
   {
     "id": "sem_95",
@@ -1143,7 +1366,10 @@
     "tec": "XTEND / I2X",
     "sem": 18,
     "tolerancias": "Glifosato + Dicamba (Proibido Glufosinato / 2,4-D)",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 119,
+    "gmr": 7.6,
+    "ciclo_fonte": "GMR 7.6 (Cultivar)"
   },
   {
     "id": "sem_96",
@@ -1156,7 +1382,9 @@
     "tec": "XTEND / I2X",
     "sem": 18,
     "tolerancias": "Glifosato + Dicamba (Proibido Glufosinato / 2,4-D)",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 115,
+    "ciclo_fonte": "Padrão Soja"
   },
   {
     "id": "sem_97",
@@ -1169,7 +1397,9 @@
     "tec": "XTEND / I2X",
     "sem": 18,
     "tolerancias": "Glifosato + Dicamba (Proibido Glufosinato / 2,4-D)",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 115,
+    "ciclo_fonte": "Padrão Soja"
   },
   {
     "id": "sem_98",
@@ -1182,7 +1412,10 @@
     "tec": "XTEND / I2X",
     "sem": 18,
     "tolerancias": "Glifosato + Dicamba (Proibido Glufosinato / 2,4-D)",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 116,
+    "gmr": 7.2,
+    "ciclo_fonte": "GMR 7.2 (Cultivar)"
   },
   {
     "id": "sem_99",
@@ -1195,7 +1428,10 @@
     "tec": "XTEND / I2X",
     "sem": 18,
     "tolerancias": "Glifosato + Dicamba (Proibido Glufosinato / 2,4-D)",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 119,
+    "gmr": 7.6,
+    "ciclo_fonte": "GMR 7.6 (Cultivar)"
   },
   {
     "id": "sem_100",
@@ -1208,7 +1444,9 @@
     "tec": "XTEND / I2X",
     "sem": 18,
     "tolerancias": "Glifosato + Dicamba (Proibido Glufosinato / 2,4-D)",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 115,
+    "ciclo_fonte": "Padrão Soja"
   },
   {
     "id": "sem_101",
@@ -1221,7 +1459,9 @@
     "tec": "XTEND / I2X",
     "sem": 18,
     "tolerancias": "Glifosato + Dicamba (Proibido Glufosinato / 2,4-D)",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 115,
+    "ciclo_fonte": "Padrão Soja"
   },
   {
     "id": "sem_102",
@@ -1234,7 +1474,10 @@
     "tec": "XTEND / I2X",
     "sem": 18,
     "tolerancias": "Glifosato + Dicamba (Proibido Glufosinato / 2,4-D)",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 112,
+    "gmr": 6.6,
+    "ciclo_fonte": "GMR 6.6 (Cultivar)"
   },
   {
     "id": "sem_103",
@@ -1247,7 +1490,9 @@
     "tec": "XTEND / I2X",
     "sem": 18,
     "tolerancias": "Glifosato + Dicamba (Proibido Glufosinato / 2,4-D)",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 115,
+    "ciclo_fonte": "Padrão Soja"
   },
   {
     "id": "sem_104",
@@ -1260,7 +1505,9 @@
     "tec": "XTEND / I2X",
     "sem": 18,
     "tolerancias": "Glifosato + Dicamba (Proibido Glufosinato / 2,4-D)",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 115,
+    "ciclo_fonte": "Padrão Soja"
   },
   {
     "id": "sem_105",
@@ -1273,7 +1520,9 @@
     "tec": "XTEND / I2X",
     "sem": 18,
     "tolerancias": "Glifosato + Dicamba (Proibido Glufosinato / 2,4-D)",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 115,
+    "ciclo_fonte": "Padrão Soja"
   },
   {
     "id": "sem_106",
@@ -1286,7 +1535,9 @@
     "tec": "XTEND / I2X",
     "sem": 18,
     "tolerancias": "Glifosato + Dicamba (Proibido Glufosinato / 2,4-D)",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 115,
+    "ciclo_fonte": "Padrão Soja"
   },
   {
     "id": "sem_107",
@@ -1299,7 +1550,9 @@
     "tec": "XTEND / I2X",
     "sem": 18,
     "tolerancias": "Glifosato + Dicamba (Proibido Glufosinato / 2,4-D)",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 115,
+    "ciclo_fonte": "Padrão Soja"
   },
   {
     "id": "sem_108",
@@ -1312,7 +1565,10 @@
     "tec": "XTEND / I2X",
     "sem": 18,
     "tolerancias": "Glifosato + Dicamba (Proibido Glufosinato / 2,4-D)",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 119,
+    "gmr": 7.7,
+    "ciclo_fonte": "GMR 7.7 (Cultivar)"
   },
   {
     "id": "sem_109",
@@ -1325,7 +1581,10 @@
     "tec": "XTEND / I2X",
     "sem": 18,
     "tolerancias": "Glifosato + Dicamba (Proibido Glufosinato / 2,4-D)",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 118,
+    "gmr": 7.5,
+    "ciclo_fonte": "GMR 7.5 (Cultivar)"
   },
   {
     "id": "sem_110",
@@ -1338,7 +1597,9 @@
     "tec": "XTEND / I2X",
     "sem": 18,
     "tolerancias": "Glifosato + Dicamba (Proibido Glufosinato / 2,4-D)",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 115,
+    "ciclo_fonte": "Padrão Soja"
   },
   {
     "id": "sem_111",
@@ -1351,7 +1612,9 @@
     "tec": "XTEND / I2X",
     "sem": 18,
     "tolerancias": "Glifosato + Dicamba (Proibido Glufosinato / 2,4-D)",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 115,
+    "ciclo_fonte": "Padrão Soja"
   },
   {
     "id": "sem_112",
@@ -1364,7 +1627,9 @@
     "tec": "XTEND / I2X",
     "sem": 18,
     "tolerancias": "Glifosato + Dicamba (Proibido Glufosinato / 2,4-D)",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 115,
+    "ciclo_fonte": "Padrão Soja"
   },
   {
     "id": "sem_113",
@@ -1377,7 +1642,9 @@
     "tec": "XTEND / I2X",
     "sem": 18,
     "tolerancias": "Glifosato + Dicamba (Proibido Glufosinato / 2,4-D)",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 115,
+    "ciclo_fonte": "Padrão Soja"
   },
   {
     "id": "sem_114",
@@ -1390,7 +1657,10 @@
     "tec": "XTEND / I2X",
     "sem": 18,
     "tolerancias": "Glifosato + Dicamba (Proibido Glufosinato / 2,4-D)",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 114,
+    "gmr": 6.9,
+    "ciclo_fonte": "GMR 6.9 (Cultivar)"
   },
   {
     "id": "sem_115",
@@ -1403,7 +1673,10 @@
     "tec": "XTEND / I2X",
     "sem": 18,
     "tolerancias": "Glifosato + Dicamba (Proibido Glufosinato / 2,4-D)",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 113,
+    "gmr": 6.8,
+    "ciclo_fonte": "GMR 6.8 (Cultivar)"
   },
   {
     "id": "sem_116",
@@ -1417,7 +1690,9 @@
     "tec": "XTEND / I2X",
     "sem": 18,
     "tolerancias": "Glifosato + Dicamba (Proibido Glufosinato / 2,4-D)",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 115,
+    "ciclo_fonte": "Padrão Soja"
   },
   {
     "id": "sem_117",
@@ -1431,7 +1706,9 @@
     "tec": "XTEND / I2X",
     "sem": 18,
     "tolerancias": "Glifosato + Dicamba (Proibido Glufosinato / 2,4-D)",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 115,
+    "ciclo_fonte": "Padrão Soja"
   },
   {
     "id": "sem_118",
@@ -1445,7 +1722,9 @@
     "tec": "XTEND / I2X",
     "sem": 18,
     "tolerancias": "Glifosato + Dicamba (Proibido Glufosinato / 2,4-D)",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 115,
+    "ciclo_fonte": "Padrão Soja"
   },
   {
     "id": "sem_119",
@@ -1458,7 +1737,10 @@
     "tec": "XTEND / I2X",
     "sem": 18,
     "tolerancias": "Glifosato + Dicamba (Proibido Glufosinato / 2,4-D)",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 114,
+    "gmr": 6.9,
+    "ciclo_fonte": "GMR 6.9 (Cultivar)"
   },
   {
     "id": "sem_120",
@@ -1471,7 +1753,10 @@
     "tec": "XTEND / I2X",
     "sem": 18,
     "tolerancias": "Glifosato + Dicamba (Proibido Glufosinato / 2,4-D)",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 114,
+    "gmr": 7,
+    "ciclo_fonte": "GMR 7.0 (Cultivar)"
   },
   {
     "id": "sem_121",
@@ -1484,7 +1769,10 @@
     "tec": "XTEND / I2X",
     "sem": 18,
     "tolerancias": "Glifosato + Dicamba (Proibido Glufosinato / 2,4-D)",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 116,
+    "gmr": 7.2,
+    "ciclo_fonte": "GMR 7.2 (Cultivar)"
   },
   {
     "id": "sem_122",
@@ -1497,7 +1785,10 @@
     "tec": "XTEND / I2X",
     "sem": 18,
     "tolerancias": "Glifosato + Dicamba (Proibido Glufosinato / 2,4-D)",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 119,
+    "gmr": 7.6,
+    "ciclo_fonte": "GMR 7.6 (Cultivar)"
   },
   {
     "id": "sem_123",
@@ -1510,7 +1801,10 @@
     "tec": "XTEND / I2X",
     "sem": 18,
     "tolerancias": "Glifosato + Dicamba (Proibido Glufosinato / 2,4-D)",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 114,
+    "gmr": 7,
+    "ciclo_fonte": "GMR 7.0 (Cultivar)"
   },
   {
     "id": "sem_124",
@@ -1523,7 +1817,9 @@
     "tec": "XTEND / I2X",
     "sem": 18,
     "tolerancias": "Glifosato + Dicamba (Proibido Glufosinato / 2,4-D)",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 115,
+    "ciclo_fonte": "Padrão Soja"
   },
   {
     "id": "sem_125",
@@ -1536,7 +1832,9 @@
     "tec": "XTEND / I2X",
     "sem": 18,
     "tolerancias": "Glifosato + Dicamba (Proibido Glufosinato / 2,4-D)",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 115,
+    "ciclo_fonte": "Padrão Soja"
   },
   {
     "id": "sem_126",
@@ -1549,7 +1847,10 @@
     "tec": "XTEND / I2X",
     "sem": 18,
     "tolerancias": "Glifosato + Dicamba (Proibido Glufosinato / 2,4-D)",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 110,
+    "gmr": 6.4,
+    "ciclo_fonte": "GMR 6.4 (Cultivar)"
   },
   {
     "id": "sem_127",
@@ -1562,7 +1863,10 @@
     "tec": "XTEND / I2X",
     "sem": 18,
     "tolerancias": "Glifosato + Dicamba (Proibido Glufosinato / 2,4-D)",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 110,
+    "gmr": 6.4,
+    "ciclo_fonte": "GMR 6.4 (Cultivar)"
   },
   {
     "id": "sem_128",
@@ -1575,7 +1879,9 @@
     "tec": "XTEND / I2X",
     "sem": 18,
     "tolerancias": "Glifosato + Dicamba (Proibido Glufosinato / 2,4-D)",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 115,
+    "ciclo_fonte": "Padrão Soja"
   },
   {
     "id": "sem_129",
@@ -1588,7 +1894,10 @@
     "tec": "XTEND / I2X",
     "sem": 18,
     "tolerancias": "Glifosato + Dicamba (Proibido Glufosinato / 2,4-D)",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 108,
+    "gmr": 6.1,
+    "ciclo_fonte": "GMR 6.1 (Cultivar)"
   },
   {
     "id": "sem_130",
@@ -1601,7 +1910,10 @@
     "tec": "XTEND / I2X",
     "sem": 18,
     "tolerancias": "Glifosato + Dicamba (Proibido Glufosinato / 2,4-D)",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 112,
+    "gmr": 6.6,
+    "ciclo_fonte": "GMR 6.6 (Cultivar)"
   },
   {
     "id": "sem_131",
@@ -1615,7 +1927,9 @@
     "tec": "XTEND / I2X",
     "sem": 18,
     "tolerancias": "Glifosato + Dicamba (Proibido Glufosinato / 2,4-D)",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 115,
+    "ciclo_fonte": "Padrão Soja"
   },
   {
     "id": "sem_132",
@@ -1629,7 +1943,9 @@
     "tec": "XTEND / I2X",
     "sem": 18,
     "tolerancias": "Glifosato + Dicamba (Proibido Glufosinato / 2,4-D)",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 115,
+    "ciclo_fonte": "Padrão Soja"
   },
   {
     "id": "sem_133",
@@ -1642,7 +1958,10 @@
     "tec": "XTEND / I2X",
     "sem": 18,
     "tolerancias": "Glifosato + Dicamba (Proibido Glufosinato / 2,4-D)",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 110,
+    "gmr": 6.4,
+    "ciclo_fonte": "GMR 6.4 (Cultivar)"
   },
   {
     "id": "sem_134",
@@ -1655,7 +1974,10 @@
     "tec": "XTEND / I2X",
     "sem": 18,
     "tolerancias": "Glifosato + Dicamba (Proibido Glufosinato / 2,4-D)",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 110,
+    "gmr": 6.4,
+    "ciclo_fonte": "GMR 6.4 (Cultivar)"
   },
   {
     "id": "sem_135",
@@ -1668,7 +1990,9 @@
     "tec": "XTEND / I2X",
     "sem": 18,
     "tolerancias": "Glifosato + Dicamba (Proibido Glufosinato / 2,4-D)",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 115,
+    "ciclo_fonte": "Padrão Soja"
   },
   {
     "id": "sem_136",
@@ -1681,7 +2005,9 @@
     "tec": "XTEND / I2X",
     "sem": 18,
     "tolerancias": "Glifosato + Dicamba (Proibido Glufosinato / 2,4-D)",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 115,
+    "ciclo_fonte": "Padrão Soja"
   },
   {
     "id": "sem_137",
@@ -1694,7 +2020,9 @@
     "tec": "XTEND / I2X",
     "sem": 18,
     "tolerancias": "Glifosato + Dicamba (Proibido Glufosinato / 2,4-D)",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 115,
+    "ciclo_fonte": "Padrão Soja"
   },
   {
     "id": "sem_138",
@@ -1707,7 +2035,9 @@
     "tec": "XTEND / I2X",
     "sem": 18,
     "tolerancias": "Glifosato + Dicamba (Proibido Glufosinato / 2,4-D)",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 115,
+    "ciclo_fonte": "Padrão Soja"
   },
   {
     "id": "sem_139",
@@ -1720,7 +2050,10 @@
     "tec": "XTEND / I2X",
     "sem": 18,
     "tolerancias": "Glifosato + Dicamba (Proibido Glufosinato / 2,4-D)",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 108,
+    "gmr": 6.1,
+    "ciclo_fonte": "GMR 6.1 (Cultivar)"
   },
   {
     "id": "sem_140",
@@ -1733,7 +2066,9 @@
     "tec": "XTEND / I2X",
     "sem": 18,
     "tolerancias": "Glifosato + Dicamba (Proibido Glufosinato / 2,4-D)",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 115,
+    "ciclo_fonte": "Padrão Soja"
   },
   {
     "id": "sem_141",
@@ -1746,7 +2081,9 @@
     "tec": "XTEND / I2X",
     "sem": 18,
     "tolerancias": "Glifosato + Dicamba (Proibido Glufosinato / 2,4-D)",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 115,
+    "ciclo_fonte": "Padrão Soja"
   },
   {
     "id": "sem_142",
@@ -1759,7 +2096,10 @@
     "tec": "XTEND / I2X",
     "sem": 18,
     "tolerancias": "Glifosato + Dicamba (Proibido Glufosinato / 2,4-D)",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 111,
+    "gmr": 6.5,
+    "ciclo_fonte": "GMR 6.5 (Cultivar)"
   },
   {
     "id": "sem_143",
@@ -1772,7 +2112,10 @@
     "tec": "XTEND / I2X",
     "sem": 18,
     "tolerancias": "Glifosato + Dicamba (Proibido Glufosinato / 2,4-D)",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 110,
+    "gmr": 6.4,
+    "ciclo_fonte": "GMR 6.4 (Cultivar)"
   },
   {
     "id": "sem_144",
@@ -1785,7 +2128,9 @@
     "tec": "XTEND / I2X",
     "sem": 18,
     "tolerancias": "Glifosato + Dicamba (Proibido Glufosinato / 2,4-D)",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 115,
+    "ciclo_fonte": "Padrão Soja"
   },
   {
     "id": "sem_145",
@@ -1799,7 +2144,9 @@
     "tec": "XTEND / I2X",
     "sem": 18,
     "tolerancias": "Glifosato + Dicamba (Proibido Glufosinato / 2,4-D)",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 115,
+    "ciclo_fonte": "Padrão Soja"
   },
   {
     "id": "sem_146",
@@ -1812,7 +2159,10 @@
     "tec": "XTEND / I2X",
     "sem": 18,
     "tolerancias": "Glifosato + Dicamba (Proibido Glufosinato / 2,4-D)",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 111,
+    "gmr": 6.5,
+    "ciclo_fonte": "GMR 6.5 (Cultivar)"
   },
   {
     "id": "sem_147",
@@ -1825,7 +2175,10 @@
     "tec": "XTEND / I2X",
     "sem": 18,
     "tolerancias": "Glifosato + Dicamba (Proibido Glufosinato / 2,4-D)",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 112,
+    "gmr": 6.6,
+    "ciclo_fonte": "GMR 6.6 (Cultivar)"
   },
   {
     "id": "sem_148",
@@ -1839,7 +2192,9 @@
     "tec": "XTEND / I2X",
     "sem": 18,
     "tolerancias": "Glifosato + Dicamba (Proibido Glufosinato / 2,4-D)",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 115,
+    "ciclo_fonte": "Padrão Soja"
   },
   {
     "id": "sem_149",
@@ -1852,7 +2207,9 @@
     "tec": "XTEND / I2X",
     "sem": 18,
     "tolerancias": "Glifosato + Dicamba (Proibido Glufosinato / 2,4-D)",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 115,
+    "ciclo_fonte": "Padrão Soja"
   },
   {
     "id": "sem_150",
@@ -1865,7 +2222,9 @@
     "tec": "XTEND / I2X",
     "sem": 18,
     "tolerancias": "Glifosato + Dicamba (Proibido Glufosinato / 2,4-D)",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 115,
+    "ciclo_fonte": "Padrão Soja"
   },
   {
     "id": "sem_151",
@@ -1878,7 +2237,9 @@
     "tec": "XTEND / I2X",
     "sem": 18,
     "tolerancias": "Glifosato + Dicamba (Proibido Glufosinato / 2,4-D)",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 115,
+    "ciclo_fonte": "Padrão Soja"
   },
   {
     "id": "sem_152",
@@ -1891,7 +2252,9 @@
     "tec": "XTEND / I2X",
     "sem": 18,
     "tolerancias": "Glifosato + Dicamba (Proibido Glufosinato / 2,4-D)",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 115,
+    "ciclo_fonte": "Padrão Soja"
   },
   {
     "id": "sem_153",
@@ -1904,7 +2267,10 @@
     "tec": "XTEND / I2X",
     "sem": 18,
     "tolerancias": "Glifosato + Dicamba (Proibido Glufosinato / 2,4-D)",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 109,
+    "gmr": 6.2,
+    "ciclo_fonte": "GMR 6.2 (Cultivar)"
   },
   {
     "id": "sem_154",
@@ -1917,7 +2283,10 @@
     "tec": "XTEND / I2X",
     "sem": 18,
     "tolerancias": "Glifosato + Dicamba (Proibido Glufosinato / 2,4-D)",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 109,
+    "gmr": 6.3,
+    "ciclo_fonte": "GMR 6.3 (Cultivar)"
   },
   {
     "id": "sem_155",
@@ -1930,7 +2299,9 @@
     "tec": "XTEND / I2X",
     "sem": 18,
     "tolerancias": "Glifosato + Dicamba (Proibido Glufosinato / 2,4-D)",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 115,
+    "ciclo_fonte": "Padrão Soja"
   },
   {
     "id": "sem_156",
@@ -1943,7 +2314,10 @@
     "tec": "XTEND / I2X",
     "sem": 18,
     "tolerancias": "Glifosato + Dicamba (Proibido Glufosinato / 2,4-D)",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 106,
+    "gmr": 5.9,
+    "ciclo_fonte": "GMR 5.9 (Cultivar)"
   },
   {
     "id": "sem_157",
@@ -1956,7 +2330,10 @@
     "tec": "XTEND / I2X",
     "sem": 18,
     "tolerancias": "Glifosato + Dicamba (Proibido Glufosinato / 2,4-D)",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 106,
+    "gmr": 5.9,
+    "ciclo_fonte": "GMR 5.9 (Cultivar)"
   },
   {
     "id": "sem_158",
@@ -1969,7 +2346,9 @@
     "tec": "XTEND / I2X",
     "sem": 18,
     "tolerancias": "Glifosato + Dicamba (Proibido Glufosinato / 2,4-D)",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 115,
+    "ciclo_fonte": "Padrão Soja"
   },
   {
     "id": "sem_159",
@@ -1982,7 +2361,9 @@
     "tec": "XTEND / I2X",
     "sem": 18,
     "tolerancias": "Glifosato + Dicamba (Proibido Glufosinato / 2,4-D)",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 115,
+    "ciclo_fonte": "Padrão Soja"
   },
   {
     "id": "sem_160",
@@ -1995,7 +2376,9 @@
     "tec": "XTEND / I2X",
     "sem": 18,
     "tolerancias": "Glifosato + Dicamba (Proibido Glufosinato / 2,4-D)",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 115,
+    "ciclo_fonte": "Padrão Soja"
   },
   {
     "id": "sem_161",
@@ -2008,7 +2391,9 @@
     "tec": "XTEND / I2X",
     "sem": 18,
     "tolerancias": "Glifosato + Dicamba (Proibido Glufosinato / 2,4-D)",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 115,
+    "ciclo_fonte": "Padrão Soja"
   },
   {
     "id": "sem_162",
@@ -2021,7 +2406,9 @@
     "tec": "XTEND / I2X",
     "sem": 18,
     "tolerancias": "Glifosato + Dicamba (Proibido Glufosinato / 2,4-D)",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 115,
+    "ciclo_fonte": "Padrão Soja"
   },
   {
     "id": "sem_163",
@@ -2034,7 +2421,9 @@
     "tec": "XTEND / I2X",
     "sem": 18,
     "tolerancias": "Glifosato + Dicamba (Proibido Glufosinato / 2,4-D)",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 115,
+    "ciclo_fonte": "Padrão Soja"
   },
   {
     "id": "sem_164",
@@ -2047,7 +2436,9 @@
     "tec": "XTEND / I2X",
     "sem": 18,
     "tolerancias": "Glifosato + Dicamba (Proibido Glufosinato / 2,4-D)",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 115,
+    "ciclo_fonte": "Padrão Soja"
   },
   {
     "id": "sem_165",
@@ -2060,7 +2451,10 @@
     "tec": "XTEND / I2X",
     "sem": 18,
     "tolerancias": "Glifosato + Dicamba (Proibido Glufosinato / 2,4-D)",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 105,
+    "gmr": 5.7,
+    "ciclo_fonte": "GMR 5.7 (Cultivar)"
   },
   {
     "id": "sem_166",
@@ -2074,7 +2468,9 @@
     "tec": "XTEND / I2X",
     "sem": 18,
     "tolerancias": "Glifosato + Dicamba (Proibido Glufosinato / 2,4-D)",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 115,
+    "ciclo_fonte": "Padrão Soja"
   },
   {
     "id": "sem_167",
@@ -2088,7 +2484,9 @@
     "tec": "XTEND / I2X",
     "sem": 18,
     "tolerancias": "Glifosato + Dicamba (Proibido Glufosinato / 2,4-D)",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 115,
+    "ciclo_fonte": "Padrão Soja"
   },
   {
     "id": "sem_168",
@@ -2101,7 +2499,10 @@
     "tec": "XTEND / I2X",
     "sem": 18,
     "tolerancias": "Glifosato + Dicamba (Proibido Glufosinato / 2,4-D)",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 103,
+    "gmr": 5.4,
+    "ciclo_fonte": "GMR 5.4 (Cultivar)"
   },
   {
     "id": "sem_169",
@@ -2114,7 +2515,10 @@
     "tec": "XTEND / I2X",
     "sem": 18,
     "tolerancias": "Glifosato + Dicamba (Proibido Glufosinato / 2,4-D)",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 106,
+    "gmr": 5.9,
+    "ciclo_fonte": "GMR 5.9 (Cultivar)"
   },
   {
     "id": "sem_170",
@@ -2127,7 +2531,10 @@
     "tec": "XTEND / I2X",
     "sem": 18,
     "tolerancias": "Glifosato + Dicamba (Proibido Glufosinato / 2,4-D)",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 107,
+    "gmr": 6,
+    "ciclo_fonte": "GMR 6.0 (Cultivar)"
   },
   {
     "id": "sem_171",
@@ -2140,7 +2547,10 @@
     "tec": "XTEND / I2X",
     "sem": 18,
     "tolerancias": "Glifosato + Dicamba (Proibido Glufosinato / 2,4-D)",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 107,
+    "gmr": 6,
+    "ciclo_fonte": "GMR 6.0 (Cultivar)"
   },
   {
     "id": "sem_172",
@@ -2153,7 +2563,9 @@
     "tec": "XTEND / I2X",
     "sem": 18,
     "tolerancias": "Glifosato + Dicamba (Proibido Glufosinato / 2,4-D)",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 115,
+    "ciclo_fonte": "Padrão Soja"
   },
   {
     "id": "sem_173",
@@ -2167,7 +2579,9 @@
     "tec": "XTEND / I2X",
     "sem": 18,
     "tolerancias": "Glifosato + Dicamba (Proibido Glufosinato / 2,4-D)",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 115,
+    "ciclo_fonte": "Padrão Soja"
   },
   {
     "id": "sem_174",
@@ -2180,7 +2594,10 @@
     "tec": "XTEND / I2X",
     "sem": 18,
     "tolerancias": "Glifosato + Dicamba (Proibido Glufosinato / 2,4-D)",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 102,
+    "gmr": 5.3,
+    "ciclo_fonte": "GMR 5.3 (Cultivar)"
   },
   {
     "id": "sem_175",
@@ -2193,7 +2610,10 @@
     "tec": "XTEND / I2X",
     "sem": 18,
     "tolerancias": "Glifosato + Dicamba (Proibido Glufosinato / 2,4-D)",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 101,
+    "gmr": 5.2,
+    "ciclo_fonte": "GMR 5.2 (Cultivar)"
   },
   {
     "id": "sem_176",
@@ -2206,7 +2626,10 @@
     "tec": "XTEND / I2X",
     "sem": 18,
     "tolerancias": "Glifosato + Dicamba (Proibido Glufosinato / 2,4-D)",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 101,
+    "gmr": 5.1,
+    "ciclo_fonte": "GMR 5.1 (Cultivar)"
   },
   {
     "id": "sem_177",
@@ -2219,7 +2642,10 @@
     "tec": "XTEND / I2X",
     "sem": 18,
     "tolerancias": "Glifosato + Dicamba (Proibido Glufosinato / 2,4-D)",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 106,
+    "gmr": 5.9,
+    "ciclo_fonte": "GMR 5.9 (Cultivar)"
   },
   {
     "id": "sem_178",
@@ -2232,7 +2658,9 @@
     "tec": "XTEND / I2X",
     "sem": 18,
     "tolerancias": "Glifosato + Dicamba (Proibido Glufosinato / 2,4-D)",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 115,
+    "ciclo_fonte": "Padrão Soja"
   },
   {
     "id": "sem_179",
@@ -2245,7 +2673,9 @@
     "tec": "XTEND / I2X",
     "sem": 18,
     "tolerancias": "Glifosato + Dicamba (Proibido Glufosinato / 2,4-D)",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 115,
+    "ciclo_fonte": "Padrão Soja"
   },
   {
     "id": "sem_180",
@@ -2258,7 +2688,10 @@
     "tec": "IPRO / RR",
     "sem": 18,
     "tolerancias": "Apenas Glifosato (Proibido Dicamba / Glufosinato / 2,4-D)",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 104,
+    "gmr": 5.6,
+    "ciclo_fonte": "GMR 5.6 (Cultivar)"
   },
   {
     "id": "sem_181",
@@ -2271,7 +2704,10 @@
     "tec": "IPRO / RR",
     "sem": 18,
     "tolerancias": "Apenas Glifosato (Proibido Dicamba / Glufosinato / 2,4-D)",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 114,
+    "gmr": 7,
+    "ciclo_fonte": "GMR 7.0 (Cultivar)"
   },
   {
     "id": "sem_182",
@@ -2284,7 +2720,10 @@
     "tec": "IPRO / RR",
     "sem": 18,
     "tolerancias": "Apenas Glifosato (Proibido Dicamba / Glufosinato / 2,4-D)",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 110,
+    "gmr": 6.4,
+    "ciclo_fonte": "GMR 6.4 (Cultivar)"
   },
   {
     "id": "sem_183",
@@ -2297,7 +2736,10 @@
     "tec": "IPRO / RR",
     "sem": 18,
     "tolerancias": "Apenas Glifosato (Proibido Dicamba / Glufosinato / 2,4-D)",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 107,
+    "gmr": 6,
+    "ciclo_fonte": "GMR 6.0 (Cultivar)"
   },
   {
     "id": "sem_184",
@@ -2310,7 +2752,10 @@
     "tec": "IPRO / RR",
     "sem": 18,
     "tolerancias": "Apenas Glifosato (Proibido Dicamba / Glufosinato / 2,4-D)",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 102,
+    "gmr": 5.3,
+    "ciclo_fonte": "GMR 5.3 (Cultivar)"
   },
   {
     "id": "sem_185",
@@ -2323,7 +2768,10 @@
     "tec": "IPRO / RR",
     "sem": 18,
     "tolerancias": "Apenas Glifosato (Proibido Dicamba / Glufosinato / 2,4-D)",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 105,
+    "gmr": 5.7,
+    "ciclo_fonte": "GMR 5.7 (Cultivar)"
   },
   {
     "id": "sem_186",
@@ -2336,7 +2784,10 @@
     "tec": "IPRO / RR",
     "sem": 18,
     "tolerancias": "Apenas Glifosato (Proibido Dicamba / Glufosinato / 2,4-D)",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 106,
+    "gmr": 5.9,
+    "ciclo_fonte": "GMR 5.9 (Cultivar)"
   },
   {
     "id": "sem_187",
@@ -2349,7 +2800,10 @@
     "tec": "IPRO / RR",
     "sem": 18,
     "tolerancias": "Apenas Glifosato (Proibido Dicamba / Glufosinato / 2,4-D)",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 112,
+    "gmr": 6.6,
+    "ciclo_fonte": "GMR 6.6 (Cultivar)"
   },
   {
     "id": "sem_188",
@@ -2361,7 +2815,10 @@
     "tec": "CONKESTA ENLIST",
     "sem": 18,
     "tolerancias": "Glifosato + Glufosinato + 2,4-D Colina (Proibido Dicamba)",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 102,
+    "gmr": 5.3,
+    "ciclo_fonte": "Receitas Agrícolas (GMR 5.3)"
   },
   {
     "id": "sem_189",
@@ -2373,7 +2830,10 @@
     "tec": "CONKESTA ENLIST",
     "sem": 18,
     "tolerancias": "Glifosato + Glufosinato + 2,4-D Colina (Proibido Dicamba)",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 102,
+    "gmr": 5.3,
+    "ciclo_fonte": "Receitas Agrícolas (GMR 5.3)"
   },
   {
     "id": "sem_190",
@@ -2385,7 +2845,10 @@
     "tec": "CONKESTA ENLIST",
     "sem": 18,
     "tolerancias": "Glifosato + Glufosinato + 2,4-D Colina (Proibido Dicamba)",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 104,
+    "gmr": 5.5,
+    "ciclo_fonte": "Receitas Agrícolas (GMR 5.5)"
   },
   {
     "id": "sem_191",
@@ -2397,7 +2860,10 @@
     "tec": "CONKESTA ENLIST",
     "sem": 18,
     "tolerancias": "Glifosato + Glufosinato + 2,4-D Colina (Proibido Dicamba)",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 104,
+    "gmr": 5.6,
+    "ciclo_fonte": "Receitas Agrícolas (GMR 5.6)"
   },
   {
     "id": "sem_192",
@@ -2409,7 +2875,10 @@
     "tec": "CONKESTA ENLIST",
     "sem": 18,
     "tolerancias": "Glifosato + Glufosinato + 2,4-D Colina (Proibido Dicamba)",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 108,
+    "gmr": 6.1,
+    "ciclo_fonte": "GMR 6.1 (Cultivar)"
   },
   {
     "id": "sem_193",
@@ -2421,7 +2890,10 @@
     "tec": "CONKESTA ENLIST",
     "sem": 18,
     "tolerancias": "Glifosato + Glufosinato + 2,4-D Colina (Proibido Dicamba)",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 117,
+    "gmr": 7.4,
+    "ciclo_fonte": "GMR 7.4 (Cultivar)"
   },
   {
     "id": "sem_194",
@@ -2433,7 +2905,10 @@
     "tec": "CONKESTA ENLIST",
     "sem": 18,
     "tolerancias": "Glifosato + Glufosinato + 2,4-D Colina (Proibido Dicamba)",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 121,
+    "gmr": 7.9,
+    "ciclo_fonte": "GMR 7.9 (Cultivar)"
   },
   {
     "id": "sem_195",
@@ -2445,7 +2920,10 @@
     "tec": "CONKESTA ENLIST",
     "sem": 18,
     "tolerancias": "Glifosato + Glufosinato + 2,4-D Colina (Proibido Dicamba)",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 122,
+    "gmr": 8.1,
+    "ciclo_fonte": "Receitas Agrícolas (GMR 8.1)"
   },
   {
     "id": "sem_196",
@@ -2457,7 +2935,9 @@
     "tec": "CONVENCIONAL",
     "sem": 18,
     "tolerancias": "Convencional (Proibido Glifosato / Dicamba / Glufosinato / 2,4-D)",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 115,
+    "ciclo_fonte": "Padrão Soja"
   },
   {
     "id": "sem_197",
@@ -2469,7 +2949,9 @@
     "tec": "POWERCORE ULTRA",
     "sem": 3.5,
     "tolerancias": "Glifosato + Glufosinato de Amônio",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 130,
+    "ciclo_fonte": "Padrão milho"
   },
   {
     "id": "sem_198",
@@ -2481,7 +2963,9 @@
     "tec": "POWERCORE ULTRA",
     "sem": 3.5,
     "tolerancias": "Glifosato + Glufosinato de Amônio",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 130,
+    "ciclo_fonte": "Padrão milho"
   },
   {
     "id": "sem_199",
@@ -2493,7 +2977,9 @@
     "tec": "POWERCORE ULTRA",
     "sem": 3.5,
     "tolerancias": "Glifosato + Glufosinato de Amônio",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 130,
+    "ciclo_fonte": "Padrão milho"
   },
   {
     "id": "sem_200",
@@ -2505,7 +2991,9 @@
     "tec": "POWERCORE ULTRA",
     "sem": 3.5,
     "tolerancias": "Glifosato + Glufosinato de Amônio",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 130,
+    "ciclo_fonte": "Padrão milho"
   },
   {
     "id": "sem_201",
@@ -2517,7 +3005,9 @@
     "tec": "POWERCORE ULTRA",
     "sem": 3.5,
     "tolerancias": "Glifosato + Glufosinato de Amônio",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 130,
+    "ciclo_fonte": "Padrão milho"
   },
   {
     "id": "sem_202",
@@ -2529,7 +3019,9 @@
     "tec": "POWERCORE ULTRA",
     "sem": 3.5,
     "tolerancias": "Glifosato + Glufosinato de Amônio",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 130,
+    "ciclo_fonte": "Padrão milho"
   },
   {
     "id": "sem_203",
@@ -2541,7 +3033,9 @@
     "tec": "POWERCORE ULTRA",
     "sem": 3.5,
     "tolerancias": "Glifosato + Glufosinato de Amônio",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 130,
+    "ciclo_fonte": "Padrão milho"
   },
   {
     "id": "sem_204",
@@ -2553,7 +3047,9 @@
     "tec": "POWERCORE ULTRA",
     "sem": 3.5,
     "tolerancias": "Glifosato + Glufosinato de Amônio",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 130,
+    "ciclo_fonte": "Padrão milho"
   },
   {
     "id": "sem_205",
@@ -2565,7 +3061,9 @@
     "tec": "POWERCORE ULTRA",
     "sem": 3.5,
     "tolerancias": "Glifosato + Glufosinato de Amônio",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 130,
+    "ciclo_fonte": "Padrão milho"
   },
   {
     "id": "sem_206",
@@ -2577,7 +3075,9 @@
     "tec": "POWERCORE ULTRA",
     "sem": 3.5,
     "tolerancias": "Glifosato + Glufosinato de Amônio",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 130,
+    "ciclo_fonte": "Padrão milho"
   },
   {
     "id": "sem_207",
@@ -2589,7 +3089,9 @@
     "tec": "LEPTRA",
     "sem": 3.5,
     "tolerancias": "Glifosato + Glufosinato de Amônio",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 130,
+    "ciclo_fonte": "Padrão milho"
   },
   {
     "id": "sem_208",
@@ -2601,7 +3103,9 @@
     "tec": "LEPTRA",
     "sem": 3.5,
     "tolerancias": "Glifosato + Glufosinato de Amônio",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 130,
+    "ciclo_fonte": "Padrão milho"
   },
   {
     "id": "sem_209",
@@ -2613,7 +3117,9 @@
     "tec": "LEPTRA",
     "sem": 3.5,
     "tolerancias": "Glufosinato de Amônio (Proibido Glifosato)",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 130,
+    "ciclo_fonte": "Padrão milho"
   },
   {
     "id": "sem_210",
@@ -2625,7 +3131,9 @@
     "tec": "LEPTRA",
     "sem": 3.5,
     "tolerancias": "Glifosato + Glufosinato de Amônio",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 130,
+    "ciclo_fonte": "Padrão milho"
   },
   {
     "id": "sem_211",
@@ -2637,7 +3145,9 @@
     "tec": "POWERCORE ULTRA",
     "sem": 3.5,
     "tolerancias": "Glifosato + Glufosinato de Amônio",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 130,
+    "ciclo_fonte": "Padrão milho"
   },
   {
     "id": "sem_212",
@@ -2649,7 +3159,9 @@
     "tec": "POWERCORE ULTRA",
     "sem": 3.5,
     "tolerancias": "Glifosato + Glufosinato de Amônio",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 130,
+    "ciclo_fonte": "Padrão milho"
   },
   {
     "id": "sem_213",
@@ -2661,7 +3173,9 @@
     "tec": "LEPTRA",
     "sem": 3.5,
     "tolerancias": "Glufosinato de Amônio (Proibido Glifosato)",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 130,
+    "ciclo_fonte": "Padrão milho"
   },
   {
     "id": "sem_214",
@@ -2673,7 +3187,9 @@
     "tec": "LEPTRA",
     "sem": 3.5,
     "tolerancias": "Glifosato + Glufosinato de Amônio",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 130,
+    "ciclo_fonte": "Padrão milho"
   },
   {
     "id": "sem_215",
@@ -2685,7 +3201,9 @@
     "tec": "LEPTRA",
     "sem": 3.5,
     "tolerancias": "Glifosato + Glufosinato de Amônio",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 130,
+    "ciclo_fonte": "Padrão milho"
   },
   {
     "id": "sem_216",
@@ -2697,7 +3215,9 @@
     "tec": "POWERCORE ULTRA",
     "sem": 3.5,
     "tolerancias": "Glifosato + Glufosinato de Amônio",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 125,
+    "ciclo_fonte": "Receitas Agrícolas (Precoce)"
   },
   {
     "id": "sem_217",
@@ -2709,7 +3229,9 @@
     "tec": "LEPTRA",
     "sem": 3.5,
     "tolerancias": "Glifosato + Glufosinato de Amônio",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 130,
+    "ciclo_fonte": "Padrão milho"
   },
   {
     "id": "sem_218",
@@ -2721,7 +3243,9 @@
     "tec": "CLEARFIELD · ARROZ",
     "sem": 15,
     "tolerancias": "Imidazolinonas",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 125,
+    "ciclo_fonte": "Padrão arroz"
   },
   {
     "id": "sem_219",
@@ -2733,7 +3257,9 @@
     "tec": "GLYTOL LIBERTYLINK TWINLINK PLUS (GLTP)",
     "sem": 15,
     "tolerancias": "Glifosato + Glufosinato",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 160,
+    "ciclo_fonte": "Padrão algodão"
   },
   {
     "id": "sem_220",
@@ -2745,7 +3271,9 @@
     "tec": "CONVENCIONAL",
     "sem": 15,
     "tolerancias": "Convencional (Proibido Glifosato / Dicamba / Glufosinato / 2,4-D)",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 90,
+    "ciclo_fonte": "Receitas Agrícolas (85–94 dias)"
   },
   {
     "id": "sem_221",
@@ -2757,7 +3285,9 @@
     "tec": "CONVENCIONAL",
     "sem": 15,
     "tolerancias": "Convencional (Proibido Glifosato / Dicamba / Glufosinato / 2,4-D)",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 110,
+    "ciclo_fonte": "Receitas Agrícolas (Superprecoce; referência de maturação em 110 dias)"
   },
   {
     "id": "sem_222",
@@ -2772,7 +3302,9 @@
     "tec": "IPRO / RR",
     "sem": 18,
     "tolerancias": "Apenas Glifosato (Proibido Dicamba / Glufosinato / 2,4-D)",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 115,
+    "ciclo_fonte": "Padrão Soja"
   },
   {
     "id": "sem_223",
@@ -2787,7 +3319,9 @@
     "tec": "IPRO / RR",
     "sem": 18,
     "tolerancias": "Apenas Glifosato (Proibido Dicamba / Glufosinato / 2,4-D)",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 115,
+    "ciclo_fonte": "Padrão Soja"
   },
   {
     "id": "sem_224",
@@ -2802,7 +3336,9 @@
     "tec": "IPRO / RR",
     "sem": 18,
     "tolerancias": "Apenas Glifosato (Proibido Dicamba / Glufosinato / 2,4-D)",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 115,
+    "ciclo_fonte": "Padrão Soja"
   },
   {
     "id": "sem_225",
@@ -2817,7 +3353,9 @@
     "tec": "IPRO / RR",
     "sem": 18,
     "tolerancias": "Apenas Glifosato (Proibido Dicamba / Glufosinato / 2,4-D)",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 115,
+    "ciclo_fonte": "Padrão Soja"
   },
   {
     "id": "sem_226",
@@ -2832,7 +3370,9 @@
     "tec": "IPRO / RR",
     "sem": 18,
     "tolerancias": "Apenas Glifosato (Proibido Dicamba / Glufosinato / 2,4-D)",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 115,
+    "ciclo_fonte": "Padrão Soja"
   },
   {
     "id": "sem_227",
@@ -2847,7 +3387,9 @@
     "tec": "IPRO / RR",
     "sem": 18,
     "tolerancias": "Apenas Glifosato (Proibido Dicamba / Glufosinato / 2,4-D)",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 115,
+    "ciclo_fonte": "Padrão Soja"
   },
   {
     "id": "sem_228",
@@ -2862,7 +3404,9 @@
     "tec": "IPRO / RR",
     "sem": 18,
     "tolerancias": "Apenas Glifosato (Proibido Dicamba / Glufosinato / 2,4-D)",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 115,
+    "ciclo_fonte": "Padrão Soja"
   },
   {
     "id": "sem_229",
@@ -2878,7 +3422,10 @@
     "tec": "IPRO / RR",
     "sem": 18,
     "tolerancias": "Apenas Glifosato (Proibido Dicamba / Glufosinato / 2,4-D)",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 113,
+    "gmr": 6.8,
+    "ciclo_fonte": "Receitas Agrícolas (GMR 6.8)"
   },
   {
     "id": "sem_230",
@@ -2894,7 +3441,9 @@
     "tec": "IPRO / RR",
     "sem": 18,
     "tolerancias": "Apenas Glifosato (Proibido Dicamba / Glufosinato / 2,4-D)",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 115,
+    "ciclo_fonte": "Padrão Soja"
   },
   {
     "id": "sem_231",
@@ -2910,7 +3459,10 @@
     "tec": "IPRO / RR",
     "sem": 18,
     "tolerancias": "Apenas Glifosato (Proibido Dicamba / Glufosinato / 2,4-D)",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 120,
+    "gmr": 7.8,
+    "ciclo_fonte": "Receitas Agrícolas (GMR 7.8)"
   },
   {
     "id": "sem_232",
@@ -2926,7 +3478,9 @@
     "tec": "IPRO / RR",
     "sem": 18,
     "tolerancias": "Apenas Glifosato (Proibido Dicamba / Glufosinato / 2,4-D)",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 115,
+    "ciclo_fonte": "Padrão Soja"
   },
   {
     "id": "sem_233",
@@ -2942,7 +3496,9 @@
     "tec": "IPRO / RR",
     "sem": 18,
     "tolerancias": "Apenas Glifosato (Proibido Dicamba / Glufosinato / 2,4-D)",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 115,
+    "ciclo_fonte": "Padrão Soja"
   },
   {
     "id": "sem_234",
@@ -2957,7 +3513,9 @@
     "tec": "IPRO / RR",
     "sem": 18,
     "tolerancias": "Apenas Glifosato (Proibido Dicamba / Glufosinato / 2,4-D)",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 115,
+    "ciclo_fonte": "Padrão Soja"
   },
   {
     "id": "sem_235",
@@ -2973,7 +3531,9 @@
     "tec": "IPRO / RR",
     "sem": 18,
     "tolerancias": "Apenas Glifosato (Proibido Dicamba / Glufosinato / 2,4-D)",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 115,
+    "ciclo_fonte": "Padrão Soja"
   },
   {
     "id": "sem_236",
@@ -2989,7 +3549,9 @@
     "tec": "IPRO / RR",
     "sem": 18,
     "tolerancias": "Apenas Glifosato (Proibido Dicamba / Glufosinato / 2,4-D)",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 115,
+    "ciclo_fonte": "Padrão Soja"
   },
   {
     "id": "sem_237",
@@ -3002,6 +3564,9 @@
     "tec": "XTEND / I2X",
     "sem": 18,
     "tolerancias": "Glifosato + Dicamba (Proibido Glufosinato / 2,4-D)",
-    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)"
+    "fonte": "Banco de Sementes Oficial (Receitas Agrícolas)",
+    "ciclo": 110,
+    "gmr": 6.4,
+    "ciclo_fonte": "Receitas Agrícolas (GMR 6.4)"
   }
 ]
