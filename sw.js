@@ -1,4 +1,4 @@
-const CACHE_NAME = 'soja-pulverizacao-v17-agenda-rotacao-receitas';
+const CACHE_NAME = 'soja-pulverizacao-v18-colheita-ciclo';
 
 const ASSETS_TO_CACHE = [
   './',

@@ -690,6 +690,7 @@
                 <th class="p-2 text-center bg-purple-950/30 text-purple-200 font-bold border-x border-purple-800/50">4ª Prevista (+17d)</th>
                 <th class="p-2 text-center bg-slate-950/40">4ª Feita</th>
                 <th class="p-2 text-center">Obs / Produto</th>
+                <th class="p-2 text-center bg-amber-950/30 text-amber-200 font-bold border-l border-amber-800/50">🌾 Colheita (Ciclo)</th>
               </tr>
             </thead>
             <tbody id="tabela-fungicidas-corpo" class="divide-y divide-slate-700/50"></tbody>
@@ -834,15 +835,20 @@
           </div>
         </div>
 
-        <div class="grid grid-cols-2 gap-2">
+        <div class="grid grid-cols-3 gap-2">
           <div>
             <label class="block text-slate-400 text-[11px] font-semibold mb-1">Data Plantio</label>
-            <input type="text" id="edit_dtP" placeholder="Ex: 21-set ou 15/10" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-white focus:border-emerald-500 focus:outline-none">
-            <span class="text-[9px] text-emerald-400/80 block mt-0.5">Reordena automaticamente na sequência de plantio</span>
+            <input type="text" id="edit_dtP" placeholder="Ex: 21-set" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-white focus:border-emerald-500 focus:outline-none">
+            <span class="text-[9px] text-emerald-400/80 block mt-0.5">Reordena a lista</span>
           </div>
           <div>
             <label class="block text-slate-400 text-[11px] font-semibold mb-1">Data Emergência</label>
-            <input type="text" id="edit_dtE" placeholder="Ex: 30-set ou 20/10" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-white focus:border-emerald-500 focus:outline-none">
+            <input type="text" id="edit_dtE" placeholder="Ex: 30-set" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-white focus:border-emerald-500 focus:outline-none">
+          </div>
+          <div>
+            <label class="block text-amber-300 text-[11px] font-semibold mb-1">🌾 Ciclo (dias)</label>
+            <input type="number" min="40" max="365" id="edit_ciclo" placeholder="Ex: 115" class="w-full bg-slate-950 border border-amber-700/70 rounded-lg px-2.5 py-1.5 text-amber-300 font-mono font-bold focus:border-amber-400 focus:outline-none">
+            <span class="text-[9px] text-slate-400 block mt-0.5">Para prever colheita</span>
           </div>
         </div>
 
@@ -970,15 +976,20 @@
           </div>
         </div>
 
-        <div class="grid grid-cols-2 gap-2">
+        <div class="grid grid-cols-3 gap-2">
           <div>
             <label class="block text-slate-400 text-[11px] font-semibold mb-1">Data Plantio</label>
-            <input type="text" id="add_dtP" placeholder="Ex: 21-set ou 15/10" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-white focus:border-emerald-500 focus:outline-none">
-            <span class="text-[9px] text-emerald-400/80 block mt-0.5">Entra na posição cronológica da lista</span>
+            <input type="text" id="add_dtP" placeholder="Ex: 21-set" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-white focus:border-emerald-500 focus:outline-none">
+            <span class="text-[9px] text-emerald-400/80 block mt-0.5">Posição cronológica</span>
           </div>
           <div>
             <label class="block text-slate-400 text-[11px] font-semibold mb-1">Data Emergência</label>
             <input type="text" id="add_dtE" placeholder="Ex: 20-out" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-white focus:border-emerald-500 focus:outline-none">
+          </div>
+          <div>
+            <label class="block text-amber-300 text-[11px] font-semibold mb-1">🌾 Ciclo (dias)</label>
+            <input type="number" min="40" max="365" id="add_ciclo" value="115" class="w-full bg-slate-950 border border-amber-700/70 rounded-lg px-2.5 py-1.5 text-amber-300 font-mono font-bold focus:border-amber-400 focus:outline-none">
+            <span class="text-[9px] text-slate-400 block mt-0.5">Dias até colheita</span>
           </div>
         </div>
 
@@ -4255,6 +4266,83 @@
       return curto ? `~${dStr}${mStr}` : `R1 (~${dStr} ${mStr})`;
     }
 
+    function obterCicloPadraoCultura(cultId) {
+      const id = normalizarIdCultura(cultId || culturaAtual) || 'soja';
+      const mapa = {
+        soja: 115,
+        milho: 130,
+        feijao: 90,
+        algodao: 160,
+        sorgo: 110,
+        trigo: 120,
+        arroz: 125,
+        girassol: 110
+      };
+      return mapa[id] || 115;
+    }
+
+    function obterCicloTalhao(t, reg) {
+      const cReg = reg && Number(reg.ciclo);
+      if (cReg && cReg >= 40 && cReg <= 365) return Math.round(cReg);
+      const cTalhao = t && Number(t.ciclo);
+      if (cTalhao && cTalhao >= 40 && cTalhao <= 365) return Math.round(cTalhao);
+      return obterCicloPadraoCultura(culturaAtual);
+    }
+
+    function calcularPrevisaoColheita(t, reg) {
+      const ciclo = obterCicloTalhao(t, reg);
+      const base = parsearDataPlantio(t.dtP) || parsearDataPlantio(t.dtE);
+      if (!base) {
+        return { dataStr: '—', dataCurta: '—', ciclo, diasRestantes: null };
+      }
+      const alvo = new Date(base.getFullYear(), base.getMonth(), base.getDate());
+      alvo.setDate(alvo.getDate() + ciclo);
+      const d = String(alvo.getDate()).padStart(2, '0');
+      const m = String(alvo.getMonth() + 1).padStart(2, '0');
+      const a = alvo.getFullYear();
+
+      const hoje = new Date();
+      hoje.setHours(0, 0, 0, 0);
+      alvo.setHours(0, 0, 0, 0);
+      const diasRestantes = Math.round((alvo - hoje) / (1000 * 60 * 60 * 24));
+      return {
+        dataStr: `${d}/${m}/${a}`,
+        dataCurta: `${d}/${m}`,
+        ciclo,
+        diasRestantes
+      };
+    }
+
+    function gerarBadgeColheitaHtml(info) {
+      if (!info || info.diasRestantes === null) {
+        return '<span class="text-slate-500 text-[10px]">Sem plantio</span>';
+      }
+      const d = info.diasRestantes;
+      if (d < 0) {
+        return `<span class="px-1.5 py-0.5 rounded bg-emerald-900/90 text-emerald-200 border border-emerald-500 font-bold text-[9.5px] whitespace-nowrap">🌾 Ponto (${Math.abs(d)}d)</span>`;
+      }
+      if (d === 0) {
+        return `<span class="px-1.5 py-0.5 rounded bg-amber-500 text-slate-950 font-extrabold text-[9.5px] animate-pulse whitespace-nowrap">🌾 COLHER HOJE!</span>`;
+      }
+      if (d <= 7) {
+        return `<span class="px-1.5 py-0.5 rounded bg-amber-900/90 text-amber-200 border border-amber-500 font-bold text-[9.5px] whitespace-nowrap">🌾 Em ${d}d</span>`;
+      }
+      if (d <= 15) {
+        return `<span class="px-1.5 py-0.5 rounded bg-yellow-950/90 text-yellow-300 border border-yellow-600 font-semibold text-[9.5px] whitespace-nowrap">Em ${d}d</span>`;
+      }
+      return `<span class="text-[9.5px] text-amber-200/80 font-medium whitespace-nowrap">Faltam ${d}d</span>`;
+    }
+
+    function atualizarCicloTalhao(id, valorRaw) {
+      let dias = parseInt(valorRaw, 10);
+      if (isNaN(dias)) return;
+      if (dias < 40) dias = 40;
+      if (dias > 365) dias = 365;
+      const t = TALHOES.find(x => x.id == id);
+      if (t) t.ciclo = dias;
+      atualizarCampo(id, 'ciclo', dias);
+    }
+
     // Mapear glebas que possuem múltiplas variedades com o mesmo nome (ex: G- 27, G- 40, G- 39)
     function construirMapaMultiGlebas() {
       const grupos = {};
@@ -4352,7 +4440,7 @@
         if (tbody) {
           tbody.innerHTML = `
             <tr>
-              <td colspan="13" class="p-8 text-center text-slate-400">
+              <td colspan="14" class="p-8 text-center text-slate-400">
                 <div class="text-2xl mb-1">${cultObj.icone || '🌿'}</div>
                 <div class="font-bold text-slate-200 text-sm">${msgTitulo}</div>
                 <div class="text-xs text-slate-400 mt-1">${msgSub}</div>
@@ -4426,6 +4514,7 @@
           </div>` : '';
 
         const urg = obterUrgenciaParcela(t, reg);
+        const colheitaInfo = calcularPrevisaoColheita(t, reg);
         const alertasRotacao = verificarRotacaoProdutos(reg);
         const qtdProdsPreenchidos = [reg.f1_prod, reg.f2_prod, reg.f3_prod, reg.f4_prod].filter(p => String(p || '').trim() !== '').length;
         const tooltipProds = [
@@ -4562,6 +4651,16 @@
               <input type="text" value="${escaparHtmlAttr(reg.obs || '')}" placeholder="Obs / Nota..." 
                      oninput="atualizarCampo(${t.id}, 'obs', this.value)"
                      class="w-full bg-slate-900 border border-slate-700 rounded px-1.5 py-1 text-xs text-slate-200 placeholder-slate-600 focus:border-emerald-500 focus:outline-none">
+            </td>
+            <td class="p-1.5 text-center bg-amber-950/20 border-l border-amber-800/40 min-w-[105px]">
+              <div class="font-mono font-extrabold text-amber-200 text-[11px] leading-tight">${colheitaInfo.dataStr}</div>
+              <div class="mt-0.5">${gerarBadgeColheitaHtml(colheitaInfo)}</div>
+              <div class="mt-1 flex items-center justify-center gap-1" title="Alterar dias de ciclo deste talhão">
+                <input type="number" min="40" max="365" value="${colheitaInfo.ciclo}"
+                       onchange="atualizarCicloTalhao(${t.id}, this.value)"
+                       class="w-12 bg-slate-950 border border-amber-700/60 rounded px-1 py-0.5 text-[10.5px] text-center text-amber-300 font-mono font-bold focus:border-amber-400 focus:outline-none">
+                <span class="text-[9.5px] text-slate-400 font-semibold">d</span>
+              </div>
             </td>
           `;
           tbody.appendChild(tr);
@@ -4741,9 +4840,25 @@
 
             <!-- Obs / Produto (Opcional) -->
             <div class="pt-0.5">
-              <input type="text" value="${reg.obs || ''}" placeholder="Produto / Obs (Ex: FOX + Manzate)"
+              <input type="text" value="${escaparHtmlAttr(reg.obs || '')}" placeholder="Produto / Obs (Ex: FOX + Manzate)"
                      oninput="atualizarCampo(${t.id}, 'obs', this.value)"
                      class="w-full bg-slate-900/90 border border-slate-700/70 rounded-lg px-2.5 py-1.5 text-xs text-slate-200 placeholder-slate-500 focus:border-emerald-500 focus:outline-none">
+            </div>
+
+            <!-- Previsão de Colheita & Ciclo Editável -->
+            <div class="bg-amber-950/30 border border-amber-700/50 rounded-lg px-2.5 py-2 flex items-center justify-between gap-2 flex-wrap">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <span class="text-xs font-bold text-amber-300">🌾 Colheita:</span>
+                <span class="font-mono font-extrabold text-white text-xs bg-slate-950 px-1.5 py-0.5 rounded border border-amber-700/60">${colheitaInfo.dataStr}</span>
+                ${gerarBadgeColheitaHtml(colheitaInfo)}
+              </div>
+              <label class="flex items-center gap-1 text-[11px] text-slate-300">
+                <span>Ciclo:</span>
+                <input type="number" min="40" max="365" value="${colheitaInfo.ciclo}"
+                       onchange="atualizarCicloTalhao(${t.id}, this.value)"
+                       class="w-14 bg-slate-950 border border-amber-700/70 rounded px-1.5 py-0.5 text-xs text-center text-amber-300 font-mono font-bold focus:border-amber-400 focus:outline-none">
+                <span class="text-[10px] text-slate-400">dias</span>
+              </label>
             </div>
           `;
           cardsContainer.appendChild(card);
@@ -5672,6 +5787,8 @@
       }
       document.getElementById('edit_dtP').value = t.dtP || '';
       document.getElementById('edit_dtE').value = t.dtE || '';
+      const inpCicloEdit = document.getElementById('edit_ciclo');
+      if (inpCicloEdit) inpCicloEdit.value = obterCicloTalhao(t, obterOuCriar(t.id));
 
       // Resetar seção de divisão
       const secDiv = document.getElementById('secaoDivisaoArea');
@@ -5700,6 +5817,7 @@
       const tec = document.getElementById('edit_tec').value;
       const dtP = document.getElementById('edit_dtP').value.trim();
       const dtE = document.getElementById('edit_dtE').value.trim();
+      const cicloEdit = parseInt(document.getElementById('edit_ciclo')?.value, 10);
 
       talhaoEmEdicao.gleba = gleba;
       talhaoEmEdicao.ha = ha;
@@ -5709,6 +5827,15 @@
       talhaoEmEdicao.tec_badge = tec;
       talhaoEmEdicao.dtP = dtP;
       talhaoEmEdicao.dtE = dtE;
+      if (!isNaN(cicloEdit) && cicloEdit >= 40 && cicloEdit <= 365) {
+        talhaoEmEdicao.ciclo = cicloEdit;
+        const regEdit = obterOuCriar(talhaoEmEdicao.id);
+        regEdit.ciclo = cicloEdit;
+        salvarOperacoes(false);
+        if (dbTalhoesRef) {
+          try { dbTalhoesRef.child(talhaoEmEdicao.id).update({ ciclo: cicloEdit }).catch(() => {}); } catch(e) {}
+        }
+      }
 
       // Atualizar tolerâncias e reordenar pela data de plantio (sequência cronológica)
       atualizarToleranciasTalhao(talhaoEmEdicao);
@@ -5823,6 +5950,8 @@ Parte B: ${haB.toFixed(2)} ha (${varB})`);
       const cultObj = obterCulturaObj(culturaAtual);
       const inpSem = document.getElementById('add_sem');
       if (inpSem) inpSem.value = cultObj.semPadrao || 15;
+      const inpCicloAdd = document.getElementById('add_ciclo');
+      if (inpCicloAdd) inpCicloAdd.value = obterCicloPadraoCultura(culturaAtual);
       const selTec = document.getElementById('add_tec');
       if (selTec) selTec.value = tecPadraoCultura(culturaAtual);
       aoSelecionarVariedade('add');
@@ -5844,6 +5973,7 @@ Parte B: ${haB.toFixed(2)} ha (${varB})`);
       const tec = document.getElementById('add_tec').value;
       const dtP = document.getElementById('add_dtP').value.trim() || 'A definir';
       const dtE = document.getElementById('add_dtE').value.trim() || 'A definir';
+      const cicloAdd = parseInt(document.getElementById('add_ciclo')?.value, 10);
 
       const novoTalhao = {
         id: Date.now(),
@@ -5855,7 +5985,8 @@ Parte B: ${haB.toFixed(2)} ha (${varB})`);
         sem: sem,
         tec_badge: tec,
         dtP: dtP,
-        dtE: dtE
+        dtE: dtE,
+        ciclo: (!isNaN(cicloAdd) && cicloAdd >= 40 && cicloAdd <= 365) ? cicloAdd : obterCicloPadraoCultura(culturaAtual)
       };
       atualizarToleranciasTalhao(novoTalhao);
 
@@ -6294,7 +6425,9 @@ Parte B: ${haB.toFixed(2)} ha (${varB})`);
           "4ª Prevista (+17d da 3ª)",
           "4ª Aplicação Realizada (Data)",
           "4ª Produto",
-          "Anotações / Obs"
+          "Anotações / Obs",
+          "Ciclo (dias)",
+          "Colheita Prevista"
         ]
       ];
 
@@ -6306,6 +6439,7 @@ Parte B: ${haB.toFixed(2)} ha (${varB})`);
         const proxF3 = calcularProximaData(reg.f2_data, 17) || "";
         // 4ª aos 17 dias após a 3ª
         const proxF4 = calcularProximaData(reg.f3_data, 17) || "";
+        const colheitaInfo = calcularPrevisaoColheita(t, reg);
 
         linhas.push([
           t.ordem,
@@ -6330,7 +6464,9 @@ Parte B: ${haB.toFixed(2)} ha (${varB})`);
           proxF4,
           reg.f4_data || "",
           reg.f4_prod || "",
-          reg.obs || ""
+          reg.obs || "",
+          colheitaInfo.ciclo,
+          colheitaInfo.dataStr
         ]);
       });
 
@@ -6360,7 +6496,9 @@ Parte B: ${haB.toFixed(2)} ha (${varB})`);
         { wch: 18 }, // 4ª Prevista (+17d)
         { wch: 16 }, // 4ª Data
         { wch: 22 }, // 4ª Produto
-        { wch: 30 }  // Obs
+        { wch: 30 }, // Obs
+        { wch: 12 }, // Ciclo
+        { wch: 16 }  // Colheita Prevista
       ];
 
       const nomeSeguroCult = normalizarIdCultura(nomeCultura);
