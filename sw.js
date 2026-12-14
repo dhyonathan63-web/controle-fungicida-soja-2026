@@ -1,4 +1,4 @@
-const CACHE_NAME = 'soja-pulverizacao-v21-filtro-colheita-ate-data';
+const CACHE_NAME = 'soja-pulverizacao-v22-ciclo-pos-emergencia';
 
 const ASSETS_TO_CACHE = [
   './',

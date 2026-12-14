@@ -874,7 +874,7 @@
           <div>
             <label class="block text-amber-300 text-[11px] font-semibold mb-1">🌾 Ciclo (dias)</label>
             <input type="number" min="40" max="365" id="edit_ciclo" placeholder="Ex: 115" class="w-full bg-slate-950 border border-amber-700/70 rounded-lg px-2.5 py-1.5 text-amber-300 font-mono font-bold focus:border-amber-400 focus:outline-none">
-            <span class="text-[9px] text-slate-400 block mt-0.5">Para prever colheita</span>
+            <span class="text-[9px] text-slate-400 block mt-0.5">Após emergência (DAE)</span>
           </div>
         </div>
 
@@ -1015,7 +1015,7 @@
           <div>
             <label class="block text-amber-300 text-[11px] font-semibold mb-1">🌾 Ciclo (dias)</label>
             <input type="number" min="40" max="365" id="add_ciclo" value="115" class="w-full bg-slate-950 border border-amber-700/70 rounded-lg px-2.5 py-1.5 text-amber-300 font-mono font-bold focus:border-amber-400 focus:outline-none">
-            <span class="text-[9px] text-slate-400 block mt-0.5">Dias até colheita</span>
+            <span class="text-[9px] text-slate-400 block mt-0.5">Após emergência (DAE)</span>
           </div>
         </div>
 
@@ -4593,7 +4593,8 @@
     function calcularPrevisaoColheita(t, reg) {
       const det = obterDetalhesCicloTalhao(t, reg);
       const ciclo = det.ciclo;
-      const base = parsearDataPlantio(t.dtP) || parsearDataPlantio(t.dtE);
+      // Ciclo contado a partir da emergência/germinação (DAE), com fallback para plantio se emergência estiver vazia
+      const base = parsearDataPlantio(t.dtE) || parsearDataPlantio(t.dtP);
       if (!base) {
         return { dataStr: '—', dataCurta: '—', dataIso: '', ciclo, diasRestantes: null, fonte: det.fonte, origemCurta: det.origemCurta, editadoManual: det.editadoManual };
       }
