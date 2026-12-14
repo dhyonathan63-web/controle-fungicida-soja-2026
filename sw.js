@@ -1,4 +1,4 @@
-const CACHE_NAME = 'soja-pulverizacao-v22-ciclo-pos-emergencia';
+const CACHE_NAME = 'soja-pulverizacao-v23-padrao-dae';
 
 const ASSETS_TO_CACHE = [
   './',

@@ -716,7 +716,7 @@
                 <th class="px-1 py-1.5 text-center bg-slate-950/40">3ª Feita</th>
                 <th class="px-1 py-1.5 text-center bg-purple-950/30 text-purple-200 font-bold border-x border-purple-800/50">4ª Prev.</th>
                 <th class="px-1 py-1.5 text-center bg-slate-950/40">4ª Feita</th>
-                <th class="px-1 py-1.5 text-center bg-amber-950/30 text-amber-200 font-bold border-l border-amber-800/50">🌾 Colheita</th>
+                <th class="px-1 py-1.5 text-center bg-amber-950/30 text-amber-200 font-bold border-l border-amber-800/50" title="Previsão de colheita contada a partir da Data de Emergência (DAE)">🌾 Colheita (DAE)</th>
               </tr>
             </thead>
             <tbody id="tabela-fungicidas-corpo" class="divide-y divide-slate-700/50"></tbody>
@@ -4593,10 +4593,12 @@
     function calcularPrevisaoColheita(t, reg) {
       const det = obterDetalhesCicloTalhao(t, reg);
       const ciclo = det.ciclo;
-      // Ciclo contado a partir da emergência/germinação (DAE), com fallback para plantio se emergência estiver vazia
-      const base = parsearDataPlantio(t.dtE) || parsearDataPlantio(t.dtP);
+      // Padrão agronômico: ciclo contado a partir da emergência/germinação (DAE)
+      const dtEmerg = parsearDataPlantio(t.dtE);
+      const base = dtEmerg || parsearDataPlantio(t.dtP);
+      const baseTag = dtEmerg ? 'DAE (Emergência)' : 'DAP (sem emerg.)';
       if (!base) {
-        return { dataStr: '—', dataCurta: '—', dataIso: '', ciclo, diasRestantes: null, fonte: det.fonte, origemCurta: det.origemCurta, editadoManual: det.editadoManual };
+        return { dataStr: '—', dataCurta: '—', dataIso: '', ciclo, diasRestantes: null, fonte: `${det.fonte} • ${baseTag}`, origemCurta: det.origemCurta, editadoManual: det.editadoManual };
       }
       const alvo = new Date(base.getFullYear(), base.getMonth(), base.getDate());
       alvo.setDate(alvo.getDate() + ciclo);
@@ -4614,7 +4616,7 @@
         dataIso: `${a}-${m}-${d}`,
         ciclo,
         diasRestantes,
-        fonte: det.fonte,
+        fonte: `${det.fonte} • ${baseTag}`,
         origemCurta: det.origemCurta,
         editadoManual: det.editadoManual
       };
@@ -4622,7 +4624,7 @@
 
     function gerarBadgeColheitaHtml(info) {
       if (!info || info.diasRestantes === null) {
-        return '<span class="text-slate-500 text-[10px]">Sem plantio</span>';
+        return '<span class="text-slate-500 text-[10px]">Sem emerg.</span>';
       }
       const d = info.diasRestantes;
       if (d < 0) {
@@ -6798,8 +6800,8 @@ Parte B: ${haB.toFixed(2)} ha (${varB})`);
           "4ª Aplicação Realizada (Data)",
           "4ª Produto",
           "Anotações / Obs",
-          "Ciclo (dias)",
-          "Colheita Prevista"
+          "Ciclo (DAE)",
+          "Colheita Prevista (DAE)"
         ]
       ];
 
