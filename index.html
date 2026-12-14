@@ -634,6 +634,23 @@
             ⏳ Pend. 4ª (<span id="pillCntPendF4">0</span>)
           </button>
         </div>
+
+        <!-- Filtro de Colheita até a Data (Soma de Hectares) -->
+        <div class="flex items-center justify-between gap-2 flex-wrap pt-1.5 border-t border-slate-700/60">
+          <div class="flex items-center gap-2 flex-wrap">
+            <label for="filtroColheitaAte" class="text-[11px] font-extrabold text-amber-300 flex items-center gap-1 whitespace-nowrap">
+              <span>🌾</span> Colheita até:
+            </label>
+            <input type="date" id="filtroColheitaAte" onchange="aplicarFiltroColheitaAte(this.value)"
+                   class="bg-slate-950 border border-amber-600/60 rounded-lg px-2 py-1 text-xs text-amber-100 font-mono focus:border-amber-400 focus:outline-none">
+            <button type="button" id="btnLimparColheitaAte" onclick="limparFiltroColheitaAte()" class="hidden px-2 py-1 rounded-lg bg-slate-700 hover:bg-slate-600 text-slate-200 text-[10.5px] font-bold transition" title="Limpar filtro de data de colheita">
+              ✕ Limpar
+            </button>
+          </div>
+          <div id="resumoColheitaAte" class="text-[11px] text-slate-400">
+            Escolha uma data para filtrar os talhões e ver quantos hectares serão colhidos até ela.
+          </div>
+        </div>
       </div>
 
       <!-- Barra Compacta de Regra dos Fungicidas (Sem bloco gigante ocupando a tela) -->
@@ -3646,6 +3663,7 @@
     }
 
     let filtroUrgenciaAtual = 'TODAS';
+    let filtroColheitaAteIso = '';
     let janelaAgendaDias = (() => {
       try {
         const saved = parseInt(localStorage.getItem('agenda_janela_dias_v1'), 10);
@@ -4038,8 +4056,54 @@
           else if (filtroUrgenciaAtual === 'PEND_F3') mUrg = urg.pendF3;
           else if (filtroUrgenciaAtual === 'PEND_F4') mUrg = urg.pendF4;
         }
-        return mBusca && mVar && mTec && mTipo && mUrg;
+        let mColheita = true;
+        if (filtroColheitaAteIso) {
+          const colInfo = calcularPrevisaoColheita(t, obterOuCriar(t.id));
+          mColheita = !!(colInfo && colInfo.dataIso && colInfo.dataIso <= filtroColheitaAteIso);
+        }
+        return mBusca && mVar && mTec && mTipo && mUrg && mColheita;
       });
+    }
+
+    function aplicarFiltroColheitaAte(valor) {
+      filtroColheitaAteIso = String(valor || '').trim();
+      renderizarTabelasVisiveis();
+    }
+
+    function limparFiltroColheitaAte() {
+      filtroColheitaAteIso = '';
+      const inp = document.getElementById('filtroColheitaAte');
+      if (inp) inp.value = '';
+      renderizarTabelasVisiveis();
+    }
+
+    function atualizarResumoColheitaAte(listaFiltrada) {
+      const box = document.getElementById('resumoColheitaAte');
+      const btnLimpar = document.getElementById('btnLimparColheitaAte');
+      if (!box) return;
+
+      if (!filtroColheitaAteIso) {
+        if (btnLimpar) btnLimpar.classList.add('hidden');
+        box.innerHTML = '<span class="text-slate-400">Escolha uma data para filtrar os talhões e ver quantos hectares serão colhidos até ela.</span>';
+        return;
+      }
+
+      if (btnLimpar) btnLimpar.classList.remove('hidden');
+      const arr = Array.isArray(listaFiltrada) ? listaFiltrada : filtrarTalhoes();
+      const haColher = arr.reduce((s, t) => s + (Number(t.ha) || 0), 0);
+      const haTotal = TALHOES.reduce((s, t) => s + (Number(t.ha) || 0), 0);
+      const pct = haTotal > 0 ? ((haColher / haTotal) * 100) : 0;
+      const dataBr = filtroColheitaAteIso.split('-').reverse().join('/');
+      const haFmt = haColher.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+      box.innerHTML = `
+        <span class="inline-flex items-center gap-1.5 flex-wrap px-2.5 py-1 rounded-lg bg-amber-950/70 border border-amber-500/70 text-amber-100 font-bold text-xs">
+          <span>🌾 Até ${dataBr}:</span>
+          <span class="text-amber-300 font-mono text-sm font-extrabold">${haFmt} ha</span>
+          <span class="text-emerald-300 font-mono">(${pct.toFixed(1).replace('.', ',')}%)</span>
+          <span class="text-slate-300 font-normal">• ${arr.length} ${arr.length === 1 ? 'parcela' : 'parcelas'}</span>
+        </span>
+      `;
     }
 
     function filtrarPorUrgencia(tipo) {
@@ -4531,7 +4595,7 @@
       const ciclo = det.ciclo;
       const base = parsearDataPlantio(t.dtP) || parsearDataPlantio(t.dtE);
       if (!base) {
-        return { dataStr: '—', dataCurta: '—', ciclo, diasRestantes: null, fonte: det.fonte, origemCurta: det.origemCurta, editadoManual: det.editadoManual };
+        return { dataStr: '—', dataCurta: '—', dataIso: '', ciclo, diasRestantes: null, fonte: det.fonte, origemCurta: det.origemCurta, editadoManual: det.editadoManual };
       }
       const alvo = new Date(base.getFullYear(), base.getMonth(), base.getDate());
       alvo.setDate(alvo.getDate() + ciclo);
@@ -4546,6 +4610,7 @@
       return {
         dataStr: `${d}/${m}/${a}`,
         dataCurta: `${d}/${m}`,
+        dataIso: `${a}-${m}-${d}`,
         ciclo,
         diasRestantes,
         fonte: det.fonte,
@@ -6362,6 +6427,7 @@ Parte B: ${haB.toFixed(2)} ha (${varB})`);
       atualizarVisibilidadeModo();
       atualizarHectaresPendentes();
       atualizarPainelAgendaDia();
+      atualizarResumoColheitaAte(filtrados);
     }
 
     function renderizar() {
@@ -6374,6 +6440,9 @@ Parte B: ${haB.toFixed(2)} ha (${varB})`);
       document.getElementById('filtroTecnologia').value = 'TODAS';
       document.getElementById('filtroTipo').value = 'TODOS';
       filtroUrgenciaAtual = 'TODAS';
+      filtroColheitaAteIso = '';
+      const inpCol = document.getElementById('filtroColheitaAte');
+      if (inpCol) inpCol.value = '';
       renderizar();
       renderizarSecaoPlantio();
     }
